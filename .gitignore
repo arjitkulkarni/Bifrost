@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+
+# builds
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.vercel/
+
+# environment — never commit secrets
+.env
+.env.*
+!.env.example
+
+# local data, demo workspaces and runner sandboxes
+.data/
+.demo/
+.runner/
+.mongodb-binaries/
+
+# logs and OS noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# editor
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# playwright
+test-results/
+playwright-report/

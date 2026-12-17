@@ -1,0 +1,40 @@
+{
+  "name": "bifrost",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Bifröst — engineering integration assurance. Understand the change, validate the integration, prove release readiness.",
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/shared",
+    "packages/engine",
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": "^22.22.0 || ^24.11.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,cyan \"npm run dev -w @bifrost/api\" \"npm run dev -w @bifrost/web\"",
+    "dev:demo": "node scripts/dev-demo.mjs",
+    "build": "npm run build -w @bifrost/api && npm run build -w @bifrost/web",
+    "start": "npm run start -w @bifrost/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "worker": "npm run worker -w @bifrost/api",
+    "demo:setup": "node scripts/demo-setup.mjs",
+    "demo:simulate": "node scripts/simulate-pr.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
