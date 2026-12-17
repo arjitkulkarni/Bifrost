@@ -1,0 +1,91 @@
+/*
+ * The stack of plates beside the auth forms, drawn with CSS 3D transforms only.
+ *
+ * The scene is viewed from above a corner (rotateZ -45deg), where "down on the screen" is the
+ * in-plane direction (-1, 1). Box shadows stepped along it therefore read as a plate's thickness.
+ */
+.gate-scene {
+  perspective: 1600px;
+}
+.gate-stack {
+  --tilt-x: 0;
+  --tilt-y: 0;
+  position: relative;
+  width: 17.5rem;
+  height: 12rem;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(56deg + var(--tilt-y) * -5deg))
+    rotateZ(calc(-45deg + var(--tilt-x) * 7deg));
+  transition: transform 250ms var(--ease-out-soft);
+}
+.gate-plate {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--level) * 4rem));
+}
+.gate-face {
+  --edge: color-mix(in oklab, var(--bf-ink-muted) 34%, var(--bf-bg-1));
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.625rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: linear-gradient(var(--tint), var(--tint)), var(--bf-bg-1);
+  box-shadow:
+    -1px 1px 0 var(--edge),
+    -2px 2px 0 var(--edge),
+    -3px 3px 0 var(--edge),
+    -4px 4px 0 var(--edge),
+    -5px 5px 0 var(--edge);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  text-rendering: geometricPrecision;
+  animation: gate-arrive 620ms var(--ease-out-soft) backwards;
+  animation-delay: var(--delay);
+}
+[data-theme='dark'] .gate-face {
+  background: linear-gradient(var(--tint), var(--tint)), var(--bf-bg-3);
+}
+/* Cancels the stack's rotation: a cross turned by 45 degrees would read as a plus. */
+.gate-face svg {
+  rotate: 45deg;
+}
+.gate-decision .gate-face {
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+/* Lies flat under the stack, so height off the ground is legible. */
+.gate-ground {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: var(--bf-overlay);
+  opacity: 0.4;
+  filter: blur(22px);
+  transform: translate3d(-14px, 14px, -1px) scale(1.04);
+}
+
+/* Evidence comes down onto the stack; the decision lands last. */
+@keyframes gate-arrive {
+  from {
+    opacity: 0;
+    transform: translateZ(7rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-stack {
+    --tilt-x: 0 !important;
+    --tilt-y: 0 !important;
+  }
+}
