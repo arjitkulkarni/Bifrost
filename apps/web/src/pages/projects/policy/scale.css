@@ -1,0 +1,66 @@
+/*
+ * Limit handles: native range inputs stacked on one scale. Only the thumbs take the pointer, so
+ * every handle stays reachable and keeps its own label and arrow keys. Inputs are one thumb wider
+ * than the scale, which puts the thumb's centre exactly on its value.
+ */
+.limit-range {
+  position: absolute;
+  inset-block: 0;
+  left: -9px;
+  width: calc(100% + 18px);
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+}
+.limit-range::-webkit-slider-runnable-track {
+  height: 18px;
+  background: none;
+}
+.limit-range::-moz-range-track {
+  background: none;
+}
+.limit-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--bf-accent);
+  border-radius: 50%;
+  background: var(--bf-bg-1);
+  cursor: ew-resize;
+  pointer-events: auto;
+  transition: box-shadow 150ms;
+}
+.limit-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--bf-accent);
+  border-radius: 50%;
+  background: var(--bf-bg-1);
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+.limit-range::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 5px var(--bf-accent-dim);
+}
+.limit-range:focus-visible {
+  outline: none;
+  z-index: 1;
+}
+.limit-range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--bf-accent);
+  outline-offset: 2px;
+}
+.limit-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--bf-accent);
+  outline-offset: 2px;
+}
+.limit-range:disabled::-webkit-slider-thumb {
+  border-color: var(--ui-control-line-hover);
+  cursor: not-allowed;
+}
+.limit-range:disabled::-moz-range-thumb {
+  border-color: var(--ui-control-line-hover);
+  cursor: not-allowed;
+}
