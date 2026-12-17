@@ -1,0 +1,809 @@
+{
+  "removedEndpoint": {
+    "id": "6b2192859eb07e83ec43f457",
+    "evidenceId": "E-001",
+    "projectId": "6b218fff9eb07e83ec43efda",
+    "pullRequestId": "6b2192859eb07e83ec43f451",
+    "validationRunId": "6b2192859eb07e83ec43f455",
+    "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5",
+    "key": "contract:GET /api/users/:param:acme/customer-web/src/api/users.ts",
+    "category": "api_contract",
+    "checkName": "API contract compatibility",
+    "status": "failed",
+    "severity": "critical",
+    "required": true,
+    "title": "GET /api/users/:param was removed, but acme/customer-web still calls it",
+    "summary": "GET /api/users/:param was served at acme/customer-api src/routes/users.ts:20 and is not part of the head any more. It is still called at acme/customer-web src/api/users.ts:26. Possible replacement: GET /api/accounts/:param. The call was matched to this endpoint by path, because the base URL is not known.",
+    "executor": "static",
+    "details": {
+      "endpointKey": "acme/customer-api GET /api/users/:param",
+      "endpoint": "GET /api/users/:param",
+      "change": "removed",
+      "consumer": {
+        "repoKey": "acme/customer-web",
+        "file": "src/api/users.ts",
+        "line": 26
+      },
+      "producer": {
+        "repoKey": "acme/customer-api",
+        "file": "src/routes/users.ts",
+        "line": 20,
+        "column": 1,
+        "handlerFile": "src/routes/users.ts"
+      },
+      "before": "{ id: string; name: string; email: string; plan: \"free\" | \"pro\" }",
+      "after": "endpoint removed",
+      "missingReads": [],
+      "removedFields": [],
+      "addedFields": [],
+      "typeChanges": [],
+      "possibleRenames": [
+        {
+          "from": "GET /api/users/:param",
+          "to": "GET /api/accounts/:param"
+        }
+      ],
+      "consumers": [
+        {
+          "repoKey": "acme/customer-web",
+          "file": "src/api/users.ts",
+          "line": 26,
+          "reads": "email, id, name, plan"
+        }
+      ],
+      "confidence": "inferred"
+    },
+    "relatedNodeIds": [
+      "component:acme/customer-api:api",
+      "component:acme/customer-web:web",
+      "endpoint:acme/customer-api:GET /api/users/:param",
+      "module:acme/customer-api:src/routes/users.ts",
+      "module:acme/customer-web:src/api/users.ts",
+      "module:acme/customer-web:src/components/UserCard.tsx",
+      "module:acme/customer-web:src/components/UserList.tsx"
+    ],
+    "source": {
+      "repoKey": "acme/customer-api",
+      "file": "src/routes/users.ts",
+      "line": 20,
+      "baseSha": "e6ea718c939ad5fe36652b99243f1517112af0d7",
+      "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5"
+    },
+    "reproduce": {
+      "description": "Search for the route GET /api/users/:param at e6ea718 and 34aa47b, then open acme/customer-web src/api/users.ts:26."
+    },
+    "createdAt": "2026-12-15T19:18:29.923Z"
+  },
+  "undeclaredVariable": {
+    "id": "6b2192859eb07e83ec43f459",
+    "evidenceId": "E-003",
+    "projectId": "6b218fff9eb07e83ec43efda",
+    "pullRequestId": "6b2192859eb07e83ec43f451",
+    "validationRunId": "6b2192859eb07e83ec43f455",
+    "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5",
+    "key": "environment:acme/customer-api:LOG_LEVEL",
+    "category": "environment",
+    "checkName": "Environment variables",
+    "status": "warning",
+    "severity": "medium",
+    "required": false,
+    "title": "LOG_LEVEL is not declared in bifrost.config.json",
+    "summary": "This pull request starts to use LOG_LEVEL at src/server.ts:17. It is listed neither as required nor as optional, so whether the code works without it is not known. It is not set in preview and production. Only variable names were compared, never values.",
+    "executor": "static",
+    "details": {
+      "variable": "LOG_LEVEL",
+      "reason": "newly_referenced",
+      "declaration": "none",
+      "environments": [
+        {
+          "name": "preview",
+          "defined": false,
+          "source": "manifest"
+        },
+        {
+          "name": "production",
+          "defined": false,
+          "source": "manifest"
+        }
+      ],
+      "missingIn": ["preview", "production"],
+      "references": [
+        {
+          "file": "src/server.ts",
+          "line": 17
+        }
+      ],
+      "referencesTotal": 1
+    },
+    "relatedNodeIds": ["env:acme/customer-api:LOG_LEVEL", "module:acme/customer-api:src/server.ts"],
+    "source": {
+      "repoKey": "acme/customer-api",
+      "file": "src/server.ts",
+      "line": 17,
+      "baseSha": "e6ea718c939ad5fe36652b99243f1517112af0d7",
+      "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5"
+    },
+    "reproduce": {
+      "description": "Search the repository for LOG_LEVEL, then add it to env.required or env.optional in bifrost.config.json."
+    },
+    "createdAt": "2026-12-15T19:18:29.923Z"
+  },
+  "missingVariable": {
+    "id": "6b2192859eb07e83ec43f45a",
+    "evidenceId": "E-004",
+    "projectId": "6b218fff9eb07e83ec43efda",
+    "pullRequestId": "6b2192859eb07e83ec43f451",
+    "validationRunId": "6b2192859eb07e83ec43f455",
+    "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5",
+    "key": "environment:acme/customer-api:SESSION_SECRET",
+    "category": "environment",
+    "checkName": "Environment variables",
+    "status": "failed",
+    "severity": "high",
+    "required": true,
+    "title": "SESSION_SECRET is not set in preview",
+    "summary": "This pull request starts to use SESSION_SECRET at src/server.ts:15. It is declared as required. It is not set in preview. Only variable names were compared, never values.",
+    "executor": "static",
+    "details": {
+      "variable": "SESSION_SECRET",
+      "reason": "newly_referenced",
+      "declaration": "required",
+      "environments": [
+        {
+          "name": "preview",
+          "defined": false,
+          "source": "manifest"
+        },
+        {
+          "name": "production",
+          "defined": true,
+          "source": "manifest"
+        }
+      ],
+      "missingIn": ["preview"],
+      "references": [
+        {
+          "file": "src/server.ts",
+          "line": 15
+        }
+      ],
+      "referencesTotal": 1
+    },
+    "relatedNodeIds": [
+      "env:acme/customer-api:SESSION_SECRET",
+      "environment:acme/customer-api:preview",
+      "module:acme/customer-api:src/server.ts"
+    ],
+    "source": {
+      "repoKey": "acme/customer-api",
+      "file": "src/server.ts",
+      "line": 15,
+      "baseSha": "e6ea718c939ad5fe36652b99243f1517112af0d7",
+      "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5"
+    },
+    "reproduce": {
+      "description": "List the variable names set in preview and production and look for SESSION_SECRET."
+    },
+    "createdAt": "2026-12-15T19:18:29.923Z"
+  },
+  "weakerRules": {
+    "id": "6b2192859eb07e83ec43f45c",
+    "evidenceId": "E-006",
+    "projectId": "6b218fff9eb07e83ec43efda",
+    "pullRequestId": "6b2192859eb07e83ec43f451",
+    "validationRunId": "6b2192859eb07e83ec43f455",
+    "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5",
+    "key": "manifest:acme/customer-api",
+    "category": "security",
+    "checkName": "Repository rules",
+    "status": "warning",
+    "severity": "high",
+    "required": false,
+    "title": "3 rules in bifrost.config.json became weaker",
+    "summary": "checks.migrateUp was removed; checks.migrateDown was removed; the criticality of component api was lowered from high to medium. This pull request is already checked with the new rules. Approve it only if the change is intended, for example because the code behind a rule is gone as well.",
+    "executor": "static",
+    "details": {
+      "scannedFiles": 1,
+      "findings": [
+        {
+          "file": "bifrost.config.json",
+          "line": 1,
+          "rule": "check-removed:migrateUp",
+          "message": "checks.migrateUp was removed. It ran \"npm run migrate:check\" and was required."
+        },
+        {
+          "file": "bifrost.config.json",
+          "line": 1,
+          "rule": "check-removed:migrateDown",
+          "message": "checks.migrateDown was removed. It ran \"npm run migrate:check\" and was required."
+        },
+        {
+          "file": "bifrost.config.json",
+          "line": 1,
+          "rule": "criticality-lowered:api",
+          "message": "The criticality of component api was lowered from high to medium."
+        }
+      ]
+    },
+    "relatedNodeIds": ["component:acme/customer-api:api", "repo:acme/customer-api"],
+    "source": {
+      "repoKey": "acme/customer-api",
+      "file": "bifrost.config.json",
+      "baseSha": "e6ea718c939ad5fe36652b99243f1517112af0d7",
+      "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5"
+    },
+    "reproduce": {
+      "description": "Compare bifrost.config.json at commit e6ea718 with commit 34aa47b."
+    },
+    "createdAt": "2026-12-15T19:18:29.923Z"
+  },
+  "droppedField": {
+    "id": "6b2192859eb07e83ec43f45d",
+    "evidenceId": "E-007",
+    "projectId": "6b218fff9eb07e83ec43efda",
+    "pullRequestId": "6b2192859eb07e83ec43f451",
+    "validationRunId": "6b2192859eb07e83ec43f455",
+    "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5",
+    "key": "migration:acme/customer-api/migrations/20261216090000-drop-user-plan.js",
+    "category": "database_migration",
+    "checkName": "Migration review",
+    "status": "failed",
+    "severity": "high",
+    "required": true,
+    "title": "20261216090000-drop-user-plan.js removes or changes data that code still uses",
+    "summary": "Line 3 removes users.plan, but code at the head commit still uses it: src/models/User.ts:31 (declared). There is no down step, so a failed release cannot be rolled back with it. The migration was read, not executed.",
+    "executor": "static",
+    "details": {
+      "executed": false,
+      "file": "migrations/20261216090000-drop-user-plan.js",
+      "changeKind": "added",
+      "hasDown": false,
+      "operations": [
+        {
+          "kind": "dropField",
+          "collection": "users",
+          "field": "plan",
+          "destructive": true,
+          "line": 3
+        }
+      ],
+      "operationsTotal": 1,
+      "findings": [
+        {
+          "rule": "still_referenced",
+          "status": "failed",
+          "severity": "high",
+          "message": "Line 3 removes users.plan, but code at the head commit still uses it: src/models/User.ts:31 (declared).",
+          "line": 3,
+          "references": [
+            {
+              "kind": "model",
+              "repoKey": "acme/customer-api",
+              "file": "src/models/User.ts",
+              "line": 31,
+              "field": "plan",
+              "model": "User",
+              "confidence": "static"
+            }
+          ],
+          "referencesTotal": 1
+        },
+        {
+          "rule": "no_rollback",
+          "status": "warning",
+          "severity": "medium",
+          "message": "There is no down step, so a failed release cannot be rolled back with it.",
+          "references": [],
+          "referencesTotal": 0
+        }
+      ],
+      "findingsTotal": 2
+    },
+    "relatedNodeIds": [
+      "collection:users",
+      "migration:acme/customer-api:migrations/20261216090000-drop-user-plan.js",
+      "module:acme/customer-api:src/models/User.ts"
+    ],
+    "source": {
+      "repoKey": "acme/customer-api",
+      "file": "migrations/20261216090000-drop-user-plan.js",
+      "line": 3,
+      "baseSha": "e6ea718c939ad5fe36652b99243f1517112af0d7",
+      "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5"
+    },
+    "reproduce": {
+      "description": "Open migrations/20261216090000-drop-user-plan.js and compare its steps with the code that uses the same data."
+    },
+    "createdAt": "2026-12-15T19:18:29.923Z"
+  },
+  "secret": {
+    "id": "6b2192859eb07e83ec43f45e",
+    "evidenceId": "E-008",
+    "projectId": "6b218fff9eb07e83ec43efda",
+    "pullRequestId": "6b2192859eb07e83ec43f451",
+    "validationRunId": "6b2192859eb07e83ec43f455",
+    "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5",
+    "key": "secrets:acme/customer-api",
+    "category": "security",
+    "checkName": "Secret scan",
+    "status": "failed",
+    "severity": "critical",
+    "required": true,
+    "title": "AWS access key id in scripts/upload-backup.mjs",
+    "summary": "Found in plain text: AWS access key id at scripts/upload-backup.mjs:2. The value is neither shown nor stored here. Revoke it first, because it stays in the Git history. Then read the new one from the environment. Changed files are searched as a whole, so a credential can be older than this pull request.",
+    "executor": "static",
+    "details": {
+      "scannedFiles": 8,
+      "findings": [
+        {
+          "file": "scripts/upload-backup.mjs",
+          "line": 2,
+          "rule": "aws-access-key",
+          "message": "AWS access key id in plain text."
+        }
+      ]
+    },
+    "relatedNodeIds": [
+      "module:acme/customer-api:scripts/upload-backup.mjs",
+      "repo:acme/customer-api"
+    ],
+    "source": {
+      "repoKey": "acme/customer-api",
+      "file": "scripts/upload-backup.mjs",
+      "line": 2,
+      "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5"
+    },
+    "reproduce": {
+      "description": "Open scripts/upload-backup.mjs at commit 34aa47b and look at line 2."
+    },
+    "createdAt": "2026-12-15T19:18:29.923Z"
+  },
+  "typeErrors": {
+    "id": "6b2192929eb07e83ec43f462",
+    "evidenceId": "E-009",
+    "projectId": "6b218fff9eb07e83ec43efda",
+    "pullRequestId": "6b2192859eb07e83ec43f451",
+    "validationRunId": "6b2192859eb07e83ec43f455",
+    "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5",
+    "key": "runner:acme/customer-api:typecheck",
+    "category": "typecheck",
+    "checkName": "Type check",
+    "status": "failed",
+    "severity": "high",
+    "required": true,
+    "title": "Type check: failed",
+    "summary": "The type checker reported 1 error. src/services/userService.ts:52: Type '\"basic\"' is not assignable to type '\"free\" | \"pro\"'.",
+    "executor": "runner",
+    "details": {
+      "command": "npm run typecheck",
+      "exitCode": 2,
+      "logExcerpt": "> acme-accounts-api@1.4.0 typecheck\n> tsc --noEmit\n\nsrc/services/userService.ts(52,14): error TS2322: Type '\"basic\"' is not assignable to type '\"free\" | \"pro\"'."
+    },
+    "relatedNodeIds": ["component:acme/customer-api:api"],
+    "source": {
+      "repoKey": "acme/customer-api",
+      "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5"
+    },
+    "reproduce": {
+      "command": "npm run typecheck",
+      "description": "Run it in a clean checkout of acme/customer-api."
+    },
+    "startedAt": "2026-12-15T19:18:32.160Z",
+    "finishedAt": "2026-12-15T19:18:37.486Z",
+    "durationMs": 5326,
+    "createdAt": "2026-12-15T19:18:42.259Z"
+  },
+  "failedTests": {
+    "id": "6b2192929eb07e83ec43f463",
+    "evidenceId": "E-010",
+    "projectId": "6b218fff9eb07e83ec43efda",
+    "pullRequestId": "6b2192859eb07e83ec43f451",
+    "validationRunId": "6b2192859eb07e83ec43f455",
+    "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5",
+    "key": "runner:acme/customer-api:unit_tests",
+    "category": "tests",
+    "checkName": "Unit tests",
+    "status": "failed",
+    "severity": "high",
+    "required": true,
+    "title": "Unit tests: 1 of 4 failed",
+    "summary": "1 of 4 tests failed.",
+    "executor": "runner",
+    "details": {
+      "command": "npm test",
+      "exitCode": 1,
+      "total": 4,
+      "passed": 3,
+      "failed": 1,
+      "skipped": 0,
+      "failures": [
+        {
+          "file": "tests/users.test.ts",
+          "name": "sorts by name, then by id, and leaves its input alone",
+          "message": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: + actual - expected [ + '3', '1', '2', - '3' ]"
+        }
+      ],
+      "logExcerpt": "> acme-accounts-api@1.4.0 test\n> node --test \"tests/**/*.test.ts\"\n\n▶ toUserResponse\n  ✔ maps a stored document to the public response (1.5863ms)\n  ✔ does not expose stored fields that are not part of the contract (0.341ms)\n✔ toUserResponse (3.0381ms)\n▶ normalizePlan\n  ✔ serves missing and unknown plans as free (0.3711ms)\n✔ normalizePlan (0.5689ms)\n▶ sortUsers\n  ✖ sorts by name, then by id, and leaves its input alone (14.6785ms)\n✖ sortUsers (15.1166ms)\nℹ tests 4\nℹ suites 3\nℹ pass 3\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 247.7697\n\n✖ failing tests:\n"
+    },
+    "relatedNodeIds": ["component:acme/customer-api:api"],
+    "source": {
+      "repoKey": "acme/customer-api",
+      "headSha": "34aa47b5019403130642e2336a01f6501ea7ceb5"
+    },
+    "reproduce": {
+      "command": "npm test",
+      "description": "Run it in a clean checkout of acme/customer-api."
+    },
+    "startedAt": "2026-12-15T19:18:37.491Z",
+    "finishedAt": "2026-12-15T19:18:38.785Z",
+    "durationMs": 1294,
+    "createdAt": "2026-12-15T19:18:42.259Z"
+  },
+  "unclearCall": {
+    "id": "6b2192b69eb07e83ec43f481",
+    "evidenceId": "E-001",
+    "projectId": "6b218fff9eb07e83ec43efda",
+    "pullRequestId": "6b2192b59eb07e83ec43f47b",
+    "validationRunId": "6b2192b69eb07e83ec43f47f",
+    "headSha": "60e0dbdb8a80f26c041e8a68760590b41bbbf192",
+    "key": "contract:GET /api/:param/:param:acme/customer-web/src/api/orders.ts",
+    "category": "api_contract",
+    "checkName": "API contract compatibility",
+    "status": "warning",
+    "severity": "medium",
+    "required": false,
+    "title": "A call in acme/customer-web could not be assigned to one endpoint",
+    "summary": "The URL has a computed part where the route has a fixed word, so its contract was not compared (acme/customer-web src/api/orders.ts:18). Possible endpoints: GET /api/users/:param (acme/customer-api).",
+    "executor": "static",
+    "details": {
+      "endpointKey": "acme/customer-api GET /api/users/:param",
+      "endpoint": "GET /api/:param/:param",
+      "consumer": {
+        "repoKey": "acme/customer-web",
+        "file": "src/api/orders.ts",
+        "line": 18
+      },
+      "producer": {
+        "repoKey": "acme/customer-api",
+        "file": "src/routes/users.ts",
+        "line": 30,
+        "column": 3,
+        "handlerFile": "src/routes/users.ts"
+      },
+      "candidates": ["acme/customer-api GET /api/users/:param"],
+      "before": "not compared",
+      "after": "not compared",
+      "missingReads": [],
+      "removedFields": [],
+      "addedFields": [],
+      "typeChanges": [],
+      "possibleRenames": [],
+      "consumers": [
+        {
+          "repoKey": "acme/customer-web",
+          "file": "src/api/orders.ts",
+          "line": 18,
+          "reads": ""
+        }
+      ],
+      "confidence": "inferred"
+    },
+    "relatedNodeIds": [
+      "component:acme/customer-api:api",
+      "component:acme/customer-web:web",
+      "endpoint:acme/customer-api:GET /api/users/:param",
+      "module:acme/customer-api:src/routes/users.ts",
+      "module:acme/customer-web:src/api/orders.ts"
+    ],
+    "source": {
+      "repoKey": "acme/customer-web",
+      "file": "src/api/orders.ts",
+      "line": 18,
+      "baseSha": "fb12a704f63c87c4de6dad1e013cf9d9ffa27e7d",
+      "headSha": "60e0dbdb8a80f26c041e8a68760590b41bbbf192"
+    },
+    "reproduce": {
+      "description": "Check which service answers GET /api/:param/:param when it is called at acme/customer-web src/api/orders.ts:18."
+    },
+    "createdAt": "2026-12-15T19:19:18.302Z"
+  },
+  "unservedCall": {
+    "id": "6b2192b69eb07e83ec43f482",
+    "evidenceId": "E-002",
+    "projectId": "6b218fff9eb07e83ec43efda",
+    "pullRequestId": "6b2192b59eb07e83ec43f47b",
+    "validationRunId": "6b2192b69eb07e83ec43f47f",
+    "headSha": "60e0dbdb8a80f26c041e8a68760590b41bbbf192",
+    "key": "contract:GET /api/users/:param/orders:acme/customer-web/src/api/orders.ts",
+    "category": "api_contract",
+    "checkName": "API contract compatibility",
+    "status": "warning",
+    "severity": "medium",
+    "required": false,
+    "title": "No connected repository serves GET /api/users/:param/orders",
+    "summary": "This pull request adds a call to GET /api/users/:param/orders (acme/customer-web src/api/orders.ts:10). It may belong to a service that is not connected, or the path may be wrong.",
+    "executor": "static",
+    "details": {
+      "endpointKey": null,
+      "endpoint": "GET /api/users/:param/orders",
+      "consumer": {
+        "repoKey": "acme/customer-web",
+        "file": "src/api/orders.ts",
+        "line": 10
+      },
+      "producer": null,
+      "servedMethods": [],
+      "before": "unknown",
+      "after": "unknown",
+      "missingReads": [],
+      "removedFields": [],
+      "addedFields": [],
+      "typeChanges": [],
+      "possibleRenames": [],
+      "consumers": [
+        {
+          "repoKey": "acme/customer-web",
+          "file": "src/api/orders.ts",
+          "line": 10,
+          "reads": "id, total"
+        }
+      ],
+      "confidence": "inferred"
+    },
+    "relatedNodeIds": [
+      "component:acme/customer-web:web",
+      "module:acme/customer-web:src/api/orders.ts",
+      "module:acme/customer-web:src/components/OrderList.tsx"
+    ],
+    "source": {
+      "repoKey": "acme/customer-web",
+      "file": "src/api/orders.ts",
+      "line": 10,
+      "baseSha": "fb12a704f63c87c4de6dad1e013cf9d9ffa27e7d",
+      "headSha": "60e0dbdb8a80f26c041e8a68760590b41bbbf192"
+    },
+    "reproduce": {
+      "description": "Open acme/customer-web src/api/orders.ts:10 and look for the route GET /api/users/:param/orders in the connected repositories."
+    },
+    "createdAt": "2026-12-15T19:19:18.302Z"
+  },
+  "wrongMethod": {
+    "id": "6b2192b69eb07e83ec43f485",
+    "evidenceId": "E-005",
+    "projectId": "6b218fff9eb07e83ec43efda",
+    "pullRequestId": "6b2192b59eb07e83ec43f47b",
+    "validationRunId": "6b2192b69eb07e83ec43f47f",
+    "headSha": "60e0dbdb8a80f26c041e8a68760590b41bbbf192",
+    "key": "contract:PUT /api/users:acme/customer-web/src/api/orders.ts",
+    "category": "api_contract",
+    "checkName": "API contract compatibility",
+    "status": "warning",
+    "severity": "medium",
+    "required": false,
+    "title": "No connected repository serves PUT /api/users",
+    "summary": "This pull request adds a call to PUT /api/users (acme/customer-web src/api/orders.ts:14). The path exists, but only for GET.",
+    "executor": "static",
+    "details": {
+      "endpointKey": null,
+      "endpoint": "PUT /api/users",
+      "consumer": {
+        "repoKey": "acme/customer-web",
+        "file": "src/api/orders.ts",
+        "line": 14
+      },
+      "producer": null,
+      "servedMethods": ["GET"],
+      "before": "unknown",
+      "after": "unknown",
+      "missingReads": [],
+      "removedFields": [],
+      "addedFields": [],
+      "typeChanges": [],
+      "possibleRenames": [],
+      "consumers": [
+        {
+          "repoKey": "acme/customer-web",
+          "file": "src/api/orders.ts",
+          "line": 14,
+          "reads": ""
+        }
+      ],
+      "confidence": "inferred"
+    },
+    "relatedNodeIds": [
+      "component:acme/customer-web:web",
+      "module:acme/customer-web:src/api/orders.ts"
+    ],
+    "source": {
+      "repoKey": "acme/customer-web",
+      "file": "src/api/orders.ts",
+      "line": 14,
+      "baseSha": "fb12a704f63c87c4de6dad1e013cf9d9ffa27e7d",
+      "headSha": "60e0dbdb8a80f26c041e8a68760590b41bbbf192"
+    },
+    "reproduce": {
+      "description": "Open acme/customer-web src/api/orders.ts:14 and look for the route PUT /api/users in the connected repositories."
+    },
+    "createdAt": "2026-12-15T19:19:18.302Z"
+  },
+  "changedType": {
+    "id": "6b2192a49eb07e83ec43f46e",
+    "evidenceId": "E-001",
+    "projectId": "6b218fff9eb07e83ec43efda",
+    "pullRequestId": "6b2192a39eb07e83ec43f468",
+    "validationRunId": "6b2192a49eb07e83ec43f46c",
+    "headSha": "1120f77939a72ccccc7ae151229f0186281cee16",
+    "key": "contract:GET /api/users/:param:acme/customer-web/src/api/users.ts",
+    "category": "api_contract",
+    "checkName": "API contract compatibility",
+    "status": "failed",
+    "severity": "critical",
+    "required": true,
+    "title": "GET /api/users/:param changed the type of plan, which acme/customer-web reads",
+    "summary": "The type of plan changed incompatibly (read at acme/customer-web src/components/UserCard.tsx:13). The response changed from { id: string; name: string; email: string; plan: \"free\" | \"pro\" } to { id: string; name: string; email: string; plan: { id: string; seats: number }; contact: { phone: string | null; city: string } } (acme/customer-api src/services/userService.ts:17). The call was matched to this endpoint by path, because the base URL is not known.",
+    "executor": "static",
+    "details": {
+      "endpointKey": "acme/customer-api GET /api/users/:param",
+      "endpoint": "GET /api/users/:param",
+      "consumer": {
+        "repoKey": "acme/customer-web",
+        "file": "src/api/users.ts",
+        "line": 26
+      },
+      "producer": {
+        "repoKey": "acme/customer-api",
+        "file": "src/services/userService.ts",
+        "line": 17,
+        "column": 3,
+        "handlerFile": "src/routes/users.ts"
+      },
+      "before": "{ id: string; name: string; email: string; plan: \"free\" | \"pro\" }",
+      "after": "{ id: string; name: string; email: string; plan: { id: string; seats: number }; contact: { phone: string | null; city: string } }",
+      "missingReads": [],
+      "removedFields": [],
+      "addedFields": ["contact"],
+      "typeChanges": [
+        {
+          "field": "plan",
+          "from": "\"free\" | \"pro\"",
+          "to": "{ id: string; seats: number }"
+        }
+      ],
+      "possibleRenames": [],
+      "consumers": [
+        {
+          "repoKey": "acme/customer-web",
+          "file": "src/api/users.ts",
+          "line": 26,
+          "reads": "email, id, name, plan"
+        }
+      ],
+      "findings": [
+        {
+          "status": "failed",
+          "field": "plan",
+          "text": "The type of plan changed incompatibly",
+          "locations": [
+            {
+              "repoKey": "acme/customer-web",
+              "file": "src/components/UserCard.tsx",
+              "line": 13,
+              "column": 16
+            }
+          ]
+        }
+      ],
+      "confidence": "inferred"
+    },
+    "relatedNodeIds": [
+      "component:acme/customer-api:api",
+      "component:acme/customer-web:web",
+      "endpoint:acme/customer-api:GET /api/users/:param",
+      "module:acme/customer-api:src/routes/users.ts",
+      "module:acme/customer-web:src/api/users.ts",
+      "module:acme/customer-web:src/components/UserCard.tsx",
+      "module:acme/customer-web:src/components/UserList.tsx"
+    ],
+    "source": {
+      "repoKey": "acme/customer-api",
+      "file": "src/services/userService.ts",
+      "line": 17,
+      "baseSha": "e6ea718c939ad5fe36652b99243f1517112af0d7",
+      "headSha": "1120f77939a72ccccc7ae151229f0186281cee16"
+    },
+    "reproduce": {
+      "description": "Compare the response of GET /api/users/:param at acme/customer-api src/services/userService.ts:17 between e6ea718 and 1120f77 with its use at acme/customer-web src/components/UserCard.tsx:13."
+    },
+    "createdAt": "2026-12-15T19:19:00.800Z"
+  },
+  "changedDeclaredType": {
+    "id": "6b2192a49eb07e83ec43f46f",
+    "evidenceId": "E-002",
+    "projectId": "6b218fff9eb07e83ec43efda",
+    "pullRequestId": "6b2192a39eb07e83ec43f468",
+    "validationRunId": "6b2192a49eb07e83ec43f46c",
+    "headSha": "1120f77939a72ccccc7ae151229f0186281cee16",
+    "key": "contract:GET /api/users:acme/customer-web/src/api/users.ts",
+    "category": "api_contract",
+    "checkName": "API contract compatibility",
+    "status": "warning",
+    "severity": "medium",
+    "required": false,
+    "title": "GET /api/users and acme/customer-web may not agree",
+    "summary": "The type of items.plan changed and no longer matches the declared type; no read was found (declared for the call at acme/customer-web src/api/users.ts:21). The response changed from { items: { id: string; name: string; email: string; plan: \"free\" | \"pro\" }[] } to { items: { id: string; name: string; email: string; plan: { id: string; seats: number }; contact: { phone: string | null; city: string } }[] } (acme/customer-api src/services/userService.ts:17). The call was matched to this endpoint by path, because the base URL is not known.",
+    "executor": "static",
+    "details": {
+      "endpointKey": "acme/customer-api GET /api/users",
+      "endpoint": "GET /api/users",
+      "consumer": {
+        "repoKey": "acme/customer-web",
+        "file": "src/api/users.ts",
+        "line": 21
+      },
+      "producer": {
+        "repoKey": "acme/customer-api",
+        "file": "src/services/userService.ts",
+        "line": 17,
+        "column": 3,
+        "handlerFile": "src/routes/users.ts"
+      },
+      "before": "{ items: { id: string; name: string; email: string; plan: \"free\" | \"pro\" }[] }",
+      "after": "{ items: { id: string; name: string; email: string; plan: { id: string; seats: number }; contact: { phone: string | null; city: string } }[] }",
+      "missingReads": [],
+      "removedFields": [],
+      "addedFields": ["items.contact"],
+      "typeChanges": [
+        {
+          "field": "items.plan",
+          "from": "\"free\" | \"pro\"",
+          "to": "{ id: string; seats: number }"
+        }
+      ],
+      "possibleRenames": [],
+      "consumers": [
+        {
+          "repoKey": "acme/customer-web",
+          "file": "src/api/users.ts",
+          "line": 21,
+          "reads": "items, items.email, items.id, items.name, items.plan"
+        }
+      ],
+      "findings": [
+        {
+          "status": "warning",
+          "field": "items.plan",
+          "text": "The type of items.plan changed and no longer matches the declared type; no read was found",
+          "locations": [
+            {
+              "repoKey": "acme/customer-web",
+              "file": "src/api/users.ts",
+              "line": 21,
+              "column": 27
+            }
+          ]
+        }
+      ],
+      "confidence": "inferred"
+    },
+    "relatedNodeIds": [
+      "component:acme/customer-api:api",
+      "component:acme/customer-web:web",
+      "endpoint:acme/customer-api:GET /api/users",
+      "module:acme/customer-api:src/routes/users.ts",
+      "module:acme/customer-web:src/api/users.ts",
+      "module:acme/customer-web:src/components/UserCard.tsx",
+      "module:acme/customer-web:src/components/UserList.tsx"
+    ],
+    "source": {
+      "repoKey": "acme/customer-api",
+      "file": "src/services/userService.ts",
+      "line": 17,
+      "baseSha": "e6ea718c939ad5fe36652b99243f1517112af0d7",
+      "headSha": "1120f77939a72ccccc7ae151229f0186281cee16"
+    },
+    "reproduce": {
+      "description": "Compare the response of GET /api/users at acme/customer-api src/services/userService.ts:17 between e6ea718 and 1120f77 with its use at acme/customer-web src/api/users.ts:21."
+    },
+    "createdAt": "2026-12-15T19:19:00.800Z"
+  }
+}
