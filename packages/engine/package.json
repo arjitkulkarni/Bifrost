@@ -1,0 +1,27 @@
+{
+  "name": "@bifrost/engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bifröst analysis engine: TypeScript-aware extraction, Change Impact Graph, contract/migration/environment checks, validation planning and deterministic risk scoring. Pure functions, no I/O.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./risk": "./src/risk/score.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@bifrost/shared": "1.0.0",
+    "picomatch": "^4.0.7",
+    "typescript6": "npm:typescript@^6.0.3",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/picomatch": "^4.0.3"
+  }
+}
