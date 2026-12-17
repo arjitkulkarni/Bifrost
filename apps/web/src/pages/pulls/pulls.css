@@ -1,0 +1,73 @@
+/*
+ * The two moving objects of a report, drawn with CSS 3D transforms.
+ *
+ * Plates turn over instead of fading because the turn says what happened: the back is "no answer
+ * yet", the front is the answer. Re-running turns them all back, and each one turns again when
+ * its own check reports.
+ */
+.plate {
+  perspective: 60rem;
+}
+.plate-turn {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 520ms var(--ease-out-soft);
+  transition-delay: var(--delay, 0ms);
+}
+.plate[data-waiting='true'] .plate-turn {
+  transform: rotateX(-180deg);
+}
+.plate-face {
+  height: 100%;
+  backface-visibility: hidden;
+}
+.plate-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(180deg);
+}
+
+/* Marks "no result": the hatch has to be told apart from a quiet pass without reading the word. */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklab, var(--bf-ink-muted) 15%, transparent) 0 1px,
+    transparent 1px 7px
+  );
+}
+
+/* The decision stands proud of the panel, with an edge in its own colour. */
+.decision-plate {
+  --edge: color-mix(in oklab, var(--plate-tone) 38%, var(--bf-bg-1));
+  border: 1px solid var(--edge);
+  background: linear-gradient(var(--plate-tint), var(--plate-tint)), var(--bf-bg-1);
+  box-shadow:
+    0 1px 0 var(--edge),
+    0 2px 0 var(--edge),
+    0 3px 0 var(--edge),
+    0 4px 0 var(--edge),
+    0 14px 22px -14px color-mix(in oklab, var(--plate-tone) 45%, transparent);
+}
+.decision-plate.plate-back {
+  border-style: dashed;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklab, var(--bf-ink-muted) 12%, transparent) 0 1px,
+      transparent 1px 9px
+    ),
+    var(--bf-bg-1);
+  box-shadow: none;
+}
+
+/* A report that changed under the reader announces itself once. */
+.settle {
+  animation: settle 600ms var(--ease-out-soft);
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
