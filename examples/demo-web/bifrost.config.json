@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "components": [
+    {
+      "id": "web",
+      "name": "Accounts web app",
+      "kind": "frontend",
+      "criticality": "high",
+      "paths": ["src/**", "tests/**", "index.html", "vite.config.ts"]
+    }
+  ],
+  "api": { "clients": ["fetch", "getJson"], "baseUrlIdentifiers": ["API_URL"] },
+  "env": {
+    "required": ["VITE_API_URL"],
+    "environments": {
+      "preview": ["VITE_API_URL"],
+      "production": ["VITE_API_URL"]
+    }
+  },
+  "checks": {
+    "typecheck": { "command": "npm run typecheck" },
+    "test": { "command": "npm test" },
+    "build": { "command": "npm run build" }
+  }
+}

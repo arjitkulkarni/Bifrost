@@ -1,0 +1,104 @@
+# Runs the checks declared in bifrost.config.json for one commit of a pull request.
+#
+# Bifröst starts this workflow and reads its artifact. Keep it on the default branch, together with
+# .github/bifrost-runner.mjs: GitHub takes both from there, so a pull request cannot change them.
+#
+# The commands do come from the pull request. They can read and forge everything in this job.
+# Therefore: no secrets here, no write permissions, no caches, and nothing after the checks but
+# handing over the results.
+
+name: Bifröst validation
+# Bifröst finds its run by the correlation id at the end of this title.
+run-name: Bifröst validation ${{ inputs.correlationId }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      request:
+        description: What to check, as JSON. Filled in by Bifröst.
+        required: true
+        type: string
+      correlationId:
+        description: Connects this run with the one in Bifröst.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Checks
+    runs-on: ubuntu-latest
+    # Keep this below RUNNER_TIMEOUT_MINUTES of Bifröst (30 by default), which also counts the time
+    # that a run waits for a machine.
+    timeout-minutes: 25
+    steps:
+      - name: Get the runner from the default branch
+        uses: actions/checkout@v7
+        with:
+          path: bifrost
+          sparse-checkout: .github/bifrost-runner.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Get the commit to check
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ fromJSON(inputs.request).headSha }}
+          path: head
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          # Code of a pull request must not fill a cache that the default branch uses.
+          package-manager-cache: false
+
+      - name: Install the dependencies
+        id: install
+        # A failed installation is a result too: every check is then reported as not run.
+        continue-on-error: true
+        timeout-minutes: 8
+        working-directory: head
+        shell: bash
+        run: |
+          {
+            if [ -f package-lock.json ] || [ -f npm-shrinkwrap.json ]; then
+              npm ci
+            elif [ -f pnpm-lock.yaml ]; then
+              corepack enable && pnpm install --frozen-lockfile
+            elif [ -f yarn.lock ] && [ -f .yarnrc.yml ]; then
+              corepack enable && yarn install --immutable
+            elif [ -f yarn.lock ]; then
+              corepack enable && yarn install --frozen-lockfile
+            elif [ -f package.json ]; then
+              npm install
+            else
+              echo 'There is no package.json, so nothing was installed.'
+            fi
+          } 2>&1 | tee "$RUNNER_TEMP/bifrost-install.log"
+
+      - name: Run the checks
+        working-directory: head
+        shell: bash
+        # Never write an input into the script itself: it would become part of the program.
+        env:
+          REQUEST: ${{ inputs.request }}
+          BIFROST_MAX_MINUTES: 15
+          BIFROST_SETUP_OUTCOME: ${{ steps.install.outcome }}
+          BIFROST_SETUP_LOG: ${{ runner.temp }}/bifrost-install.log
+        run: |
+          printf '%s' "$REQUEST" > "$RUNNER_TEMP/bifrost-request.json"
+          exec node "$GITHUB_WORKSPACE/bifrost/.github/bifrost-runner.mjs" \
+            "$RUNNER_TEMP/bifrost-request.json" "$RUNNER_TEMP/bifrost-results.json"
+
+      - name: Hand over the results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bifrost-results
+          path: ${{ runner.temp }}/bifrost-results.json
+          if-no-files-found: error
+          retention-days: 5
