@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "components": [
+    {
+      "id": "api",
+      "name": "Accounts API",
+      "kind": "backend",
+      "criticality": "high",
+      "paths": ["src/**", "tests/**", "migrations/**", "scripts/**"]
+    }
+  ],
+  "database": { "kind": "mongodb", "migrationsDir": "migrations" },
+  "env": {
+    "required": ["MONGODB_URI"],
+    "optional": ["PORT"],
+    "environments": {
+      "preview": ["MONGODB_URI"],
+      "production": ["MONGODB_URI", "PORT"]
+    }
+  },
+  "checks": {
+    "typecheck": { "command": "npm run typecheck" },
+    "test": { "command": "npm test" },
+    "migrateUp": { "command": "npm run migrate:check", "timeoutSeconds": 120 },
+    "migrateDown": { "command": "npm run migrate:check", "timeoutSeconds": 120 }
+  }
+}

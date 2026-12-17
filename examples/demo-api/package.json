@@ -1,0 +1,25 @@
+{
+  "name": "acme-accounts-api",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Acme Accounts API (demo): a small Express + Mongoose service used to demonstrate Bifröst. Not a real product.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "migrate:check": "node scripts/migration-dry-run.mjs"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.13.5"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

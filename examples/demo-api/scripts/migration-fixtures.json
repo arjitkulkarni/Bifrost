@@ -1,0 +1,24 @@
+{
+  "users": [
+    {
+      "_id": "665f1c2a9d3e4b0012a1b001",
+      "name": "Ada Lovelace",
+      "email": "ada@example.com",
+      "plan": "pro",
+      "createdAt": "2026-01-05T10:00:00.000Z"
+    },
+    {
+      "_id": "665f1c2a9d3e4b0012a1b002",
+      "name": "Grace Hopper",
+      "email": "grace@example.com",
+      "plan": "free",
+      "createdAt": "2026-02-11T08:30:00.000Z"
+    },
+    {
+      "_id": "665f1c2a9d3e4b0012a1b003",
+      "name": "Alan Turing",
+      "email": "alan@example.com",
+      "createdAt": "2026-03-20T16:45:00.000Z"
+    }
+  ]
+}
