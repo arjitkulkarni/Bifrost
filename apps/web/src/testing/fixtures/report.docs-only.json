@@ -1,0 +1,328 @@
+{
+  "pullRequest": {
+    "id": "6b218da19eb07e83ec43ebfe",
+    "projectId": "6b218d449eb07e83ec43ea92",
+    "repositoryId": "6b218d489eb07e83ec43ea97",
+    "repoFullName": "acme/customer-web",
+    "number": 2,
+    "title": "Add notes",
+    "author": "Robin Vance",
+    "htmlUrl": null,
+    "baseBranch": "main",
+    "headBranch": "small-copy",
+    "headSha": "667a499c5d2bc15c0bb9371f0b69f7caa984fc09",
+    "githubState": "open",
+    "pipelineState": "reported",
+    "decision": "READY",
+    "riskScore": 0,
+    "riskBand": "low",
+    "impactCoveragePercent": null,
+    "affectedComponents": 0,
+    "openedAt": "2026-12-15T18:57:36.781Z",
+    "updatedAt": "2026-12-15T18:57:38.489Z",
+    "pipelineError": null,
+    "body": ""
+  },
+  "changes": [
+    {
+      "repoKey": "acme/customer-web",
+      "path": "NOTES.md",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "componentNodeId": null
+    }
+  ],
+  "impact": {
+    "changed": [],
+    "impacted": [],
+    "affectedComponents": [],
+    "limitations": []
+  },
+  "impactGraph": {
+    "nodes": [],
+    "edges": []
+  },
+  "plan": {
+    "checks": [],
+    "unvalidatedNodeIds": [],
+    "notes": ["No code in acme/customer-web is affected by this change, so no checks are planned."]
+  },
+  "validationRuns": [
+    {
+      "id": "6b218da29eb07e83ec43ec02",
+      "pullRequestId": "6b218da19eb07e83ec43ebfe",
+      "headSha": "667a499c5d2bc15c0bb9371f0b69f7caa984fc09",
+      "status": "completed",
+      "trigger": "manual",
+      "runner": "static_only",
+      "externalRunId": null,
+      "externalRunUrl": null,
+      "checksPlanned": 1,
+      "checksCompleted": 1,
+      "startedAt": "2026-12-15T18:57:38.429Z",
+      "finishedAt": "2026-12-15T18:57:38.429Z",
+      "error": null,
+      "createdAt": "2026-12-15T18:57:38.429Z",
+      "notes": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "6b218da29eb07e83ec43ec04",
+      "evidenceId": "E-001",
+      "projectId": "6b218d449eb07e83ec43ea92",
+      "pullRequestId": "6b218da19eb07e83ec43ebfe",
+      "validationRunId": "6b218da29eb07e83ec43ec02",
+      "headSha": "667a499c5d2bc15c0bb9371f0b69f7caa984fc09",
+      "key": "secrets:acme/customer-web",
+      "category": "security",
+      "checkName": "Secret scan",
+      "status": "passed",
+      "severity": "info",
+      "required": true,
+      "title": "No credentials found in the changed files",
+      "summary": "1 changed file was searched for credentials of a known format: access tokens, API keys, private keys, signed web tokens and connection strings with a password. None was found. A password or key without such a format is not recognised.",
+      "executor": "static",
+      "details": {
+        "scannedFiles": 1,
+        "findings": []
+      },
+      "relatedNodeIds": ["repo:acme/customer-web"],
+      "source": {
+        "repoKey": "acme/customer-web",
+        "headSha": "667a499c5d2bc15c0bb9371f0b69f7caa984fc09"
+      },
+      "reproduce": {
+        "description": "Search the changed files at commit 667a499 for access tokens, private keys and passwords in addresses."
+      },
+      "createdAt": "2026-12-15T18:57:38.429Z"
+    }
+  ],
+  "risk": {
+    "id": "41e119e0d16ebb286faeae2e",
+    "pullRequestId": "6b218da19eb07e83ec43ebfe",
+    "headSha": "667a499c5d2bc15c0bb9371f0b69f7caa984fc09",
+    "score": 0,
+    "band": "low",
+    "decision": "READY",
+    "decisionReasons": [
+      "1 check ran and passed (E-001) and the risk score of 0 is below the warning threshold of 25."
+    ],
+    "factors": [
+      {
+        "key": "C",
+        "name": "Contract risk",
+        "weight": 0.25,
+        "score": 0,
+        "contribution": 0,
+        "applicable": false,
+        "evidenceIds": [],
+        "rationale": ["No API contract evidence was produced, so this factor was not assessed."]
+      },
+      {
+        "key": "D",
+        "name": "Dependency impact",
+        "weight": 0.2,
+        "score": 0,
+        "contribution": 0,
+        "applicable": false,
+        "evidenceIds": [],
+        "rationale": [
+          "The impact analysis found no affected code, so this factor was not assessed."
+        ]
+      },
+      {
+        "key": "T",
+        "name": "Test evidence",
+        "weight": 0.2,
+        "score": 0,
+        "contribution": 0,
+        "applicable": false,
+        "evidenceIds": [],
+        "rationale": [
+          "No test, type check or build evidence was produced, so this factor was not assessed."
+        ]
+      },
+      {
+        "key": "M",
+        "name": "Migration risk",
+        "weight": 0.15,
+        "score": 0,
+        "contribution": 0,
+        "applicable": false,
+        "evidenceIds": [],
+        "rationale": [
+          "No database migration evidence was produced, so this factor was not assessed."
+        ]
+      },
+      {
+        "key": "E",
+        "name": "Environment risk",
+        "weight": 0.1,
+        "score": 0,
+        "contribution": 0,
+        "applicable": true,
+        "evidenceIds": ["E-001"],
+        "rationale": ["The only check passed (E-001)."]
+      },
+      {
+        "key": "P",
+        "name": "Preview validation",
+        "weight": 0.1,
+        "score": 0,
+        "contribution": 0,
+        "applicable": false,
+        "evidenceIds": [],
+        "rationale": ["No preview evidence was produced, so this factor was not assessed."]
+      }
+    ],
+    "gates": [
+      {
+        "gateId": "breaking-contract",
+        "description": "A confirmed breaking API contract change blocks promotion.",
+        "passed": true,
+        "evidenceIds": [],
+        "message": "There was no required API contract evidence to inspect, so this gate does not block."
+      },
+      {
+        "gateId": "required-tests",
+        "description": "A failed required test cannot be averaged away by other passing checks.",
+        "passed": true,
+        "evidenceIds": [],
+        "message": "There was no required test evidence to inspect, so this gate does not block."
+      },
+      {
+        "gateId": "typecheck",
+        "description": "A failed required type check blocks promotion.",
+        "passed": true,
+        "evidenceIds": [],
+        "message": "There was no required type check evidence to inspect, so this gate does not block."
+      },
+      {
+        "gateId": "build",
+        "description": "A failed required build blocks promotion.",
+        "passed": true,
+        "evidenceIds": [],
+        "message": "There was no required build evidence to inspect, so this gate does not block."
+      },
+      {
+        "gateId": "migration-execution",
+        "description": "An unsuccessful required migration test blocks promotion.",
+        "passed": true,
+        "evidenceIds": [],
+        "message": "There was no required database migration evidence to inspect, so this gate does not block."
+      },
+      {
+        "gateId": "security",
+        "description": "A failed mandatory security check blocks promotion.",
+        "passed": true,
+        "evidenceIds": ["E-001"],
+        "message": "The only required security check did not fail."
+      }
+    ],
+    "impactCoverage": {
+      "covered": 0,
+      "total": 0,
+      "percent": null,
+      "coveredComponents": [],
+      "uncoveredComponents": [],
+      "failedComponents": [],
+      "limitations": []
+    },
+    "missingRequired": [],
+    "unknowns": [],
+    "policyVersion": "policy@1",
+    "calculationVersion": "risk-model@1.0.0",
+    "inputHash": "ab9184895148a5394cb89a017afbc7f53bc7ac3b9071f2b8f67be4cdb227b3bf",
+    "weights": {
+      "C": 0.25,
+      "D": 0.2,
+      "T": 0.2,
+      "M": 0.15,
+      "E": 0.1,
+      "P": 0.1
+    },
+    "createdAt": "2026-12-15T18:57:38.484Z"
+  },
+  "ai": {
+    "id": "93e66dabe1dea0d72d4cd7a3",
+    "pullRequestId": "6b218da19eb07e83ec43ebfe",
+    "headSha": "667a499c5d2bc15c0bb9371f0b69f7caa984fc09",
+    "source": "deterministic",
+    "model": null,
+    "promptVersion": "deterministic-explanation@1.0.0",
+    "decisionAtGeneration": "READY",
+    "headline": "Ready to merge: no check found a problem",
+    "summary": "No check stands in the way of this change. 1 check found no problem (E-001).",
+    "overallSeverity": "info",
+    "findings": [],
+    "hypotheses": [],
+    "remediationPlan": [],
+    "reviewerChecklist": ["Read the change once. No check found a problem in it."],
+    "unknowns": ["No test result belongs to this analysis."],
+    "prSummaryMarkdown": "### Ready to merge: no check found a problem\n\nDecision `READY`, risk score 0 (low), commit `667a499`.\n\nNo check stands in the way of this change. 1 check found no problem (E-001).",
+    "validation": {
+      "schemaValid": true,
+      "demotedFindings": 0,
+      "rejectedEvidenceIds": [],
+      "notes": ["Written by fixed rules from the evidence."]
+    },
+    "usage": null,
+    "error": "No language model is connected, because XAI_API_KEY is not set on this server.",
+    "createdAt": "2026-12-15T18:57:38.525Z"
+  },
+  "approvals": [],
+  "approvalState": {
+    "required": 1,
+    "validApprovals": 0,
+    "blockedBy": null,
+    "canApprove": true,
+    "reason": null,
+    "approvedForRelease": false
+  },
+  "timeline": [
+    {
+      "at": "2026-12-15T18:57:36.781Z",
+      "type": "opened",
+      "title": "Opened #2",
+      "detail": "small-copy into main",
+      "actor": "Robin Vance"
+    },
+    {
+      "at": "2026-12-15T18:57:38.429Z",
+      "type": "analysis",
+      "title": "Change analysed",
+      "detail": "1 changed file in 667a499, 0 affected components"
+    },
+    {
+      "at": "2026-12-15T18:57:38.429Z",
+      "type": "validation_started",
+      "title": "Validation started",
+      "detail": "1 check for 667a499"
+    },
+    {
+      "at": "2026-12-15T18:57:38.429Z",
+      "type": "validation_finished",
+      "title": "Validation finished",
+      "detail": "1 of 1 checks gave a result"
+    },
+    {
+      "at": "2026-12-15T18:57:38.484Z",
+      "type": "decision",
+      "title": "Decision: READY",
+      "detail": "Risk score 0"
+    }
+  ],
+  "limitations": [],
+  "comparedWith": [
+    {
+      "repositoryId": "6b218d479eb07e83ec43ea94",
+      "repoFullName": "acme/customer-api",
+      "branch": "main",
+      "sha": "63908a44fae5aa655da8e199d10c5d0e1a161e1d",
+      "movedOn": false
+    }
+  ],
+  "earlierDecision": null
+}

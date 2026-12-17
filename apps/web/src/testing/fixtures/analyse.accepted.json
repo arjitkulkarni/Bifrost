@@ -1,0 +1,23 @@
+{
+  "id": "6b218d4c9eb07e83ec43eb2f",
+  "projectId": "6b218d449eb07e83ec43ea92",
+  "repositoryId": "6b218d479eb07e83ec43ea94",
+  "repoFullName": "acme/customer-api",
+  "number": 1,
+  "title": "Rename name to fullName in user responses",
+  "author": "Robin Vance",
+  "htmlUrl": null,
+  "baseBranch": "main",
+  "headBranch": "rename-full-name",
+  "headSha": "ad6f78d08106eecae0af440f2da6edbb93d617f7",
+  "githubState": "open",
+  "pipelineState": "analysing",
+  "decision": null,
+  "riskScore": null,
+  "riskBand": null,
+  "impactCoveragePercent": null,
+  "affectedComponents": 0,
+  "openedAt": "2026-12-15T18:56:12.512Z",
+  "updatedAt": "2026-12-15T18:56:12.872Z",
+  "pipelineError": null
+}

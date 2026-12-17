@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "environment": "development",
+  "features": {
+    "grokConfigured": false,
+    "githubServerToken": false,
+    "vercelServerToken": false,
+    "localRepositories": true,
+    "localRunner": true,
+    "inMemoryDatabase": true,
+    "workerMode": "inline"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "queued": 0,
+  "running": 0,
+  "dead": 0,
+  "oldestQueuedAt": null,
+  "recentFailures": []
+}

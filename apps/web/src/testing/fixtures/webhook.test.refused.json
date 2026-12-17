@@ -1,0 +1,30 @@
+{
+  "simulated": false,
+  "url": "http://localhost:4998/webhook/release",
+  "headers": {
+    "Content-Type": "application/json",
+    "User-Agent": "Bifrost/1.0",
+    "X-Bifrost-Event": "pull_request.blocked",
+    "X-Bifrost-Delivery": "b40bed43-5e14-4f23-8b93-dd68515ee685",
+    "X-Bifrost-Timestamp": "1797361096",
+    "X-Bifrost-Signature": "sha256=5b0ffa8e41f552cdc73c423b16439d1f0081bf0b21bff1a91acc57c9f409202e"
+  },
+  "envelope": {
+    "id": "b40bed43-5e14-4f23-8b93-dd68515ee685",
+    "type": "pull_request.blocked",
+    "occurredAt": "2026-12-15T18:58:16.639Z",
+    "organizationId": "6b218d449eb07e83ec43ea8e",
+    "projectId": "6b218d449eb07e83ec43ea92",
+    "data": {
+      "test": true,
+      "pullRequestId": "6b218da19eb07e83ec43ebfe",
+      "repository": "acme/customer-web",
+      "number": 2,
+      "title": "Add notes"
+    }
+  },
+  "testedAt": "2026-12-15T18:58:16.639Z",
+  "responseStatus": 404,
+  "error": "The receiver answered 404 (Not Found): workflow not active",
+  "durationMs": 6
+}

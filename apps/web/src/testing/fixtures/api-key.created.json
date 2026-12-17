@@ -1,0 +1,12 @@
+{
+  "resource": {
+    "id": "6b218da39eb07e83ec43ec0c",
+    "name": "Nightly sweep",
+    "prefix": "bfk_w9EMab1Q",
+    "scopes": ["jobs:sweep", "analytics:read"],
+    "lastUsedAt": null,
+    "expiresAt": null,
+    "createdAt": "2026-12-15T18:57:39.891Z"
+  },
+  "secret": "bfk_w9EMab1Q00000000000000000000000000000000000"
+}

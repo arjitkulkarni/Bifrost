@@ -1,0 +1,86 @@
+[
+  {
+    "id": "6b218d449eb07e83ec43ea92",
+    "name": "Customer platform",
+    "slug": "customer-platform",
+    "description": "The accounts API and the web app that reads it.",
+    "policy": {
+      "version": "policy@1",
+      "weights": {
+        "C": 0.25,
+        "D": 0.2,
+        "T": 0.2,
+        "M": 0.15,
+        "E": 0.1,
+        "P": 0.1
+      },
+      "bands": {
+        "moderate": 25,
+        "high": 50,
+        "critical": 75
+      },
+      "blockAtScore": 75,
+      "warnAtScore": 25,
+      "gates": [
+        {
+          "id": "breaking-contract",
+          "description": "A confirmed breaking API contract change blocks promotion.",
+          "category": "api_contract",
+          "when": "failed",
+          "requiredOnly": true,
+          "enabled": true
+        },
+        {
+          "id": "required-tests",
+          "description": "A failed required test cannot be averaged away by other passing checks.",
+          "category": "tests",
+          "when": "failed",
+          "requiredOnly": true,
+          "enabled": true
+        },
+        {
+          "id": "typecheck",
+          "description": "A failed required type check blocks promotion.",
+          "category": "typecheck",
+          "when": "failed",
+          "requiredOnly": true,
+          "enabled": true
+        },
+        {
+          "id": "build",
+          "description": "A failed required build blocks promotion.",
+          "category": "build",
+          "when": "failed",
+          "requiredOnly": true,
+          "enabled": true
+        },
+        {
+          "id": "migration-execution",
+          "description": "An unsuccessful required migration test blocks promotion.",
+          "category": "database_migration",
+          "when": "failed",
+          "requiredOnly": true,
+          "enabled": true
+        },
+        {
+          "id": "security",
+          "description": "A failed mandatory security check blocks promotion.",
+          "category": "security",
+          "when": "failed",
+          "requiredOnly": true,
+          "enabled": true
+        }
+      ],
+      "approvalsRequired": {
+        "READY": 1,
+        "READY_WITH_WARNINGS": 1
+      }
+    },
+    "repositoryCount": 2,
+    "componentCount": 2,
+    "openPullRequests": 0,
+    "lastDecision": null,
+    "createdAt": "2026-12-15T18:56:04.673Z",
+    "updatedAt": "2026-12-15T18:56:04.673Z"
+  }
+]

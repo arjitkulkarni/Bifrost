@@ -1,0 +1,856 @@
+[
+  {
+    "pullRequestId": "6b218d689eb07e83ec43eb55",
+    "number": 1,
+    "title": "Show the phone number on the user card",
+    "repoFullName": "acme/customer-web",
+    "running": false,
+    "evidence": [
+      {
+        "evidenceId": "E-001",
+        "key": "contract:GET /api/users/:param:acme/customer-web/src/api/users.ts",
+        "category": "api_contract",
+        "status": "failed",
+        "severity": "critical",
+        "required": true,
+        "executor": "static",
+        "relatedNodeIds": [
+          "component:acme/customer-api:api",
+          "component:acme/customer-web:web",
+          "endpoint:acme/customer-api:GET /api/users/:param",
+          "module:acme/customer-api:src/routes/users.ts",
+          "module:acme/customer-web:src/api/users.ts",
+          "module:acme/customer-web:src/components/UserCard.tsx",
+          "module:acme/customer-web:src/components/UserList.tsx"
+        ]
+      },
+      {
+        "evidenceId": "E-002",
+        "key": "contract:GET /api/users:acme/customer-web/src/api/users.ts",
+        "category": "api_contract",
+        "status": "warning",
+        "severity": "medium",
+        "required": false,
+        "executor": "static",
+        "relatedNodeIds": [
+          "component:acme/customer-api:api",
+          "component:acme/customer-web:web",
+          "endpoint:acme/customer-api:GET /api/users",
+          "module:acme/customer-api:src/routes/users.ts",
+          "module:acme/customer-web:src/api/users.ts",
+          "module:acme/customer-web:src/components/UserCard.tsx",
+          "module:acme/customer-web:src/components/UserList.tsx"
+        ]
+      },
+      {
+        "evidenceId": "E-003",
+        "key": "impact:acme/customer-web",
+        "category": "impact",
+        "status": "passed",
+        "severity": "info",
+        "required": false,
+        "executor": "static",
+        "relatedNodeIds": [
+          "module:acme/customer-web:src/api/users.ts",
+          "module:acme/customer-web:src/components/UserCard.tsx",
+          "test:acme/customer-web:tests/users.test.ts"
+        ]
+      },
+      {
+        "evidenceId": "E-004",
+        "key": "secrets:acme/customer-web",
+        "category": "security",
+        "status": "passed",
+        "severity": "info",
+        "required": true,
+        "executor": "static",
+        "relatedNodeIds": ["repo:acme/customer-web"]
+      },
+      {
+        "evidenceId": "E-005",
+        "key": "runner:acme/customer-web:typecheck",
+        "category": "typecheck",
+        "status": "passed",
+        "severity": "info",
+        "required": true,
+        "executor": "runner",
+        "relatedNodeIds": ["component:acme/customer-web:web"]
+      },
+      {
+        "evidenceId": "E-006",
+        "key": "runner:acme/customer-web:unit_tests",
+        "category": "tests",
+        "status": "passed",
+        "severity": "info",
+        "required": true,
+        "executor": "runner",
+        "relatedNodeIds": ["component:acme/customer-web:web"]
+      },
+      {
+        "evidenceId": "E-007",
+        "key": "runner:acme/customer-web:build",
+        "category": "build",
+        "status": "passed",
+        "severity": "info",
+        "required": true,
+        "executor": "runner",
+        "relatedNodeIds": ["component:acme/customer-web:web"]
+      }
+    ],
+    "impact": {
+      "changed": [
+        {
+          "nodeId": "module:acme/customer-web:src/api/users.ts",
+          "reason": "file_modified"
+        },
+        {
+          "nodeId": "module:acme/customer-web:src/components/UserCard.tsx",
+          "reason": "file_modified"
+        },
+        {
+          "nodeId": "test:acme/customer-web:tests/users.test.ts",
+          "reason": "file_modified"
+        }
+      ],
+      "impacted": [
+        {
+          "nodeId": "module:acme/customer-web:src/api/users.ts",
+          "distance": 0,
+          "path": ["module:acme/customer-web:src/api/users.ts"],
+          "via": [],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "module:acme/customer-web:src/components/UserCard.tsx",
+          "distance": 0,
+          "path": ["module:acme/customer-web:src/components/UserCard.tsx"],
+          "via": [],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "test:acme/customer-web:tests/users.test.ts",
+          "distance": 0,
+          "path": ["test:acme/customer-web:tests/users.test.ts"],
+          "via": [],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "component:acme/customer-web:web",
+          "distance": 1,
+          "path": ["module:acme/customer-web:src/api/users.ts", "component:acme/customer-web:web"],
+          "via": ["contains"],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "module:acme/customer-web:src/components/App.tsx",
+          "distance": 1,
+          "path": [
+            "module:acme/customer-web:src/api/users.ts",
+            "module:acme/customer-web:src/components/App.tsx"
+          ],
+          "via": ["imports"],
+          "confidence": "static"
+        },
+        {
+          "nodeId": "module:acme/customer-web:src/components/UserList.tsx",
+          "distance": 1,
+          "path": [
+            "module:acme/customer-web:src/api/users.ts",
+            "module:acme/customer-web:src/components/UserList.tsx"
+          ],
+          "via": ["imports"],
+          "confidence": "static"
+        },
+        {
+          "nodeId": "module:acme/customer-web:src/main.tsx",
+          "distance": 2,
+          "path": [
+            "module:acme/customer-web:src/api/users.ts",
+            "module:acme/customer-web:src/components/App.tsx",
+            "module:acme/customer-web:src/main.tsx"
+          ],
+          "via": ["imports", "imports"],
+          "confidence": "static"
+        }
+      ],
+      "affectedComponents": ["component:acme/customer-web:web"],
+      "limitations": []
+    },
+    "componentCriticality": {
+      "component:acme/customer-web:web": "high"
+    }
+  },
+  {
+    "pullRequestId": "6b218d689eb07e83ec43eb45",
+    "number": 2,
+    "title": "Add memberSince to user responses",
+    "repoFullName": "acme/customer-api",
+    "running": false,
+    "evidence": [
+      {
+        "evidenceId": "E-001",
+        "key": "contract:GET /api/users/:param:acme/customer-web/src/api/users.ts",
+        "category": "api_contract",
+        "status": "passed",
+        "severity": "info",
+        "required": true,
+        "executor": "static",
+        "relatedNodeIds": [
+          "component:acme/customer-api:api",
+          "component:acme/customer-web:web",
+          "endpoint:acme/customer-api:GET /api/users/:param",
+          "module:acme/customer-api:src/routes/users.ts",
+          "module:acme/customer-web:src/api/users.ts",
+          "module:acme/customer-web:src/components/UserCard.tsx",
+          "module:acme/customer-web:src/components/UserList.tsx"
+        ]
+      },
+      {
+        "evidenceId": "E-002",
+        "key": "contract:GET /api/users:acme/customer-web/src/api/users.ts",
+        "category": "api_contract",
+        "status": "passed",
+        "severity": "info",
+        "required": true,
+        "executor": "static",
+        "relatedNodeIds": [
+          "component:acme/customer-api:api",
+          "component:acme/customer-web:web",
+          "endpoint:acme/customer-api:GET /api/users",
+          "module:acme/customer-api:src/routes/users.ts",
+          "module:acme/customer-web:src/api/users.ts",
+          "module:acme/customer-web:src/components/UserCard.tsx",
+          "module:acme/customer-web:src/components/UserList.tsx"
+        ]
+      },
+      {
+        "evidenceId": "E-003",
+        "key": "impact:acme/customer-api",
+        "category": "impact",
+        "status": "passed",
+        "severity": "info",
+        "required": false,
+        "executor": "static",
+        "relatedNodeIds": [
+          "endpoint:acme/customer-api:GET /api/users",
+          "endpoint:acme/customer-api:GET /api/users/:param",
+          "module:acme/customer-api:src/services/userService.ts",
+          "test:acme/customer-api:tests/users.test.ts"
+        ]
+      },
+      {
+        "evidenceId": "E-004",
+        "key": "secrets:acme/customer-api",
+        "category": "security",
+        "status": "passed",
+        "severity": "info",
+        "required": true,
+        "executor": "static",
+        "relatedNodeIds": ["repo:acme/customer-api"]
+      },
+      {
+        "evidenceId": "E-005",
+        "key": "runner:acme/customer-api:typecheck",
+        "category": "typecheck",
+        "status": "passed",
+        "severity": "info",
+        "required": true,
+        "executor": "runner",
+        "relatedNodeIds": ["component:acme/customer-api:api"]
+      },
+      {
+        "evidenceId": "E-006",
+        "key": "runner:acme/customer-api:unit_tests",
+        "category": "tests",
+        "status": "passed",
+        "severity": "info",
+        "required": true,
+        "executor": "runner",
+        "relatedNodeIds": ["component:acme/customer-api:api"]
+      }
+    ],
+    "impact": {
+      "changed": [
+        {
+          "nodeId": "endpoint:acme/customer-api:GET /api/users",
+          "reason": "contract_changed",
+          "detail": "added items.memberSince"
+        },
+        {
+          "nodeId": "endpoint:acme/customer-api:GET /api/users/:param",
+          "reason": "contract_changed",
+          "detail": "added memberSince"
+        },
+        {
+          "nodeId": "module:acme/customer-api:src/services/userService.ts",
+          "reason": "file_modified"
+        },
+        {
+          "nodeId": "test:acme/customer-api:tests/users.test.ts",
+          "reason": "file_modified"
+        }
+      ],
+      "impacted": [
+        {
+          "nodeId": "endpoint:acme/customer-api:GET /api/users",
+          "distance": 0,
+          "path": ["endpoint:acme/customer-api:GET /api/users"],
+          "via": [],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "endpoint:acme/customer-api:GET /api/users/:param",
+          "distance": 0,
+          "path": ["endpoint:acme/customer-api:GET /api/users/:param"],
+          "via": [],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "module:acme/customer-api:src/services/userService.ts",
+          "distance": 0,
+          "path": ["module:acme/customer-api:src/services/userService.ts"],
+          "via": [],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "test:acme/customer-api:tests/users.test.ts",
+          "distance": 0,
+          "path": ["test:acme/customer-api:tests/users.test.ts"],
+          "via": [],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "component:acme/customer-api:api",
+          "distance": 1,
+          "path": ["endpoint:acme/customer-api:GET /api/users", "component:acme/customer-api:api"],
+          "via": ["contains"],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "module:acme/customer-api:src/routes/users.ts",
+          "distance": 1,
+          "path": [
+            "module:acme/customer-api:src/services/userService.ts",
+            "module:acme/customer-api:src/routes/users.ts"
+          ],
+          "via": ["imports"],
+          "confidence": "static"
+        },
+        {
+          "nodeId": "module:acme/customer-web:src/api/users.ts",
+          "distance": 1,
+          "path": [
+            "endpoint:acme/customer-api:GET /api/users",
+            "module:acme/customer-web:src/api/users.ts"
+          ],
+          "via": ["consumes"],
+          "confidence": "inferred"
+        },
+        {
+          "nodeId": "module:acme/customer-web:src/components/UserCard.tsx",
+          "distance": 1,
+          "path": [
+            "endpoint:acme/customer-api:GET /api/users",
+            "module:acme/customer-web:src/components/UserCard.tsx"
+          ],
+          "via": ["consumes"],
+          "confidence": "inferred"
+        },
+        {
+          "nodeId": "module:acme/customer-web:src/components/UserList.tsx",
+          "distance": 1,
+          "path": [
+            "endpoint:acme/customer-api:GET /api/users",
+            "module:acme/customer-web:src/components/UserList.tsx"
+          ],
+          "via": ["consumes"],
+          "confidence": "inferred"
+        },
+        {
+          "nodeId": "component:acme/customer-web:web",
+          "distance": 2,
+          "path": [
+            "endpoint:acme/customer-api:GET /api/users",
+            "module:acme/customer-web:src/api/users.ts",
+            "component:acme/customer-web:web"
+          ],
+          "via": ["consumes", "contains"],
+          "confidence": "inferred"
+        },
+        {
+          "nodeId": "module:acme/customer-api:src/app.ts",
+          "distance": 2,
+          "path": [
+            "module:acme/customer-api:src/services/userService.ts",
+            "module:acme/customer-api:src/routes/users.ts",
+            "module:acme/customer-api:src/app.ts"
+          ],
+          "via": ["imports", "imports"],
+          "confidence": "static"
+        },
+        {
+          "nodeId": "module:acme/customer-web:src/components/App.tsx",
+          "distance": 2,
+          "path": [
+            "endpoint:acme/customer-api:GET /api/users",
+            "module:acme/customer-web:src/api/users.ts",
+            "module:acme/customer-web:src/components/App.tsx"
+          ],
+          "via": ["consumes", "imports"],
+          "confidence": "inferred"
+        },
+        {
+          "nodeId": "test:acme/customer-web:tests/users.test.ts",
+          "distance": 2,
+          "path": [
+            "endpoint:acme/customer-api:GET /api/users",
+            "module:acme/customer-web:src/api/users.ts",
+            "test:acme/customer-web:tests/users.test.ts"
+          ],
+          "via": ["consumes", "validates"],
+          "confidence": "inferred"
+        },
+        {
+          "nodeId": "module:acme/customer-api:src/server.ts",
+          "distance": 3,
+          "path": [
+            "module:acme/customer-api:src/services/userService.ts",
+            "module:acme/customer-api:src/routes/users.ts",
+            "module:acme/customer-api:src/app.ts",
+            "module:acme/customer-api:src/server.ts"
+          ],
+          "via": ["imports", "imports", "imports"],
+          "confidence": "static"
+        },
+        {
+          "nodeId": "module:acme/customer-web:src/main.tsx",
+          "distance": 3,
+          "path": [
+            "endpoint:acme/customer-api:GET /api/users",
+            "module:acme/customer-web:src/api/users.ts",
+            "module:acme/customer-web:src/components/App.tsx",
+            "module:acme/customer-web:src/main.tsx"
+          ],
+          "via": ["consumes", "imports", "imports"],
+          "confidence": "inferred"
+        }
+      ],
+      "affectedComponents": ["component:acme/customer-api:api", "component:acme/customer-web:web"],
+      "limitations": []
+    },
+    "componentCriticality": {
+      "component:acme/customer-api:api": "high",
+      "component:acme/customer-web:web": "high"
+    }
+  },
+  {
+    "pullRequestId": "6b218d689eb07e83ec43eb49",
+    "number": 3,
+    "title": "Use the shared logger package",
+    "repoFullName": "acme/customer-api",
+    "running": false,
+    "evidence": [
+      {
+        "evidenceId": "E-001",
+        "key": "impact:acme/customer-api",
+        "category": "impact",
+        "status": "unknown",
+        "severity": "low",
+        "required": false,
+        "executor": "static",
+        "relatedNodeIds": ["component:acme/customer-api:api"]
+      },
+      {
+        "evidenceId": "E-002",
+        "key": "secrets:acme/customer-api",
+        "category": "security",
+        "status": "passed",
+        "severity": "info",
+        "required": true,
+        "executor": "static",
+        "relatedNodeIds": ["repo:acme/customer-api"]
+      },
+      {
+        "evidenceId": "E-003",
+        "key": "runner:acme/customer-api:typecheck",
+        "category": "typecheck",
+        "status": "not_run",
+        "severity": "high",
+        "required": true,
+        "executor": "runner",
+        "relatedNodeIds": ["component:acme/customer-api:api"]
+      },
+      {
+        "evidenceId": "E-004",
+        "key": "runner:acme/customer-api:unit_tests",
+        "category": "tests",
+        "status": "not_run",
+        "severity": "high",
+        "required": true,
+        "executor": "runner",
+        "relatedNodeIds": ["repo:acme/customer-api"]
+      }
+    ],
+    "impact": {
+      "changed": [
+        {
+          "nodeId": "component:acme/customer-api:api",
+          "reason": "file_modified",
+          "detail": "package.json"
+        }
+      ],
+      "impacted": [
+        {
+          "nodeId": "component:acme/customer-api:api",
+          "distance": 0,
+          "path": ["component:acme/customer-api:api"],
+          "via": [],
+          "confidence": "declared"
+        }
+      ],
+      "affectedComponents": ["component:acme/customer-api:api"],
+      "limitations": [
+        "Changed files outside the dependency graph were assigned to a component or repository, not traced: package.json"
+      ]
+    },
+    "componentCriticality": {
+      "component:acme/customer-api:api": "high"
+    }
+  },
+  {
+    "pullRequestId": "6b218d4c9eb07e83ec43eb2f",
+    "number": 1,
+    "title": "Rename name to fullName in user responses",
+    "repoFullName": "acme/customer-api",
+    "running": false,
+    "evidence": [
+      {
+        "evidenceId": "E-001",
+        "key": "contract:GET /api/users/:param:acme/customer-web/src/api/users.ts",
+        "category": "api_contract",
+        "status": "failed",
+        "severity": "critical",
+        "required": true,
+        "executor": "static",
+        "relatedNodeIds": [
+          "component:acme/customer-api:api",
+          "component:acme/customer-web:web",
+          "endpoint:acme/customer-api:GET /api/users/:param",
+          "module:acme/customer-api:src/routes/users.ts",
+          "module:acme/customer-web:src/api/users.ts",
+          "module:acme/customer-web:src/components/UserCard.tsx",
+          "module:acme/customer-web:src/components/UserList.tsx"
+        ]
+      },
+      {
+        "evidenceId": "E-002",
+        "key": "contract:GET /api/users:acme/customer-web/src/api/users.ts",
+        "category": "api_contract",
+        "status": "failed",
+        "severity": "critical",
+        "required": true,
+        "executor": "static",
+        "relatedNodeIds": [
+          "component:acme/customer-api:api",
+          "component:acme/customer-web:web",
+          "endpoint:acme/customer-api:GET /api/users",
+          "module:acme/customer-api:src/routes/users.ts",
+          "module:acme/customer-web:src/api/users.ts",
+          "module:acme/customer-web:src/components/UserCard.tsx",
+          "module:acme/customer-web:src/components/UserList.tsx"
+        ]
+      },
+      {
+        "evidenceId": "E-003",
+        "key": "impact:acme/customer-api",
+        "category": "impact",
+        "status": "passed",
+        "severity": "info",
+        "required": false,
+        "executor": "static",
+        "relatedNodeIds": [
+          "collection:users",
+          "endpoint:acme/customer-api:GET /api/users",
+          "endpoint:acme/customer-api:GET /api/users/:param",
+          "migration:acme/customer-api:migrations/20261212090000-rename-user-name.js",
+          "module:acme/customer-api:src/models/User.ts",
+          "module:acme/customer-api:src/services/userService.ts",
+          "test:acme/customer-api:tests/users.test.ts"
+        ]
+      },
+      {
+        "evidenceId": "E-004",
+        "key": "migration:acme/customer-api/migrations/20261212090000-rename-user-name.js",
+        "category": "database_migration",
+        "status": "warning",
+        "severity": "medium",
+        "required": false,
+        "executor": "static",
+        "relatedNodeIds": [
+          "collection:users",
+          "migration:acme/customer-api:migrations/20261212090000-rename-user-name.js"
+        ]
+      },
+      {
+        "evidenceId": "E-005",
+        "key": "schema:acme/customer-api/users",
+        "category": "database_migration",
+        "status": "passed",
+        "severity": "info",
+        "required": false,
+        "executor": "static",
+        "relatedNodeIds": ["collection:users"]
+      },
+      {
+        "evidenceId": "E-006",
+        "key": "secrets:acme/customer-api",
+        "category": "security",
+        "status": "passed",
+        "severity": "info",
+        "required": true,
+        "executor": "static",
+        "relatedNodeIds": ["repo:acme/customer-api"]
+      },
+      {
+        "evidenceId": "E-007",
+        "key": "runner:acme/customer-api:typecheck",
+        "category": "typecheck",
+        "status": "passed",
+        "severity": "info",
+        "required": true,
+        "executor": "runner",
+        "relatedNodeIds": ["component:acme/customer-api:api"]
+      },
+      {
+        "evidenceId": "E-008",
+        "key": "runner:acme/customer-api:unit_tests",
+        "category": "tests",
+        "status": "passed",
+        "severity": "info",
+        "required": true,
+        "executor": "runner",
+        "relatedNodeIds": ["component:acme/customer-api:api"]
+      },
+      {
+        "evidenceId": "E-009",
+        "key": "runner:acme/customer-api:migration_up_down",
+        "category": "database_migration",
+        "status": "passed",
+        "severity": "info",
+        "required": true,
+        "executor": "runner",
+        "relatedNodeIds": [
+          "collection:users",
+          "migration:acme/customer-api:migrations/20261212090000-rename-user-name.js"
+        ]
+      }
+    ],
+    "impact": {
+      "changed": [
+        {
+          "nodeId": "collection:users",
+          "reason": "schema_changed",
+          "detail": "User.fullName added, User.name removed and migration migrations/20261212090000-rename-user-name.js"
+        },
+        {
+          "nodeId": "endpoint:acme/customer-api:GET /api/users",
+          "reason": "contract_changed",
+          "detail": "removed items.name; added items.fullName"
+        },
+        {
+          "nodeId": "endpoint:acme/customer-api:GET /api/users/:param",
+          "reason": "contract_changed",
+          "detail": "removed name; added fullName"
+        },
+        {
+          "nodeId": "migration:acme/customer-api:migrations/20261212090000-rename-user-name.js",
+          "reason": "migration_added"
+        },
+        {
+          "nodeId": "module:acme/customer-api:src/models/User.ts",
+          "reason": "file_modified"
+        },
+        {
+          "nodeId": "module:acme/customer-api:src/services/userService.ts",
+          "reason": "file_modified"
+        },
+        {
+          "nodeId": "test:acme/customer-api:tests/users.test.ts",
+          "reason": "file_modified"
+        }
+      ],
+      "impacted": [
+        {
+          "nodeId": "collection:users",
+          "distance": 0,
+          "path": ["collection:users"],
+          "via": [],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "endpoint:acme/customer-api:GET /api/users",
+          "distance": 0,
+          "path": ["endpoint:acme/customer-api:GET /api/users"],
+          "via": [],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "endpoint:acme/customer-api:GET /api/users/:param",
+          "distance": 0,
+          "path": ["endpoint:acme/customer-api:GET /api/users/:param"],
+          "via": [],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "migration:acme/customer-api:migrations/20261212090000-rename-user-name.js",
+          "distance": 0,
+          "path": ["migration:acme/customer-api:migrations/20261212090000-rename-user-name.js"],
+          "via": [],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "module:acme/customer-api:src/models/User.ts",
+          "distance": 0,
+          "path": ["module:acme/customer-api:src/models/User.ts"],
+          "via": [],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "module:acme/customer-api:src/services/userService.ts",
+          "distance": 0,
+          "path": ["module:acme/customer-api:src/services/userService.ts"],
+          "via": [],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "test:acme/customer-api:tests/users.test.ts",
+          "distance": 0,
+          "path": ["test:acme/customer-api:tests/users.test.ts"],
+          "via": [],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "component:acme/customer-api:api",
+          "distance": 1,
+          "path": ["endpoint:acme/customer-api:GET /api/users", "component:acme/customer-api:api"],
+          "via": ["contains"],
+          "confidence": "declared"
+        },
+        {
+          "nodeId": "module:acme/customer-api:src/routes/users.ts",
+          "distance": 1,
+          "path": [
+            "module:acme/customer-api:src/services/userService.ts",
+            "module:acme/customer-api:src/routes/users.ts"
+          ],
+          "via": ["imports"],
+          "confidence": "static"
+        },
+        {
+          "nodeId": "module:acme/customer-web:src/api/users.ts",
+          "distance": 1,
+          "path": [
+            "endpoint:acme/customer-api:GET /api/users",
+            "module:acme/customer-web:src/api/users.ts"
+          ],
+          "via": ["consumes"],
+          "confidence": "inferred"
+        },
+        {
+          "nodeId": "module:acme/customer-web:src/components/UserCard.tsx",
+          "distance": 1,
+          "path": [
+            "endpoint:acme/customer-api:GET /api/users",
+            "module:acme/customer-web:src/components/UserCard.tsx"
+          ],
+          "via": ["consumes"],
+          "confidence": "inferred"
+        },
+        {
+          "nodeId": "module:acme/customer-web:src/components/UserList.tsx",
+          "distance": 1,
+          "path": [
+            "endpoint:acme/customer-api:GET /api/users",
+            "module:acme/customer-web:src/components/UserList.tsx"
+          ],
+          "via": ["consumes"],
+          "confidence": "inferred"
+        },
+        {
+          "nodeId": "component:acme/customer-web:web",
+          "distance": 2,
+          "path": [
+            "endpoint:acme/customer-api:GET /api/users",
+            "module:acme/customer-web:src/api/users.ts",
+            "component:acme/customer-web:web"
+          ],
+          "via": ["consumes", "contains"],
+          "confidence": "inferred"
+        },
+        {
+          "nodeId": "module:acme/customer-api:src/app.ts",
+          "distance": 2,
+          "path": [
+            "module:acme/customer-api:src/services/userService.ts",
+            "module:acme/customer-api:src/routes/users.ts",
+            "module:acme/customer-api:src/app.ts"
+          ],
+          "via": ["imports", "imports"],
+          "confidence": "static"
+        },
+        {
+          "nodeId": "module:acme/customer-web:src/components/App.tsx",
+          "distance": 2,
+          "path": [
+            "endpoint:acme/customer-api:GET /api/users",
+            "module:acme/customer-web:src/api/users.ts",
+            "module:acme/customer-web:src/components/App.tsx"
+          ],
+          "via": ["consumes", "imports"],
+          "confidence": "inferred"
+        },
+        {
+          "nodeId": "test:acme/customer-web:tests/users.test.ts",
+          "distance": 2,
+          "path": [
+            "endpoint:acme/customer-api:GET /api/users",
+            "module:acme/customer-web:src/api/users.ts",
+            "test:acme/customer-web:tests/users.test.ts"
+          ],
+          "via": ["consumes", "validates"],
+          "confidence": "inferred"
+        },
+        {
+          "nodeId": "module:acme/customer-api:src/server.ts",
+          "distance": 3,
+          "path": [
+            "module:acme/customer-api:src/services/userService.ts",
+            "module:acme/customer-api:src/routes/users.ts",
+            "module:acme/customer-api:src/app.ts",
+            "module:acme/customer-api:src/server.ts"
+          ],
+          "via": ["imports", "imports", "imports"],
+          "confidence": "static"
+        },
+        {
+          "nodeId": "module:acme/customer-web:src/main.tsx",
+          "distance": 3,
+          "path": [
+            "endpoint:acme/customer-api:GET /api/users",
+            "module:acme/customer-web:src/api/users.ts",
+            "module:acme/customer-web:src/components/App.tsx",
+            "module:acme/customer-web:src/main.tsx"
+          ],
+          "via": ["consumes", "imports", "imports"],
+          "confidence": "inferred"
+        }
+      ],
+      "affectedComponents": ["component:acme/customer-api:api", "component:acme/customer-web:web"],
+      "limitations": []
+    },
+    "componentCriticality": {
+      "component:acme/customer-api:api": "high",
+      "component:acme/customer-web:web": "high"
+    }
+  }
+]

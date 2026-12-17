@@ -1,0 +1,731 @@
+{
+  "items": [
+    {
+      "id": "6b218da39eb07e83ec43ec0d",
+      "seq": 30,
+      "action": "api_key.created",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "api_key",
+        "id": "6b218da39eb07e83ec43ec0c"
+      },
+      "metadata": {
+        "name": "Nightly sweep",
+        "prefix": "bfk_w9EMab1Q",
+        "scopes": ["jobs:sweep", "analytics:read"]
+      },
+      "ip": "::1",
+      "prevHash": "f33a0c5dbd293d6a879e2a21594b0cbe0bbb56710a144d71972744a1399b1b35",
+      "hash": "86cd86cd2bf3714028198bc2dd56befb4c20992fdc9ad1aff1af531d4f48d97d",
+      "createdAt": "2026-12-15T18:57:39.898Z"
+    },
+    {
+      "id": "6b218da39eb07e83ec43ec0b",
+      "seq": 29,
+      "action": "webhook.created",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "webhook",
+        "id": "6b218da39eb07e83ec43ec0a"
+      },
+      "metadata": {
+        "name": "Release channel",
+        "events": ["pull_request.blocked", "release.created"]
+      },
+      "ip": "::1",
+      "prevHash": "0b44b413682ab23406f187a221430862b0c96a8bb0654826b1b2a867e596fd03",
+      "hash": "f33a0c5dbd293d6a879e2a21594b0cbe0bbb56710a144d71972744a1399b1b35",
+      "createdAt": "2026-12-15T18:57:39.773Z"
+    },
+    {
+      "id": "6b218da29eb07e83ec43ec09",
+      "seq": 28,
+      "action": "decision.recorded",
+      "actor": {
+        "type": "system",
+        "id": null,
+        "name": null
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218da19eb07e83ec43ebfe"
+      },
+      "metadata": {
+        "repository": "acme/customer-web",
+        "number": 2,
+        "headSha": "667a499c5d2bc15c0bb9371f0b69f7caa984fc09",
+        "decision": "READY",
+        "score": 0,
+        "assessmentId": "41e119e0d16ebb286faeae2e"
+      },
+      "ip": null,
+      "prevHash": "47727f86e037b0f2934ff59dcabfdc9d878079ca7bed399bd0ca91a91a86b0ac",
+      "hash": "0b44b413682ab23406f187a221430862b0c96a8bb0654826b1b2a867e596fd03",
+      "createdAt": "2026-12-15T18:57:38.504Z"
+    },
+    {
+      "id": "6b218da19eb07e83ec43ec01",
+      "seq": 27,
+      "action": "validation.started",
+      "actor": {
+        "type": "system",
+        "id": null,
+        "name": null
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218da19eb07e83ec43ebfe"
+      },
+      "metadata": {
+        "repository": "acme/customer-web",
+        "number": 2,
+        "headSha": "667a499c5d2bc15c0bb9371f0b69f7caa984fc09",
+        "trigger": "manual"
+      },
+      "ip": null,
+      "prevHash": "6dbcf08927e469fdb4d6b53229c74e0673b5d5f5c80a817da0d5551fbf50cc09",
+      "hash": "47727f86e037b0f2934ff59dcabfdc9d878079ca7bed399bd0ca91a91a86b0ac",
+      "createdAt": "2026-12-15T18:57:37.124Z"
+    },
+    {
+      "id": "6b218da19eb07e83ec43ebff",
+      "seq": 26,
+      "action": "analysis.requested",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218da19eb07e83ec43ebfe"
+      },
+      "metadata": {
+        "repository": "acme/customer-web",
+        "number": 2,
+        "headSha": "667a499c5d2bc15c0bb9371f0b69f7caa984fc09",
+        "trigger": "manual"
+      },
+      "ip": "::1",
+      "prevHash": "7d94aacc351afb228c5cc98e922a58832e559107b3056055a67682dde288a6d6",
+      "hash": "6dbcf08927e469fdb4d6b53229c74e0673b5d5f5c80a817da0d5551fbf50cc09",
+      "createdAt": "2026-12-15T18:57:37.096Z"
+    },
+    {
+      "id": "6b218da09eb07e83ec43ebfd",
+      "seq": 25,
+      "action": "release.outcome_recorded",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "release",
+        "id": "6b218d9f9eb07e83ec43eb98"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 1,
+        "outcome": "degraded",
+        "previous": "pending"
+      },
+      "ip": "::1",
+      "prevHash": "849a79ebf4120b41b716a91ec75e98e11ab104e4dc8f4409c86c55bfdc3a2652",
+      "hash": "7d94aacc351afb228c5cc98e922a58832e559107b3056055a67682dde288a6d6",
+      "createdAt": "2026-12-15T18:57:36.165Z"
+    },
+    {
+      "id": "6b218d9f9eb07e83ec43eb9a",
+      "seq": 24,
+      "action": "release.created",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "release",
+        "id": "6b218d9f9eb07e83ec43eb98"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 1,
+        "mergeSha": "06e5cb6c2dd894fe481b80a1a050f498843e28d5"
+      },
+      "ip": null,
+      "prevHash": "440d4113a28a899c879a1184c6b1a729c87f7c9527bf8babde0e51aa842d079d",
+      "hash": "849a79ebf4120b41b716a91ec75e98e11ab104e4dc8f4409c86c55bfdc3a2652",
+      "createdAt": "2026-12-15T18:57:35.512Z"
+    },
+    {
+      "id": "6b218d9f9eb07e83ec43eb97",
+      "seq": 23,
+      "action": "pull_request.closed",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d4c9eb07e83ec43eb2f"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 1,
+        "merged": true,
+        "closedAt": "2026-12-15T18:57:35.432Z"
+      },
+      "ip": null,
+      "prevHash": "4c7fdf0870743775f7243a671910cf4156446e3b21354290c547c4021f456a1e",
+      "hash": "440d4113a28a899c879a1184c6b1a729c87f7c9527bf8babde0e51aa842d079d",
+      "createdAt": "2026-12-15T18:57:35.457Z"
+    },
+    {
+      "id": "6b218d9f9eb07e83ec43eb96",
+      "seq": 22,
+      "action": "approval.recorded",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d4c9eb07e83ec43eb2f"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 1,
+        "headSha": "06e5cb6c2dd894fe481b80a1a050f498843e28d5",
+        "action": "approve",
+        "decision": "READY_WITH_WARNINGS",
+        "role": "owner",
+        "comment": "The old field stays until the web app has moved."
+      },
+      "ip": "::1",
+      "prevHash": "c97f04a09be30fa01582ffbd5d03f6b63759691df8f92f147d3f2ed75b204e93",
+      "hash": "4c7fdf0870743775f7243a671910cf4156446e3b21354290c547c4021f456a1e",
+      "createdAt": "2026-12-15T18:57:35.191Z"
+    },
+    {
+      "id": "6b218d9a9eb07e83ec43eb94",
+      "seq": 21,
+      "action": "decision.recorded",
+      "actor": {
+        "type": "system",
+        "id": null,
+        "name": null
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d4c9eb07e83ec43eb2f"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 1,
+        "headSha": "06e5cb6c2dd894fe481b80a1a050f498843e28d5",
+        "decision": "READY_WITH_WARNINGS",
+        "score": 19.4,
+        "assessmentId": "c1f62c3f99185631da4b9c17"
+      },
+      "ip": null,
+      "prevHash": "29142dc1e4c994301f9de27fcd9493014c6f6a70476ea01544ff6e90e5463775",
+      "hash": "c97f04a09be30fa01582ffbd5d03f6b63759691df8f92f147d3f2ed75b204e93",
+      "createdAt": "2026-12-15T18:57:30.746Z"
+    },
+    {
+      "id": "6b218d7d9eb07e83ec43eb82",
+      "seq": 20,
+      "action": "validation.started",
+      "actor": {
+        "type": "system",
+        "id": null,
+        "name": null
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d4c9eb07e83ec43eb2f"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 1,
+        "headSha": "06e5cb6c2dd894fe481b80a1a050f498843e28d5",
+        "trigger": "rerun"
+      },
+      "ip": null,
+      "prevHash": "b510cbbea8c40bd9c53c0ba537af90e034ce6d6502063d52e9e0c482a1440d4c",
+      "hash": "29142dc1e4c994301f9de27fcd9493014c6f6a70476ea01544ff6e90e5463775",
+      "createdAt": "2026-12-15T18:57:01.925Z"
+    },
+    {
+      "id": "6b218d7d9eb07e83ec43eb80",
+      "seq": 19,
+      "action": "analysis.requested",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d4c9eb07e83ec43eb2f"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 1,
+        "headSha": "06e5cb6c2dd894fe481b80a1a050f498843e28d5",
+        "trigger": "rerun"
+      },
+      "ip": "::1",
+      "prevHash": "68f66e219aff8b65b8c48a8ef3a79f7addc8944b154880f5b2aeb96e44de9754",
+      "hash": "b510cbbea8c40bd9c53c0ba537af90e034ce6d6502063d52e9e0c482a1440d4c",
+      "createdAt": "2026-12-15T18:57:01.914Z"
+    },
+    {
+      "id": "6b218d7d9eb07e83ec43eb7f",
+      "seq": 18,
+      "action": "pull_request.synchronized",
+      "actor": {
+        "type": "system",
+        "id": null,
+        "name": null
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d4c9eb07e83ec43eb2f"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 1,
+        "headSha": "06e5cb6c2dd894fe481b80a1a050f498843e28d5"
+      },
+      "ip": null,
+      "prevHash": "f883ed94ba6dd2f52229e30cbed5218d2c0ac146c34eb037151e1823c6faab08",
+      "hash": "68f66e219aff8b65b8c48a8ef3a79f7addc8944b154880f5b2aeb96e44de9754",
+      "createdAt": "2026-12-15T18:57:01.910Z"
+    },
+    {
+      "id": "6b218d7c9eb07e83ec43eb7e",
+      "seq": 17,
+      "action": "approval.recorded",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d4c9eb07e83ec43eb2f"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 1,
+        "headSha": "ad6f78d08106eecae0af440f2da6edbb93d617f7",
+        "action": "request_changes",
+        "decision": "BLOCKED",
+        "role": "owner",
+        "comment": "The web app still reads name."
+      },
+      "ip": "::1",
+      "prevHash": "947240778793519b17d6da76ba93236b3928216a86e0aa4ce2b82b4a3ca82bce",
+      "hash": "f883ed94ba6dd2f52229e30cbed5218d2c0ac146c34eb037151e1823c6faab08",
+      "createdAt": "2026-12-15T18:57:00.800Z"
+    },
+    {
+      "id": "6b218d779eb07e83ec43eb7c",
+      "seq": 16,
+      "action": "decision.recorded",
+      "actor": {
+        "type": "system",
+        "id": null,
+        "name": null
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d689eb07e83ec43eb55"
+      },
+      "metadata": {
+        "repository": "acme/customer-web",
+        "number": 1,
+        "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b",
+        "decision": "BLOCKED",
+        "score": 32,
+        "assessmentId": "d2bdc345a3bb3e61361b100a"
+      },
+      "ip": null,
+      "prevHash": "738197e4901e8b995747a86cbbd0e40c2bfda51b4c96953a01eca4c32ee9a950",
+      "hash": "947240778793519b17d6da76ba93236b3928216a86e0aa4ce2b82b4a3ca82bce",
+      "createdAt": "2026-12-15T18:56:55.967Z"
+    },
+    {
+      "id": "6b218d769eb07e83ec43eb75",
+      "seq": 15,
+      "action": "decision.recorded",
+      "actor": {
+        "type": "system",
+        "id": null,
+        "name": null
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d689eb07e83ec43eb45"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 2,
+        "headSha": "519c66c1f14cfb3af063bebe3e1bfdb75bc06a92",
+        "decision": "READY",
+        "score": 16,
+        "assessmentId": "17982985f41f5ad2f9d2b6e5"
+      },
+      "ip": null,
+      "prevHash": "c93c1b39401f5aaede544ed0aaa67abc82a59ba4d1cb9da97ac5fb3377aad4cc",
+      "hash": "738197e4901e8b995747a86cbbd0e40c2bfda51b4c96953a01eca4c32ee9a950",
+      "createdAt": "2026-12-15T18:56:54.496Z"
+    },
+    {
+      "id": "6b218d729eb07e83ec43eb6f",
+      "seq": 14,
+      "action": "decision.recorded",
+      "actor": {
+        "type": "system",
+        "id": null,
+        "name": null
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d689eb07e83ec43eb49"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 3,
+        "headSha": "3cd9282f874c30e6f7c84ed6fb851f55fa5112b0",
+        "decision": "INCOMPLETE",
+        "score": 10,
+        "assessmentId": "fd0cab3f03b0fffee679a743"
+      },
+      "ip": null,
+      "prevHash": "f7302bfdbc16b91ca9927c220ac63c59eed1ebf28cfcc94e0041347ecd0f39b7",
+      "hash": "c93c1b39401f5aaede544ed0aaa67abc82a59ba4d1cb9da97ac5fb3377aad4cc",
+      "createdAt": "2026-12-15T18:56:50.006Z"
+    },
+    {
+      "id": "6b218d699eb07e83ec43eb58",
+      "seq": 13,
+      "action": "validation.started",
+      "actor": {
+        "type": "system",
+        "id": null,
+        "name": null
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d689eb07e83ec43eb55"
+      },
+      "metadata": {
+        "repository": "acme/customer-web",
+        "number": 1,
+        "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b",
+        "trigger": "manual"
+      },
+      "ip": null,
+      "prevHash": "025a48230c68c7c03b014753331b6432f41c1a9f1f1724f2877a4a1fac8828a5",
+      "hash": "f7302bfdbc16b91ca9927c220ac63c59eed1ebf28cfcc94e0041347ecd0f39b7",
+      "createdAt": "2026-12-15T18:56:41.012Z"
+    },
+    {
+      "id": "6b218d689eb07e83ec43eb56",
+      "seq": 12,
+      "action": "analysis.requested",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d689eb07e83ec43eb55"
+      },
+      "metadata": {
+        "repository": "acme/customer-web",
+        "number": 1,
+        "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b",
+        "trigger": "manual"
+      },
+      "ip": "::1",
+      "prevHash": "4716bf5f5eb5bc3dd871a2bce82c88a34f45cf6fbcc0b5ceeecaef7966c71e55",
+      "hash": "025a48230c68c7c03b014753331b6432f41c1a9f1f1724f2877a4a1fac8828a5",
+      "createdAt": "2026-12-15T18:56:40.992Z"
+    },
+    {
+      "id": "6b218d689eb07e83ec43eb4c",
+      "seq": 11,
+      "action": "validation.started",
+      "actor": {
+        "type": "system",
+        "id": null,
+        "name": null
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d689eb07e83ec43eb49"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 3,
+        "headSha": "3cd9282f874c30e6f7c84ed6fb851f55fa5112b0",
+        "trigger": "manual"
+      },
+      "ip": null,
+      "prevHash": "64b90f129558b1abbe9e671d2221992a3db165abb79e32283447bd315fb91cc9",
+      "hash": "4716bf5f5eb5bc3dd871a2bce82c88a34f45cf6fbcc0b5ceeecaef7966c71e55",
+      "createdAt": "2026-12-15T18:56:40.568Z"
+    },
+    {
+      "id": "6b218d689eb07e83ec43eb4a",
+      "seq": 10,
+      "action": "analysis.requested",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d689eb07e83ec43eb49"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 3,
+        "headSha": "3cd9282f874c30e6f7c84ed6fb851f55fa5112b0",
+        "trigger": "manual"
+      },
+      "ip": "::1",
+      "prevHash": "0fdbf7b9d617ff6c7c2d54a73b7f1db0871004416c8600e80a332f08ec543eca",
+      "hash": "64b90f129558b1abbe9e671d2221992a3db165abb79e32283447bd315fb91cc9",
+      "createdAt": "2026-12-15T18:56:40.554Z"
+    },
+    {
+      "id": "6b218d689eb07e83ec43eb48",
+      "seq": 9,
+      "action": "validation.started",
+      "actor": {
+        "type": "system",
+        "id": null,
+        "name": null
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d689eb07e83ec43eb45"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 2,
+        "headSha": "519c66c1f14cfb3af063bebe3e1bfdb75bc06a92",
+        "trigger": "manual"
+      },
+      "ip": null,
+      "prevHash": "ae8b7a709634985d3c27be57ce4d18b24c3b9fd58d213859957add523547b3dc",
+      "hash": "0fdbf7b9d617ff6c7c2d54a73b7f1db0871004416c8600e80a332f08ec543eca",
+      "createdAt": "2026-12-15T18:56:40.137Z"
+    },
+    {
+      "id": "6b218d689eb07e83ec43eb46",
+      "seq": 8,
+      "action": "analysis.requested",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d689eb07e83ec43eb45"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 2,
+        "headSha": "519c66c1f14cfb3af063bebe3e1bfdb75bc06a92",
+        "trigger": "manual"
+      },
+      "ip": "::1",
+      "prevHash": "07788c466ce03cce2f7ee2e9e5528496a226b6007677571b58344cabd4dba3d6",
+      "hash": "ae8b7a709634985d3c27be57ce4d18b24c3b9fd58d213859957add523547b3dc",
+      "createdAt": "2026-12-15T18:56:40.129Z"
+    },
+    {
+      "id": "6b218d629eb07e83ec43eb44",
+      "seq": 7,
+      "action": "decision.recorded",
+      "actor": {
+        "type": "system",
+        "id": null,
+        "name": null
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d4c9eb07e83ec43eb2f"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 1,
+        "headSha": "ad6f78d08106eecae0af440f2da6edbb93d617f7",
+        "decision": "BLOCKED",
+        "score": 44.4,
+        "assessmentId": "a86065e47adda08a7bc5af25"
+      },
+      "ip": null,
+      "prevHash": "166851aeca0c650d5e84f6648f662bf0d4de2bddfc144eb01ee0afc65fb1181a",
+      "hash": "07788c466ce03cce2f7ee2e9e5528496a226b6007677571b58344cabd4dba3d6",
+      "createdAt": "2026-12-15T18:56:34.859Z"
+    },
+    {
+      "id": "6b218d4c9eb07e83ec43eb32",
+      "seq": 6,
+      "action": "validation.started",
+      "actor": {
+        "type": "system",
+        "id": null,
+        "name": null
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d4c9eb07e83ec43eb2f"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 1,
+        "headSha": "ad6f78d08106eecae0af440f2da6edbb93d617f7",
+        "trigger": "manual"
+      },
+      "ip": null,
+      "prevHash": "695a8504f07b50f79e560f3fe4f7304c9528cd03318a2e54db26ec951985e9b6",
+      "hash": "166851aeca0c650d5e84f6648f662bf0d4de2bddfc144eb01ee0afc65fb1181a",
+      "createdAt": "2026-12-15T18:56:12.864Z"
+    },
+    {
+      "id": "6b218d4c9eb07e83ec43eb30",
+      "seq": 5,
+      "action": "analysis.requested",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "pull_request",
+        "id": "6b218d4c9eb07e83ec43eb2f"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "number": 1,
+        "headSha": "ad6f78d08106eecae0af440f2da6edbb93d617f7",
+        "trigger": "manual"
+      },
+      "ip": "::1",
+      "prevHash": "042f6687a29bff3cd9a2abbf5a46b1e7316dff0bfea5f5bd983b1a72fdba2c98",
+      "hash": "695a8504f07b50f79e560f3fe4f7304c9528cd03318a2e54db26ec951985e9b6",
+      "createdAt": "2026-12-15T18:56:12.832Z"
+    },
+    {
+      "id": "6b218d489eb07e83ec43ea98",
+      "seq": 4,
+      "action": "repository.connected",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "repository",
+        "id": "6b218d489eb07e83ec43ea97"
+      },
+      "metadata": {
+        "repository": "acme/customer-web",
+        "provider": "local"
+      },
+      "ip": "::1",
+      "prevHash": "430bb9d7ca0410a0bec8ea704f98375ce263ce54207da562a49c8779ae2623ef",
+      "hash": "042f6687a29bff3cd9a2abbf5a46b1e7316dff0bfea5f5bd983b1a72fdba2c98",
+      "createdAt": "2026-12-15T18:56:08.043Z"
+    },
+    {
+      "id": "6b218d479eb07e83ec43ea95",
+      "seq": 3,
+      "action": "repository.connected",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "repository",
+        "id": "6b218d479eb07e83ec43ea94"
+      },
+      "metadata": {
+        "repository": "acme/customer-api",
+        "provider": "local"
+      },
+      "ip": "::1",
+      "prevHash": "9cf61afc25978b193a516b26b238bfaaeb5eca7d2a53f2ac296fe47fcb88555c",
+      "hash": "430bb9d7ca0410a0bec8ea704f98375ce263ce54207da562a49c8779ae2623ef",
+      "createdAt": "2026-12-15T18:56:07.765Z"
+    },
+    {
+      "id": "6b218d449eb07e83ec43ea93",
+      "seq": 2,
+      "action": "project.created",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "project",
+        "id": "6b218d449eb07e83ec43ea92"
+      },
+      "metadata": {
+        "name": "Customer platform"
+      },
+      "ip": "::1",
+      "prevHash": "45ee6abf19d79bb39a5413f8bccc9f1a4076081ad305fa74fb999b473ad25711",
+      "hash": "9cf61afc25978b193a516b26b238bfaaeb5eca7d2a53f2ac296fe47fcb88555c",
+      "createdAt": "2026-12-15T18:56:04.679Z"
+    },
+    {
+      "id": "6b218d449eb07e83ec43ea91",
+      "seq": 1,
+      "action": "auth.register",
+      "actor": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d",
+        "name": "Robin Vance"
+      },
+      "target": {
+        "type": "user",
+        "id": "6b218d449eb07e83ec43ea8d"
+      },
+      "metadata": {
+        "organizationName": "Harbour"
+      },
+      "ip": "::1",
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "45ee6abf19d79bb39a5413f8bccc9f1a4076081ad305fa74fb999b473ad25711",
+      "createdAt": "2026-12-15T18:56:04.543Z"
+    }
+  ],
+  "page": 1,
+  "pageSize": 100,
+  "total": 30,
+  "totalPages": 1
+}

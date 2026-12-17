@@ -1,0 +1,28 @@
+[
+  {
+    "id": "6b218d48e620ced99c9542b8",
+    "projectId": "6b218d449eb07e83ec43ea92",
+    "repositoryId": "6b218d479eb07e83ec43ea94",
+    "repoKey": "acme/customer-api",
+    "componentKey": "api",
+    "nodeId": "component:acme/customer-api:api",
+    "name": "Accounts API",
+    "kind": "backend",
+    "paths": ["src/**", "tests/**", "migrations/**", "scripts/**"],
+    "criticality": "high",
+    "source": "config"
+  },
+  {
+    "id": "6b218d4be620ced99c9542b9",
+    "projectId": "6b218d449eb07e83ec43ea92",
+    "repositoryId": "6b218d489eb07e83ec43ea97",
+    "repoKey": "acme/customer-web",
+    "componentKey": "web",
+    "nodeId": "component:acme/customer-web:web",
+    "name": "Accounts web app",
+    "kind": "frontend",
+    "paths": ["src/**", "tests/**", "index.html", "vite.config.ts"],
+    "criticality": "high",
+    "source": "config"
+  }
+]

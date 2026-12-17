@@ -1,0 +1,388 @@
+{
+  "range": {
+    "from": "2026-11-15T18:57:39.680Z",
+    "to": "2026-12-15T18:57:39.680Z",
+    "days": 30
+  },
+  "totals": {
+    "pullRequests": 5,
+    "analysed": 5,
+    "ready": 2,
+    "readyWithWarnings": 1,
+    "blocked": 1,
+    "incomplete": 1,
+    "approvals": 1,
+    "releases": 1,
+    "contractBreaksCaught": 2,
+    "evidenceRecords": 27
+  },
+  "decisionTrend": [
+    {
+      "date": "2026-11-16",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-11-17",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-11-18",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-11-19",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-11-20",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-11-21",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-11-22",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-11-23",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-11-24",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-11-25",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-11-26",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-11-27",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-11-28",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-11-29",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-11-30",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-12-01",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-12-02",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-12-03",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-12-04",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-12-05",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-12-06",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-12-07",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-12-08",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-12-09",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-12-10",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-12-11",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-12-12",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-12-13",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-12-14",
+      "READY": 0,
+      "READY_WITH_WARNINGS": 0,
+      "BLOCKED": 0,
+      "INCOMPLETE": 0
+    },
+    {
+      "date": "2026-12-15",
+      "READY": 2,
+      "READY_WITH_WARNINGS": 1,
+      "BLOCKED": 1,
+      "INCOMPLETE": 1
+    }
+  ],
+  "validation": {
+    "successRate": 87.5,
+    "byCategory": [
+      {
+        "category": "api_contract",
+        "passed": 4,
+        "failed": 1,
+        "warning": 1,
+        "missing": 0,
+        "rate": 66.7
+      },
+      {
+        "category": "database_migration",
+        "passed": 2,
+        "failed": 0,
+        "warning": 1,
+        "missing": 0,
+        "rate": 66.7
+      },
+      {
+        "category": "tests",
+        "passed": 3,
+        "failed": 0,
+        "warning": 0,
+        "missing": 1,
+        "rate": 100
+      },
+      {
+        "category": "typecheck",
+        "passed": 3,
+        "failed": 0,
+        "warning": 0,
+        "missing": 1,
+        "rate": 100
+      },
+      {
+        "category": "build",
+        "passed": 1,
+        "failed": 0,
+        "warning": 0,
+        "missing": 0,
+        "rate": 100
+      },
+      {
+        "category": "security",
+        "passed": 5,
+        "failed": 0,
+        "warning": 0,
+        "missing": 0,
+        "rate": 100
+      },
+      {
+        "category": "impact",
+        "passed": 3,
+        "failed": 0,
+        "warning": 0,
+        "missing": 1,
+        "rate": 100
+      }
+    ]
+  },
+  "meanTimeToDecisionMinutes": 0.2,
+  "decisionMinutes": [0, 0.4, 0.3, 0.2, 0.2],
+  "impactCoverage": {
+    "average": 50,
+    "histogram": [
+      {
+        "bucket": "0-24%",
+        "count": 2
+      },
+      {
+        "bucket": "25-49%",
+        "count": 0
+      },
+      {
+        "bucket": "50-74%",
+        "count": 0
+      },
+      {
+        "bucket": "75-99%",
+        "count": 0
+      },
+      {
+        "bucket": "100%",
+        "count": 2
+      }
+    ]
+  },
+  "riskDistribution": [
+    {
+      "band": "low",
+      "count": 4
+    },
+    {
+      "band": "moderate",
+      "count": 1
+    },
+    {
+      "band": "high",
+      "count": 0
+    },
+    {
+      "band": "critical",
+      "count": 0
+    }
+  ],
+  "riskCalibration": [
+    {
+      "band": "low",
+      "releases": 1,
+      "withOutcome": 1,
+      "incidents": 0,
+      "incidentRate": 0
+    },
+    {
+      "band": "moderate",
+      "releases": 0,
+      "withOutcome": 0,
+      "incidents": 0,
+      "incidentRate": null
+    },
+    {
+      "band": "high",
+      "releases": 0,
+      "withOutcome": 0,
+      "incidents": 0,
+      "incidentRate": null
+    },
+    {
+      "band": "critical",
+      "releases": 0,
+      "withOutcome": 0,
+      "incidents": 0,
+      "incidentRate": null
+    }
+  ],
+  "topAffectedComponents": [
+    {
+      "nodeId": "component:acme/customer-api:api",
+      "name": "Accounts API",
+      "count": 3
+    },
+    {
+      "nodeId": "component:acme/customer-web:web",
+      "name": "Accounts web app",
+      "count": 3
+    }
+  ],
+  "aiUsage": {
+    "analyses": 6,
+    "grok": 0,
+    "deterministic": 6,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "estimatedCostUsd": 0,
+    "avgLatencyMs": null
+  }
+}

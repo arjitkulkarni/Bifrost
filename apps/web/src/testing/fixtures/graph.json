@@ -1,0 +1,1176 @@
+{
+  "graph": {
+    "nodes": [
+      {
+        "id": "collection:users",
+        "kind": "collection",
+        "label": "users"
+      },
+      {
+        "id": "component:acme/customer-api:api",
+        "kind": "component",
+        "label": "Accounts API",
+        "repoKey": "acme/customer-api",
+        "meta": {
+          "key": "api",
+          "kind": "backend",
+          "criticality": "high"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web",
+        "kind": "component",
+        "label": "Accounts web app",
+        "repoKey": "acme/customer-web",
+        "meta": {
+          "key": "web",
+          "kind": "frontend",
+          "criticality": "high"
+        }
+      },
+      {
+        "id": "endpoint:acme/customer-api:GET /api/health",
+        "kind": "endpoint",
+        "label": "GET /api/health",
+        "repoKey": "acme/customer-api",
+        "componentId": "component:acme/customer-api:api",
+        "file": "src/app.ts",
+        "meta": {
+          "method": "GET",
+          "path": "/api/health",
+          "rawPath": "/api/health",
+          "line": 13,
+          "responseSource": "inferred"
+        }
+      },
+      {
+        "id": "endpoint:acme/customer-api:GET /api/users",
+        "kind": "endpoint",
+        "label": "GET /api/users",
+        "repoKey": "acme/customer-api",
+        "componentId": "component:acme/customer-api:api",
+        "file": "src/routes/users.ts",
+        "meta": {
+          "method": "GET",
+          "path": "/api/users",
+          "rawPath": "/",
+          "line": 13,
+          "responseSource": "inferred"
+        }
+      },
+      {
+        "id": "endpoint:acme/customer-api:GET /api/users/:param",
+        "kind": "endpoint",
+        "label": "GET /api/users/:param",
+        "repoKey": "acme/customer-api",
+        "componentId": "component:acme/customer-api:api",
+        "file": "src/routes/users.ts",
+        "meta": {
+          "method": "GET",
+          "path": "/api/users/:param",
+          "rawPath": "/:id",
+          "line": 20,
+          "responseSource": "inferred"
+        }
+      },
+      {
+        "id": "env:acme/customer-api:MONGODB_URI",
+        "kind": "envVar",
+        "label": "MONGODB_URI",
+        "repoKey": "acme/customer-api",
+        "meta": {
+          "manifest": "required"
+        }
+      },
+      {
+        "id": "env:acme/customer-api:PORT",
+        "kind": "envVar",
+        "label": "PORT",
+        "repoKey": "acme/customer-api",
+        "meta": {
+          "manifest": "optional"
+        }
+      },
+      {
+        "id": "env:acme/customer-web:VITE_API_URL",
+        "kind": "envVar",
+        "label": "VITE_API_URL",
+        "repoKey": "acme/customer-web",
+        "meta": {
+          "manifest": "required"
+        }
+      },
+      {
+        "id": "environment:acme/customer-api:preview",
+        "kind": "environment",
+        "label": "preview",
+        "repoKey": "acme/customer-api"
+      },
+      {
+        "id": "environment:acme/customer-api:production",
+        "kind": "environment",
+        "label": "production",
+        "repoKey": "acme/customer-api"
+      },
+      {
+        "id": "environment:acme/customer-web:preview",
+        "kind": "environment",
+        "label": "preview",
+        "repoKey": "acme/customer-web"
+      },
+      {
+        "id": "environment:acme/customer-web:production",
+        "kind": "environment",
+        "label": "production",
+        "repoKey": "acme/customer-web"
+      },
+      {
+        "id": "migration:acme/customer-api:migrations/20261201000000-create-users.js",
+        "kind": "migration",
+        "label": "migrations/20261201000000-create-users.js",
+        "repoKey": "acme/customer-api",
+        "componentId": "component:acme/customer-api:api",
+        "file": "migrations/20261201000000-create-users.js"
+      },
+      {
+        "id": "module:acme/customer-api:.github/bifrost-runner.mjs",
+        "kind": "module",
+        "label": ".github/bifrost-runner.mjs",
+        "repoKey": "acme/customer-api",
+        "file": ".github/bifrost-runner.mjs"
+      },
+      {
+        "id": "module:acme/customer-api:scripts/migration-dry-run.mjs",
+        "kind": "module",
+        "label": "scripts/migration-dry-run.mjs",
+        "repoKey": "acme/customer-api",
+        "componentId": "component:acme/customer-api:api",
+        "file": "scripts/migration-dry-run.mjs"
+      },
+      {
+        "id": "module:acme/customer-api:src/app.ts",
+        "kind": "module",
+        "label": "src/app.ts",
+        "repoKey": "acme/customer-api",
+        "componentId": "component:acme/customer-api:api",
+        "file": "src/app.ts"
+      },
+      {
+        "id": "module:acme/customer-api:src/models/User.ts",
+        "kind": "module",
+        "label": "src/models/User.ts",
+        "repoKey": "acme/customer-api",
+        "componentId": "component:acme/customer-api:api",
+        "file": "src/models/User.ts"
+      },
+      {
+        "id": "module:acme/customer-api:src/routes/users.ts",
+        "kind": "module",
+        "label": "src/routes/users.ts",
+        "repoKey": "acme/customer-api",
+        "componentId": "component:acme/customer-api:api",
+        "file": "src/routes/users.ts"
+      },
+      {
+        "id": "module:acme/customer-api:src/server.ts",
+        "kind": "module",
+        "label": "src/server.ts",
+        "repoKey": "acme/customer-api",
+        "componentId": "component:acme/customer-api:api",
+        "file": "src/server.ts"
+      },
+      {
+        "id": "module:acme/customer-api:src/services/userService.ts",
+        "kind": "module",
+        "label": "src/services/userService.ts",
+        "repoKey": "acme/customer-api",
+        "componentId": "component:acme/customer-api:api",
+        "file": "src/services/userService.ts"
+      },
+      {
+        "id": "module:acme/customer-web:.github/bifrost-runner.mjs",
+        "kind": "module",
+        "label": ".github/bifrost-runner.mjs",
+        "repoKey": "acme/customer-web",
+        "file": ".github/bifrost-runner.mjs"
+      },
+      {
+        "id": "module:acme/customer-web:src/api/users.ts",
+        "kind": "module",
+        "label": "src/api/users.ts",
+        "repoKey": "acme/customer-web",
+        "componentId": "component:acme/customer-web:web",
+        "file": "src/api/users.ts"
+      },
+      {
+        "id": "module:acme/customer-web:src/components/App.tsx",
+        "kind": "module",
+        "label": "src/components/App.tsx",
+        "repoKey": "acme/customer-web",
+        "componentId": "component:acme/customer-web:web",
+        "file": "src/components/App.tsx"
+      },
+      {
+        "id": "module:acme/customer-web:src/components/UserCard.tsx",
+        "kind": "module",
+        "label": "src/components/UserCard.tsx",
+        "repoKey": "acme/customer-web",
+        "componentId": "component:acme/customer-web:web",
+        "file": "src/components/UserCard.tsx"
+      },
+      {
+        "id": "module:acme/customer-web:src/components/UserList.tsx",
+        "kind": "module",
+        "label": "src/components/UserList.tsx",
+        "repoKey": "acme/customer-web",
+        "componentId": "component:acme/customer-web:web",
+        "file": "src/components/UserList.tsx"
+      },
+      {
+        "id": "module:acme/customer-web:src/lib/http.ts",
+        "kind": "module",
+        "label": "src/lib/http.ts",
+        "repoKey": "acme/customer-web",
+        "componentId": "component:acme/customer-web:web",
+        "file": "src/lib/http.ts"
+      },
+      {
+        "id": "module:acme/customer-web:src/lib/initials.ts",
+        "kind": "module",
+        "label": "src/lib/initials.ts",
+        "repoKey": "acme/customer-web",
+        "componentId": "component:acme/customer-web:web",
+        "file": "src/lib/initials.ts"
+      },
+      {
+        "id": "module:acme/customer-web:src/main.tsx",
+        "kind": "module",
+        "label": "src/main.tsx",
+        "repoKey": "acme/customer-web",
+        "componentId": "component:acme/customer-web:web",
+        "file": "src/main.tsx"
+      },
+      {
+        "id": "module:acme/customer-web:vite.config.ts",
+        "kind": "module",
+        "label": "vite.config.ts",
+        "repoKey": "acme/customer-web",
+        "componentId": "component:acme/customer-web:web",
+        "file": "vite.config.ts"
+      },
+      {
+        "id": "repo:acme/customer-api",
+        "kind": "repository",
+        "label": "acme/customer-api",
+        "repoKey": "acme/customer-api",
+        "meta": {
+          "sha": "63908a44fae5aa655da8e199d10c5d0e1a161e1d",
+          "notices": []
+        }
+      },
+      {
+        "id": "repo:acme/customer-web",
+        "kind": "repository",
+        "label": "acme/customer-web",
+        "repoKey": "acme/customer-web",
+        "meta": {
+          "sha": "f4d73f97cbcfe605f009bf0f8912aa943072a5fa",
+          "notices": []
+        }
+      },
+      {
+        "id": "test:acme/customer-api:tests/users.test.ts",
+        "kind": "testSuite",
+        "label": "tests/users.test.ts",
+        "repoKey": "acme/customer-api",
+        "componentId": "component:acme/customer-api:api",
+        "file": "tests/users.test.ts"
+      },
+      {
+        "id": "test:acme/customer-web:tests/initials.test.ts",
+        "kind": "testSuite",
+        "label": "tests/initials.test.ts",
+        "repoKey": "acme/customer-web",
+        "componentId": "component:acme/customer-web:web",
+        "file": "tests/initials.test.ts"
+      },
+      {
+        "id": "test:acme/customer-web:tests/users.test.ts",
+        "kind": "testSuite",
+        "label": "tests/users.test.ts",
+        "repoKey": "acme/customer-web",
+        "componentId": "component:acme/customer-web:web",
+        "file": "tests/users.test.ts"
+      }
+    ],
+    "edges": [
+      {
+        "id": "component:acme/customer-api:api|contains|endpoint:acme/customer-api:GET /api/health",
+        "from": "component:acme/customer-api:api",
+        "to": "endpoint:acme/customer-api:GET /api/health",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config"
+        }
+      },
+      {
+        "id": "component:acme/customer-api:api|contains|endpoint:acme/customer-api:GET /api/users",
+        "from": "component:acme/customer-api:api",
+        "to": "endpoint:acme/customer-api:GET /api/users",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config"
+        }
+      },
+      {
+        "id": "component:acme/customer-api:api|contains|endpoint:acme/customer-api:GET /api/users/:param",
+        "from": "component:acme/customer-api:api",
+        "to": "endpoint:acme/customer-api:GET /api/users/:param",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config"
+        }
+      },
+      {
+        "id": "component:acme/customer-api:api|contains|migration:acme/customer-api:migrations/20261201000000-create-users.js",
+        "from": "component:acme/customer-api:api",
+        "to": "migration:acme/customer-api:migrations/20261201000000-create-users.js",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-api:api|contains|module:acme/customer-api:scripts/migration-dry-run.mjs",
+        "from": "component:acme/customer-api:api",
+        "to": "module:acme/customer-api:scripts/migration-dry-run.mjs",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-api:api|contains|module:acme/customer-api:src/app.ts",
+        "from": "component:acme/customer-api:api",
+        "to": "module:acme/customer-api:src/app.ts",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-api:api|contains|module:acme/customer-api:src/models/User.ts",
+        "from": "component:acme/customer-api:api",
+        "to": "module:acme/customer-api:src/models/User.ts",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-api:api|contains|module:acme/customer-api:src/routes/users.ts",
+        "from": "component:acme/customer-api:api",
+        "to": "module:acme/customer-api:src/routes/users.ts",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-api:api|contains|module:acme/customer-api:src/server.ts",
+        "from": "component:acme/customer-api:api",
+        "to": "module:acme/customer-api:src/server.ts",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-api:api|contains|module:acme/customer-api:src/services/userService.ts",
+        "from": "component:acme/customer-api:api",
+        "to": "module:acme/customer-api:src/services/userService.ts",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-api:api|contains|test:acme/customer-api:tests/users.test.ts",
+        "from": "component:acme/customer-api:api",
+        "to": "test:acme/customer-api:tests/users.test.ts",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web|contains|module:acme/customer-web:src/api/users.ts",
+        "from": "component:acme/customer-web:web",
+        "to": "module:acme/customer-web:src/api/users.ts",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web|contains|module:acme/customer-web:src/components/App.tsx",
+        "from": "component:acme/customer-web:web",
+        "to": "module:acme/customer-web:src/components/App.tsx",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web|contains|module:acme/customer-web:src/components/UserCard.tsx",
+        "from": "component:acme/customer-web:web",
+        "to": "module:acme/customer-web:src/components/UserCard.tsx",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web|contains|module:acme/customer-web:src/components/UserList.tsx",
+        "from": "component:acme/customer-web:web",
+        "to": "module:acme/customer-web:src/components/UserList.tsx",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web|contains|module:acme/customer-web:src/lib/http.ts",
+        "from": "component:acme/customer-web:web",
+        "to": "module:acme/customer-web:src/lib/http.ts",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web|contains|module:acme/customer-web:src/lib/initials.ts",
+        "from": "component:acme/customer-web:web",
+        "to": "module:acme/customer-web:src/lib/initials.ts",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web|contains|module:acme/customer-web:src/main.tsx",
+        "from": "component:acme/customer-web:web",
+        "to": "module:acme/customer-web:src/main.tsx",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web|contains|module:acme/customer-web:vite.config.ts",
+        "from": "component:acme/customer-web:web",
+        "to": "module:acme/customer-web:vite.config.ts",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web|contains|test:acme/customer-web:tests/initials.test.ts",
+        "from": "component:acme/customer-web:web",
+        "to": "test:acme/customer-web:tests/initials.test.ts",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web|contains|test:acme/customer-web:tests/users.test.ts",
+        "from": "component:acme/customer-web:web",
+        "to": "test:acme/customer-web:tests/users.test.ts",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "endpoint:acme/customer-api:GET /api/health|serves|module:acme/customer-api:src/app.ts",
+        "from": "endpoint:acme/customer-api:GET /api/health",
+        "to": "module:acme/customer-api:src/app.ts",
+        "kind": "serves",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "route-handler",
+          "location": {
+            "repoKey": "acme/customer-api",
+            "file": "src/app.ts",
+            "line": 13,
+            "column": 3
+          }
+        }
+      },
+      {
+        "id": "endpoint:acme/customer-api:GET /api/users/:param|serves|module:acme/customer-api:src/routes/users.ts",
+        "from": "endpoint:acme/customer-api:GET /api/users/:param",
+        "to": "module:acme/customer-api:src/routes/users.ts",
+        "kind": "serves",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "route-handler",
+          "location": {
+            "repoKey": "acme/customer-api",
+            "file": "src/routes/users.ts",
+            "line": 20,
+            "column": 1
+          }
+        }
+      },
+      {
+        "id": "endpoint:acme/customer-api:GET /api/users/:param|serves|module:acme/customer-api:src/services/userService.ts",
+        "from": "endpoint:acme/customer-api:GET /api/users/:param",
+        "to": "module:acme/customer-api:src/services/userService.ts",
+        "kind": "serves",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "response-dependency",
+          "note": "This file contributes to the response"
+        }
+      },
+      {
+        "id": "endpoint:acme/customer-api:GET /api/users|serves|module:acme/customer-api:src/routes/users.ts",
+        "from": "endpoint:acme/customer-api:GET /api/users",
+        "to": "module:acme/customer-api:src/routes/users.ts",
+        "kind": "serves",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "route-handler",
+          "location": {
+            "repoKey": "acme/customer-api",
+            "file": "src/routes/users.ts",
+            "line": 13,
+            "column": 1
+          }
+        }
+      },
+      {
+        "id": "endpoint:acme/customer-api:GET /api/users|serves|module:acme/customer-api:src/services/userService.ts",
+        "from": "endpoint:acme/customer-api:GET /api/users",
+        "to": "module:acme/customer-api:src/services/userService.ts",
+        "kind": "serves",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "response-dependency",
+          "note": "This file contributes to the response"
+        }
+      },
+      {
+        "id": "migration:acme/customer-api:migrations/20261201000000-create-users.js|migrates|collection:users",
+        "from": "migration:acme/customer-api:migrations/20261201000000-create-users.js",
+        "to": "collection:users",
+        "kind": "migrates",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "migration-operations",
+          "location": {
+            "repoKey": "acme/customer-api",
+            "file": "migrations/20261201000000-create-users.js",
+            "line": 11
+          },
+          "note": "createIndex"
+        }
+      },
+      {
+        "id": "module:acme/customer-api:src/app.ts|imports|module:acme/customer-api:src/routes/users.ts",
+        "from": "module:acme/customer-api:src/app.ts",
+        "to": "module:acme/customer-api:src/routes/users.ts",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-api",
+            "file": "src/app.ts",
+            "line": 6
+          },
+          "note": "import './routes/users.ts'"
+        }
+      },
+      {
+        "id": "module:acme/customer-api:src/models/User.ts|reads|collection:users",
+        "from": "module:acme/customer-api:src/models/User.ts",
+        "to": "collection:users",
+        "kind": "reads",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "mongoose-model",
+          "location": {
+            "repoKey": "acme/customer-api",
+            "file": "src/models/User.ts",
+            "line": 31,
+            "column": 21
+          },
+          "note": "Model User describes the documents"
+        }
+      },
+      {
+        "id": "module:acme/customer-api:src/routes/users.ts|imports|module:acme/customer-api:src/services/userService.ts",
+        "from": "module:acme/customer-api:src/routes/users.ts",
+        "to": "module:acme/customer-api:src/services/userService.ts",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-api",
+            "file": "src/routes/users.ts",
+            "line": 9
+          },
+          "note": "import '../services/userService.ts'"
+        }
+      },
+      {
+        "id": "module:acme/customer-api:src/server.ts|imports|module:acme/customer-api:src/app.ts",
+        "from": "module:acme/customer-api:src/server.ts",
+        "to": "module:acme/customer-api:src/app.ts",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-api",
+            "file": "src/server.ts",
+            "line": 7
+          },
+          "note": "import './app.ts'"
+        }
+      },
+      {
+        "id": "module:acme/customer-api:src/server.ts|usesEnv|env:acme/customer-api:MONGODB_URI",
+        "from": "module:acme/customer-api:src/server.ts",
+        "to": "env:acme/customer-api:MONGODB_URI",
+        "kind": "usesEnv",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "env-reference",
+          "location": {
+            "repoKey": "acme/customer-api",
+            "file": "src/server.ts",
+            "line": 9,
+            "column": 18
+          }
+        }
+      },
+      {
+        "id": "module:acme/customer-api:src/server.ts|usesEnv|env:acme/customer-api:PORT",
+        "from": "module:acme/customer-api:src/server.ts",
+        "to": "env:acme/customer-api:PORT",
+        "kind": "usesEnv",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "env-reference",
+          "location": {
+            "repoKey": "acme/customer-api",
+            "file": "src/server.ts",
+            "line": 15,
+            "column": 21
+          }
+        }
+      },
+      {
+        "id": "module:acme/customer-api:src/services/userService.ts|imports|module:acme/customer-api:src/models/User.ts",
+        "from": "module:acme/customer-api:src/services/userService.ts",
+        "to": "module:acme/customer-api:src/models/User.ts",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-api",
+            "file": "src/services/userService.ts",
+            "line": 11
+          },
+          "note": "import '../models/User.ts'"
+        }
+      },
+      {
+        "id": "module:acme/customer-api:src/services/userService.ts|reads|collection:users",
+        "from": "module:acme/customer-api:src/services/userService.ts",
+        "to": "collection:users",
+        "kind": "reads",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "db-access",
+          "location": {
+            "repoKey": "acme/customer-api",
+            "file": "src/services/userService.ts",
+            "line": 49,
+            "column": 10
+          }
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/api/users.ts|consumes|endpoint:acme/customer-api:GET /api/users",
+        "from": "module:acme/customer-web:src/api/users.ts",
+        "to": "endpoint:acme/customer-api:GET /api/users",
+        "kind": "consumes",
+        "confidence": "inferred",
+        "provenance": {
+          "extractor": "route-consumer-match",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/api/users.ts",
+            "line": 21,
+            "column": 27
+          },
+          "note": "Matched by path; the base URL is not known"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/api/users.ts|consumes|endpoint:acme/customer-api:GET /api/users/:param",
+        "from": "module:acme/customer-web:src/api/users.ts",
+        "to": "endpoint:acme/customer-api:GET /api/users/:param",
+        "kind": "consumes",
+        "confidence": "inferred",
+        "provenance": {
+          "extractor": "route-consumer-match",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/api/users.ts",
+            "line": 26,
+            "column": 10
+          },
+          "note": "Matched by path; the base URL is not known"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/api/users.ts|imports|module:acme/customer-web:src/lib/http.ts",
+        "from": "module:acme/customer-web:src/api/users.ts",
+        "to": "module:acme/customer-web:src/lib/http.ts",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/api/users.ts",
+            "line": 7
+          },
+          "note": "import '../lib/http.ts'"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/App.tsx|imports|module:acme/customer-web:src/api/users.ts",
+        "from": "module:acme/customer-web:src/components/App.tsx",
+        "to": "module:acme/customer-web:src/api/users.ts",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/components/App.tsx",
+            "line": 2
+          },
+          "note": "import '../api/users.ts'"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/App.tsx|imports|module:acme/customer-web:src/components/UserCard.tsx",
+        "from": "module:acme/customer-web:src/components/App.tsx",
+        "to": "module:acme/customer-web:src/components/UserCard.tsx",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/components/App.tsx",
+            "line": 3
+          },
+          "note": "import './UserCard.tsx'"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/App.tsx|imports|module:acme/customer-web:src/components/UserList.tsx",
+        "from": "module:acme/customer-web:src/components/App.tsx",
+        "to": "module:acme/customer-web:src/components/UserList.tsx",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/components/App.tsx",
+            "line": 4
+          },
+          "note": "import './UserList.tsx'"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/UserCard.tsx|consumes|endpoint:acme/customer-api:GET /api/users",
+        "from": "module:acme/customer-web:src/components/UserCard.tsx",
+        "to": "endpoint:acme/customer-api:GET /api/users",
+        "kind": "consumes",
+        "confidence": "inferred",
+        "provenance": {
+          "extractor": "response-field-read",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/components/UserCard.tsx",
+            "line": 11,
+            "column": 33
+          },
+          "note": "Reads items.email of the response"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/UserCard.tsx|consumes|endpoint:acme/customer-api:GET /api/users/:param",
+        "from": "module:acme/customer-web:src/components/UserCard.tsx",
+        "to": "endpoint:acme/customer-api:GET /api/users/:param",
+        "kind": "consumes",
+        "confidence": "inferred",
+        "provenance": {
+          "extractor": "response-field-read",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/components/UserCard.tsx",
+            "line": 11,
+            "column": 33
+          },
+          "note": "Reads email of the response"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/UserCard.tsx|imports|module:acme/customer-web:src/api/users.ts",
+        "from": "module:acme/customer-web:src/components/UserCard.tsx",
+        "to": "module:acme/customer-web:src/api/users.ts",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/components/UserCard.tsx",
+            "line": 1
+          },
+          "note": "import '../api/users.ts'"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/UserCard.tsx|imports|module:acme/customer-web:src/lib/initials.ts",
+        "from": "module:acme/customer-web:src/components/UserCard.tsx",
+        "to": "module:acme/customer-web:src/lib/initials.ts",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/components/UserCard.tsx",
+            "line": 2
+          },
+          "note": "import '../lib/initials.ts'"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/UserList.tsx|consumes|endpoint:acme/customer-api:GET /api/users",
+        "from": "module:acme/customer-web:src/components/UserList.tsx",
+        "to": "endpoint:acme/customer-api:GET /api/users",
+        "kind": "consumes",
+        "confidence": "inferred",
+        "provenance": {
+          "extractor": "response-field-read",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/components/UserList.tsx",
+            "line": 14,
+            "column": 23
+          },
+          "note": "Reads items.id of the response"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/UserList.tsx|consumes|endpoint:acme/customer-api:GET /api/users/:param",
+        "from": "module:acme/customer-web:src/components/UserList.tsx",
+        "to": "endpoint:acme/customer-api:GET /api/users/:param",
+        "kind": "consumes",
+        "confidence": "inferred",
+        "provenance": {
+          "extractor": "response-field-read",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/components/UserList.tsx",
+            "line": 14,
+            "column": 23
+          },
+          "note": "Reads id of the response"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/UserList.tsx|imports|module:acme/customer-web:src/api/users.ts",
+        "from": "module:acme/customer-web:src/components/UserList.tsx",
+        "to": "module:acme/customer-web:src/api/users.ts",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/components/UserList.tsx",
+            "line": 1
+          },
+          "note": "import '../api/users.ts'"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/lib/http.ts|usesEnv|env:acme/customer-web:VITE_API_URL",
+        "from": "module:acme/customer-web:src/lib/http.ts",
+        "to": "env:acme/customer-web:VITE_API_URL",
+        "kind": "usesEnv",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "env-reference",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/lib/http.ts",
+            "line": 7,
+            "column": 17
+          }
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/main.tsx|imports|module:acme/customer-web:src/components/App.tsx",
+        "from": "module:acme/customer-web:src/main.tsx",
+        "to": "module:acme/customer-web:src/components/App.tsx",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/main.tsx",
+            "line": 3
+          },
+          "note": "import './components/App.tsx'"
+        }
+      },
+      {
+        "id": "repo:acme/customer-api|contains|component:acme/customer-api:api",
+        "from": "repo:acme/customer-api",
+        "to": "component:acme/customer-api:api",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config"
+        }
+      },
+      {
+        "id": "repo:acme/customer-api|contains|module:acme/customer-api:.github/bifrost-runner.mjs",
+        "from": "repo:acme/customer-api",
+        "to": "module:acme/customer-api:.github/bifrost-runner.mjs",
+        "kind": "contains",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "repo-files",
+          "note": "No component claims this file"
+        }
+      },
+      {
+        "id": "repo:acme/customer-api|deploysTo|environment:acme/customer-api:preview",
+        "from": "repo:acme/customer-api",
+        "to": "environment:acme/customer-api:preview",
+        "kind": "deploysTo",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config"
+        }
+      },
+      {
+        "id": "repo:acme/customer-api|deploysTo|environment:acme/customer-api:production",
+        "from": "repo:acme/customer-api",
+        "to": "environment:acme/customer-api:production",
+        "kind": "deploysTo",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config"
+        }
+      },
+      {
+        "id": "repo:acme/customer-web|contains|component:acme/customer-web:web",
+        "from": "repo:acme/customer-web",
+        "to": "component:acme/customer-web:web",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config"
+        }
+      },
+      {
+        "id": "repo:acme/customer-web|contains|module:acme/customer-web:.github/bifrost-runner.mjs",
+        "from": "repo:acme/customer-web",
+        "to": "module:acme/customer-web:.github/bifrost-runner.mjs",
+        "kind": "contains",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "repo-files",
+          "note": "No component claims this file"
+        }
+      },
+      {
+        "id": "repo:acme/customer-web|deploysTo|environment:acme/customer-web:preview",
+        "from": "repo:acme/customer-web",
+        "to": "environment:acme/customer-web:preview",
+        "kind": "deploysTo",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config"
+        }
+      },
+      {
+        "id": "repo:acme/customer-web|deploysTo|environment:acme/customer-web:production",
+        "from": "repo:acme/customer-web",
+        "to": "environment:acme/customer-web:production",
+        "kind": "deploysTo",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config"
+        }
+      },
+      {
+        "id": "test:acme/customer-api:tests/users.test.ts|validates|module:acme/customer-api:src/models/User.ts",
+        "from": "test:acme/customer-api:tests/users.test.ts",
+        "to": "module:acme/customer-api:src/models/User.ts",
+        "kind": "validates",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "test-imports"
+        }
+      },
+      {
+        "id": "test:acme/customer-api:tests/users.test.ts|validates|module:acme/customer-api:src/services/userService.ts",
+        "from": "test:acme/customer-api:tests/users.test.ts",
+        "to": "module:acme/customer-api:src/services/userService.ts",
+        "kind": "validates",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-api",
+            "file": "tests/users.test.ts",
+            "line": 16
+          },
+          "note": "import '../src/services/userService.ts'"
+        }
+      },
+      {
+        "id": "test:acme/customer-web:tests/initials.test.ts|validates|module:acme/customer-web:src/lib/initials.ts",
+        "from": "test:acme/customer-web:tests/initials.test.ts",
+        "to": "module:acme/customer-web:src/lib/initials.ts",
+        "kind": "validates",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "tests/initials.test.ts",
+            "line": 3
+          },
+          "note": "import '../src/lib/initials.ts'"
+        }
+      },
+      {
+        "id": "test:acme/customer-web:tests/users.test.ts|validates|module:acme/customer-web:src/api/users.ts",
+        "from": "test:acme/customer-web:tests/users.test.ts",
+        "to": "module:acme/customer-web:src/api/users.ts",
+        "kind": "validates",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "tests/users.test.ts",
+            "line": 10
+          },
+          "note": "import '../src/api/users.ts'"
+        }
+      },
+      {
+        "id": "test:acme/customer-web:tests/users.test.ts|validates|module:acme/customer-web:src/lib/http.ts",
+        "from": "test:acme/customer-web:tests/users.test.ts",
+        "to": "module:acme/customer-web:src/lib/http.ts",
+        "kind": "validates",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "tests/users.test.ts",
+            "line": 11
+          },
+          "note": "import '../src/lib/http.ts'"
+        }
+      }
+    ]
+  },
+  "generatedAt": "2026-12-15T18:56:11.134Z",
+  "snapshots": {
+    "acme/customer-api": "63908a44fae5aa655da8e199d10c5d0e1a161e1d",
+    "acme/customer-web": "f4d73f97cbcfe605f009bf0f8912aa943072a5fa"
+  },
+  "stats": {
+    "nodes": 35,
+    "edges": 63,
+    "byKind": {
+      "collection": 1,
+      "component": 2,
+      "endpoint": 3,
+      "envVar": 3,
+      "environment": 4,
+      "migration": 1,
+      "module": 16,
+      "repository": 2,
+      "testSuite": 3
+    },
+    "inferredEdges": 6
+  },
+  "limitations": []
+}

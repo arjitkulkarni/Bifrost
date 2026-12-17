@@ -1,0 +1,19 @@
+{
+  "user": {
+    "id": "6b218d449eb07e83ec43ea8d",
+    "name": "Robin Vance",
+    "email": "robin@example.com",
+    "createdAt": "2026-12-15T18:56:04.516Z"
+  },
+  "memberships": [
+    {
+      "organizationId": "6b218d449eb07e83ec43ea8e",
+      "organizationName": "Harbour",
+      "organizationSlug": "harbour",
+      "role": "owner"
+    }
+  ],
+  "activeOrganizationId": "6b218d449eb07e83ec43ea8e",
+  "role": "owner",
+  "csrfToken": "TES-udhErPkU-RMhG4YURRdnwuJ6b_p-"
+}

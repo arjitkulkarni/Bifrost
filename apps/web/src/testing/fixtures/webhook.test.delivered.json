@@ -1,0 +1,30 @@
+{
+  "simulated": false,
+  "url": "http://localhost:4998/webhook/release",
+  "headers": {
+    "Content-Type": "application/json",
+    "User-Agent": "Bifrost/1.0",
+    "X-Bifrost-Event": "pull_request.blocked",
+    "X-Bifrost-Delivery": "e9e0eb4b-7deb-4bb0-9565-afd1a4a73d0f",
+    "X-Bifrost-Timestamp": "1797361096",
+    "X-Bifrost-Signature": "sha256=d290ced84989d5092d3e2729cd2c011c3543458ce7d3c8e1f422f71dcb6388af"
+  },
+  "envelope": {
+    "id": "e9e0eb4b-7deb-4bb0-9565-afd1a4a73d0f",
+    "type": "pull_request.blocked",
+    "occurredAt": "2026-12-15T18:58:16.585Z",
+    "organizationId": "6b218d449eb07e83ec43ea8e",
+    "projectId": "6b218d449eb07e83ec43ea92",
+    "data": {
+      "test": true,
+      "pullRequestId": "6b218da19eb07e83ec43ebfe",
+      "repository": "acme/customer-web",
+      "number": 2,
+      "title": "Add notes"
+    }
+  },
+  "testedAt": "2026-12-15T18:58:16.586Z",
+  "responseStatus": 200,
+  "error": null,
+  "durationMs": 22
+}

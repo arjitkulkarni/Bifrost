@@ -1,0 +1,15 @@
+{
+  "graph": {
+    "nodes": [],
+    "edges": []
+  },
+  "generatedAt": null,
+  "snapshots": {},
+  "stats": {
+    "nodes": 0,
+    "edges": 0,
+    "byKind": {},
+    "inferredEdges": 0
+  },
+  "limitations": ["No repository is connected yet, so there is nothing to map."]
+}

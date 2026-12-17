@@ -1,0 +1,14 @@
+{
+  "resource": {
+    "id": "6b218dc89eb07e83ec43ec1b",
+    "name": "Release workflow",
+    "url": "http://localhost:4998/webhook/release",
+    "events": ["pull_request.blocked", "release.created"],
+    "active": true,
+    "lastDeliveryStatus": null,
+    "lastDeliveryAt": null,
+    "failureCount": 0,
+    "createdAt": "2026-12-15T18:58:16.553Z"
+  },
+  "secret": "whsec_Jzxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+}

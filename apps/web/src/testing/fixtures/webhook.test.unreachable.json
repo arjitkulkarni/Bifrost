@@ -1,0 +1,30 @@
+{
+  "simulated": false,
+  "url": "http://localhost:4998/webhook/release",
+  "headers": {
+    "Content-Type": "application/json",
+    "User-Agent": "Bifrost/1.0",
+    "X-Bifrost-Event": "pull_request.blocked",
+    "X-Bifrost-Delivery": "e1c28bf5-6e30-4ca6-beda-3caaa5636faa",
+    "X-Bifrost-Timestamp": "1797361096",
+    "X-Bifrost-Signature": "sha256=f1d6e2a66941ae1f23472a5df1610274e2c55fa71b233b0cfe697bea6981832c"
+  },
+  "envelope": {
+    "id": "e1c28bf5-6e30-4ca6-beda-3caaa5636faa",
+    "type": "pull_request.blocked",
+    "occurredAt": "2026-12-15T18:58:16.667Z",
+    "organizationId": "6b218d449eb07e83ec43ea8e",
+    "projectId": "6b218d449eb07e83ec43ea92",
+    "data": {
+      "test": true,
+      "pullRequestId": "6b218da19eb07e83ec43ebfe",
+      "repository": "acme/customer-web",
+      "number": 2,
+      "title": "Add notes"
+    }
+  },
+  "testedAt": "2026-12-15T18:58:16.667Z",
+  "responseStatus": null,
+  "error": "The host refused the connection",
+  "durationMs": 6
+}

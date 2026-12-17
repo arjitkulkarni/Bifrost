@@ -1,0 +1,20 @@
+{
+  "id": "6b218d9f9eb07e83ec43eb98",
+  "projectId": "6b218d449eb07e83ec43ea92",
+  "pullRequestId": "6b218d4c9eb07e83ec43eb2f",
+  "prNumber": 1,
+  "repoFullName": "acme/customer-api",
+  "title": "Rename name to fullName in user responses",
+  "mergeSha": "06e5cb6c2dd894fe481b80a1a050f498843e28d5",
+  "mergedAt": "2026-12-15T18:57:35.432Z",
+  "decisionAtMerge": "READY_WITH_WARNINGS",
+  "riskScoreAtMerge": 19.4,
+  "riskBandAtMerge": "low",
+  "approvedForRelease": true,
+  "approvals": 1,
+  "outcome": "pending",
+  "outcomeNote": "",
+  "incidentUrl": null,
+  "outcomeRecordedAt": null,
+  "deployments": []
+}

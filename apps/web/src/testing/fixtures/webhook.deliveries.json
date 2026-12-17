@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "id": "6b218e9f9eb07e83ec43ed3a",
+      "webhookId": "6b218dc29eb07e83ec43ec10",
+      "eventId": "d646b83d-7a21-4058-885c-69b1287b477b",
+      "eventType": "readiness.decided",
+      "attempt": 2,
+      "status": "failed",
+      "responseStatus": 500,
+      "error": "The receiver answered 500 (Internal Server Error): workflow failed",
+      "durationMs": 9,
+      "createdAt": "2026-12-15T19:01:51.836Z"
+    },
+    {
+      "id": "6b218e9e9eb07e83ec43ed39",
+      "webhookId": "6b218dc29eb07e83ec43ec10",
+      "eventId": "1c933a31-e9d8-4b83-b06e-56be1c940f7d",
+      "eventType": "pull_request.blocked",
+      "attempt": 2,
+      "status": "failed",
+      "responseStatus": 500,
+      "error": "The receiver answered 500 (Internal Server Error): workflow failed",
+      "durationMs": 8,
+      "createdAt": "2026-12-15T19:01:50.367Z"
+    },
+    {
+      "id": "6b218e939eb07e83ec43ed36",
+      "webhookId": "6b218dc29eb07e83ec43ec10",
+      "eventId": "1c933a31-e9d8-4b83-b06e-56be1c940f7d",
+      "eventType": "pull_request.blocked",
+      "attempt": 1,
+      "status": "failed",
+      "responseStatus": 500,
+      "error": "The receiver answered 500 (Internal Server Error): workflow failed",
+      "durationMs": 18,
+      "createdAt": "2026-12-15T19:01:39.989Z"
+    },
+    {
+      "id": "6b218e939eb07e83ec43ed33",
+      "webhookId": "6b218dc29eb07e83ec43ec10",
+      "eventId": "d646b83d-7a21-4058-885c-69b1287b477b",
+      "eventType": "readiness.decided",
+      "attempt": 1,
+      "status": "failed",
+      "responseStatus": 500,
+      "error": "The receiver answered 500 (Internal Server Error): workflow failed",
+      "durationMs": 26,
+      "createdAt": "2026-12-15T19:01:39.927Z"
+    },
+    {
+      "id": "6b218e789eb07e83ec43ed1a",
+      "webhookId": "6b218dc29eb07e83ec43ec10",
+      "eventId": "7eb17715-4586-4840-a3db-690c277890d8",
+      "eventType": "pull_request.blocked",
+      "attempt": 1,
+      "status": "delivered",
+      "responseStatus": 200,
+      "error": null,
+      "durationMs": 27,
+      "createdAt": "2026-12-15T19:01:12.909Z"
+    },
+    {
+      "id": "6b218e789eb07e83ec43ed18",
+      "webhookId": "6b218dc29eb07e83ec43ec10",
+      "eventId": "9e0b1924-b0d6-4945-8b0d-9bf38259606b",
+      "eventType": "readiness.decided",
+      "attempt": 1,
+      "status": "delivered",
+      "responseStatus": 200,
+      "error": null,
+      "durationMs": 31,
+      "createdAt": "2026-12-15T19:01:12.838Z"
+    }
+  ],
+  "page": 1,
+  "pageSize": 20,
+  "total": 6,
+  "totalPages": 1
+}

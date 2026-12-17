@@ -1,0 +1,1103 @@
+{
+  "pullRequest": {
+    "id": "6b218d689eb07e83ec43eb55",
+    "projectId": "6b218d449eb07e83ec43ea92",
+    "repositoryId": "6b218d489eb07e83ec43ea97",
+    "repoFullName": "acme/customer-web",
+    "number": 1,
+    "title": "Show the phone number on the user card",
+    "author": "Robin Vance",
+    "htmlUrl": null,
+    "baseBranch": "main",
+    "headBranch": "phone-number",
+    "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b",
+    "githubState": "open",
+    "pipelineState": "reported",
+    "decision": "BLOCKED",
+    "riskScore": 32,
+    "riskBand": "moderate",
+    "impactCoveragePercent": 0,
+    "affectedComponents": 1,
+    "openedAt": "2026-12-15T18:56:40.622Z",
+    "updatedAt": "2026-12-15T18:56:55.949Z",
+    "pipelineError": null,
+    "body": ""
+  },
+  "changes": [
+    {
+      "repoKey": "acme/customer-web",
+      "path": "src/api/users.ts",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "componentNodeId": "component:acme/customer-web:web"
+    },
+    {
+      "repoKey": "acme/customer-web",
+      "path": "src/components/UserCard.tsx",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "componentNodeId": "component:acme/customer-web:web"
+    },
+    {
+      "repoKey": "acme/customer-web",
+      "path": "tests/users.test.ts",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 1,
+      "componentNodeId": "component:acme/customer-web:web"
+    }
+  ],
+  "impact": {
+    "changed": [
+      {
+        "nodeId": "module:acme/customer-web:src/api/users.ts",
+        "reason": "file_modified"
+      },
+      {
+        "nodeId": "module:acme/customer-web:src/components/UserCard.tsx",
+        "reason": "file_modified"
+      },
+      {
+        "nodeId": "test:acme/customer-web:tests/users.test.ts",
+        "reason": "file_modified"
+      }
+    ],
+    "impacted": [
+      {
+        "nodeId": "module:acme/customer-web:src/api/users.ts",
+        "distance": 0,
+        "path": ["module:acme/customer-web:src/api/users.ts"],
+        "via": [],
+        "confidence": "declared"
+      },
+      {
+        "nodeId": "module:acme/customer-web:src/components/UserCard.tsx",
+        "distance": 0,
+        "path": ["module:acme/customer-web:src/components/UserCard.tsx"],
+        "via": [],
+        "confidence": "declared"
+      },
+      {
+        "nodeId": "test:acme/customer-web:tests/users.test.ts",
+        "distance": 0,
+        "path": ["test:acme/customer-web:tests/users.test.ts"],
+        "via": [],
+        "confidence": "declared"
+      },
+      {
+        "nodeId": "component:acme/customer-web:web",
+        "distance": 1,
+        "path": ["module:acme/customer-web:src/api/users.ts", "component:acme/customer-web:web"],
+        "via": ["contains"],
+        "confidence": "declared"
+      },
+      {
+        "nodeId": "module:acme/customer-web:src/components/App.tsx",
+        "distance": 1,
+        "path": [
+          "module:acme/customer-web:src/api/users.ts",
+          "module:acme/customer-web:src/components/App.tsx"
+        ],
+        "via": ["imports"],
+        "confidence": "static"
+      },
+      {
+        "nodeId": "module:acme/customer-web:src/components/UserList.tsx",
+        "distance": 1,
+        "path": [
+          "module:acme/customer-web:src/api/users.ts",
+          "module:acme/customer-web:src/components/UserList.tsx"
+        ],
+        "via": ["imports"],
+        "confidence": "static"
+      },
+      {
+        "nodeId": "module:acme/customer-web:src/main.tsx",
+        "distance": 2,
+        "path": [
+          "module:acme/customer-web:src/api/users.ts",
+          "module:acme/customer-web:src/components/App.tsx",
+          "module:acme/customer-web:src/main.tsx"
+        ],
+        "via": ["imports", "imports"],
+        "confidence": "static"
+      }
+    ],
+    "affectedComponents": ["component:acme/customer-web:web"],
+    "limitations": []
+  },
+  "impactGraph": {
+    "nodes": [
+      {
+        "id": "module:acme/customer-web:src/api/users.ts",
+        "kind": "module",
+        "label": "src/api/users.ts",
+        "repoKey": "acme/customer-web",
+        "file": "src/api/users.ts",
+        "componentId": "component:acme/customer-web:web"
+      },
+      {
+        "id": "module:acme/customer-web:src/components/UserCard.tsx",
+        "kind": "module",
+        "label": "src/components/UserCard.tsx",
+        "repoKey": "acme/customer-web",
+        "file": "src/components/UserCard.tsx",
+        "componentId": "component:acme/customer-web:web"
+      },
+      {
+        "id": "test:acme/customer-web:tests/users.test.ts",
+        "kind": "testSuite",
+        "label": "tests/users.test.ts",
+        "repoKey": "acme/customer-web",
+        "file": "tests/users.test.ts",
+        "componentId": "component:acme/customer-web:web"
+      },
+      {
+        "id": "component:acme/customer-web:web",
+        "kind": "component",
+        "label": "Accounts web app",
+        "repoKey": "acme/customer-web",
+        "meta": {
+          "key": "web",
+          "kind": "frontend",
+          "criticality": "high"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/App.tsx",
+        "kind": "module",
+        "label": "src/components/App.tsx",
+        "repoKey": "acme/customer-web",
+        "file": "src/components/App.tsx",
+        "componentId": "component:acme/customer-web:web"
+      },
+      {
+        "id": "module:acme/customer-web:src/components/UserList.tsx",
+        "kind": "module",
+        "label": "src/components/UserList.tsx",
+        "repoKey": "acme/customer-web",
+        "file": "src/components/UserList.tsx",
+        "componentId": "component:acme/customer-web:web"
+      },
+      {
+        "id": "module:acme/customer-web:src/main.tsx",
+        "kind": "module",
+        "label": "src/main.tsx",
+        "repoKey": "acme/customer-web",
+        "file": "src/main.tsx",
+        "componentId": "component:acme/customer-web:web"
+      }
+    ],
+    "edges": [
+      {
+        "id": "component:acme/customer-web:web|contains|module:acme/customer-web:src/api/users.ts",
+        "from": "component:acme/customer-web:web",
+        "to": "module:acme/customer-web:src/api/users.ts",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web|contains|module:acme/customer-web:src/components/App.tsx",
+        "from": "component:acme/customer-web:web",
+        "to": "module:acme/customer-web:src/components/App.tsx",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web|contains|module:acme/customer-web:src/components/UserCard.tsx",
+        "from": "component:acme/customer-web:web",
+        "to": "module:acme/customer-web:src/components/UserCard.tsx",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web|contains|module:acme/customer-web:src/components/UserList.tsx",
+        "from": "component:acme/customer-web:web",
+        "to": "module:acme/customer-web:src/components/UserList.tsx",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web|contains|module:acme/customer-web:src/main.tsx",
+        "from": "component:acme/customer-web:web",
+        "to": "module:acme/customer-web:src/main.tsx",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "component:acme/customer-web:web|contains|test:acme/customer-web:tests/users.test.ts",
+        "from": "component:acme/customer-web:web",
+        "to": "test:acme/customer-web:tests/users.test.ts",
+        "kind": "contains",
+        "confidence": "declared",
+        "provenance": {
+          "extractor": "repo-config",
+          "note": "Matched by the component paths"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/App.tsx|imports|module:acme/customer-web:src/api/users.ts",
+        "from": "module:acme/customer-web:src/components/App.tsx",
+        "to": "module:acme/customer-web:src/api/users.ts",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/components/App.tsx",
+            "line": 2
+          },
+          "note": "import '../api/users.ts'"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/App.tsx|imports|module:acme/customer-web:src/components/UserCard.tsx",
+        "from": "module:acme/customer-web:src/components/App.tsx",
+        "to": "module:acme/customer-web:src/components/UserCard.tsx",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/components/App.tsx",
+            "line": 3
+          },
+          "note": "import './UserCard.tsx'"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/App.tsx|imports|module:acme/customer-web:src/components/UserList.tsx",
+        "from": "module:acme/customer-web:src/components/App.tsx",
+        "to": "module:acme/customer-web:src/components/UserList.tsx",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/components/App.tsx",
+            "line": 4
+          },
+          "note": "import './UserList.tsx'"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/UserCard.tsx|imports|module:acme/customer-web:src/api/users.ts",
+        "from": "module:acme/customer-web:src/components/UserCard.tsx",
+        "to": "module:acme/customer-web:src/api/users.ts",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/components/UserCard.tsx",
+            "line": 1
+          },
+          "note": "import '../api/users.ts'"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/components/UserList.tsx|imports|module:acme/customer-web:src/api/users.ts",
+        "from": "module:acme/customer-web:src/components/UserList.tsx",
+        "to": "module:acme/customer-web:src/api/users.ts",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/components/UserList.tsx",
+            "line": 1
+          },
+          "note": "import '../api/users.ts'"
+        }
+      },
+      {
+        "id": "module:acme/customer-web:src/main.tsx|imports|module:acme/customer-web:src/components/App.tsx",
+        "from": "module:acme/customer-web:src/main.tsx",
+        "to": "module:acme/customer-web:src/components/App.tsx",
+        "kind": "imports",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "src/main.tsx",
+            "line": 3
+          },
+          "note": "import './components/App.tsx'"
+        }
+      },
+      {
+        "id": "test:acme/customer-web:tests/users.test.ts|validates|module:acme/customer-web:src/api/users.ts",
+        "from": "test:acme/customer-web:tests/users.test.ts",
+        "to": "module:acme/customer-web:src/api/users.ts",
+        "kind": "validates",
+        "confidence": "static",
+        "provenance": {
+          "extractor": "ts-imports",
+          "location": {
+            "repoKey": "acme/customer-web",
+            "file": "tests/users.test.ts",
+            "line": 10
+          },
+          "note": "import '../src/api/users.ts'"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "checks": [
+      {
+        "checkId": "runner:acme/customer-web:typecheck",
+        "category": "typecheck",
+        "name": "Type check",
+        "executor": "runner",
+        "repoKey": "acme/customer-web",
+        "required": true,
+        "reason": "Accounts web app is affected by this change. Type checking shows whether its code still fits together.",
+        "targetNodeIds": ["component:acme/customer-web:web"],
+        "runnerKind": "typecheck",
+        "command": "npm run typecheck",
+        "timeoutSeconds": 600
+      },
+      {
+        "checkId": "runner:acme/customer-web:unit_tests",
+        "category": "tests",
+        "name": "Unit tests",
+        "executor": "runner",
+        "repoKey": "acme/customer-web",
+        "required": true,
+        "reason": "Accounts web app is affected by this change. 1 of 2 test files reaches the affected code and should run first.",
+        "targetNodeIds": ["component:acme/customer-web:web"],
+        "runnerKind": "unit_tests",
+        "command": "npm test",
+        "testFiles": ["tests/users.test.ts"],
+        "timeoutSeconds": 600
+      },
+      {
+        "checkId": "runner:acme/customer-web:build",
+        "category": "build",
+        "name": "Build",
+        "executor": "runner",
+        "repoKey": "acme/customer-web",
+        "required": true,
+        "reason": "Accounts web app is affected by this change. A build shows whether it can still be packaged for release.",
+        "targetNodeIds": ["component:acme/customer-web:web"],
+        "runnerKind": "build",
+        "command": "npm run build",
+        "timeoutSeconds": 600
+      }
+    ],
+    "unvalidatedNodeIds": [],
+    "notes": [
+      "bifrost.config.json in acme/customer-web declares no command for integration tests, so this is not planned."
+    ]
+  },
+  "validationRuns": [
+    {
+      "id": "6b218d699eb07e83ec43eb5f",
+      "pullRequestId": "6b218d689eb07e83ec43eb55",
+      "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b",
+      "status": "completed",
+      "trigger": "manual",
+      "runner": "local",
+      "externalRunId": "6b218d699eb07e83ec43eb5f",
+      "externalRunUrl": null,
+      "checksPlanned": 7,
+      "checksCompleted": 7,
+      "startedAt": "2026-12-15T18:56:41.664Z",
+      "finishedAt": "2026-12-15T18:56:55.907Z",
+      "error": null,
+      "createdAt": "2026-12-15T18:56:41.631Z",
+      "notes": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "6b218d699eb07e83ec43eb61",
+      "evidenceId": "E-001",
+      "projectId": "6b218d449eb07e83ec43ea92",
+      "pullRequestId": "6b218d689eb07e83ec43eb55",
+      "validationRunId": "6b218d699eb07e83ec43eb5f",
+      "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b",
+      "key": "contract:GET /api/users/:param:acme/customer-web/src/api/users.ts",
+      "category": "api_contract",
+      "checkName": "API contract compatibility",
+      "status": "failed",
+      "severity": "critical",
+      "required": true,
+      "title": "GET /api/users/:param does not return phone, which acme/customer-web reads",
+      "summary": "This pull request starts reading phone, which the endpoint does not return (read at acme/customer-web src/components/UserCard.tsx:14). The response is built at acme/customer-api src/routes/users.ts:30. The call was matched to this endpoint by path, because the base URL is not known.",
+      "executor": "static",
+      "details": {
+        "endpointKey": "acme/customer-api GET /api/users/:param",
+        "endpoint": "GET /api/users/:param",
+        "consumer": {
+          "repoKey": "acme/customer-web",
+          "file": "src/api/users.ts",
+          "line": 27
+        },
+        "producer": {
+          "repoKey": "acme/customer-api",
+          "file": "src/routes/users.ts",
+          "line": 30,
+          "column": 3,
+          "handlerFile": "src/routes/users.ts"
+        },
+        "before": "{ id: string; name: string; email: string; plan: \"free\" | \"pro\" }",
+        "after": "{ id: string; name: string; email: string; plan: \"free\" | \"pro\" }",
+        "missingReads": [
+          {
+            "field": "phone",
+            "basis": "read",
+            "status": "failed",
+            "locations": [
+              {
+                "repoKey": "acme/customer-web",
+                "file": "src/components/UserCard.tsx",
+                "line": 14,
+                "column": 30
+              },
+              {
+                "repoKey": "acme/customer-web",
+                "file": "src/components/UserCard.tsx",
+                "line": 14,
+                "column": 45
+              }
+            ]
+          }
+        ],
+        "removedFields": [],
+        "addedFields": [],
+        "typeChanges": [],
+        "possibleRenames": [],
+        "consumers": [
+          {
+            "repoKey": "acme/customer-web",
+            "file": "src/api/users.ts",
+            "line": 27,
+            "reads": "email, id, name, phone, plan"
+          }
+        ],
+        "findings": [
+          {
+            "status": "failed",
+            "field": "phone",
+            "text": "This pull request starts reading phone, which the endpoint does not return",
+            "locations": [
+              {
+                "repoKey": "acme/customer-web",
+                "file": "src/components/UserCard.tsx",
+                "line": 14,
+                "column": 30
+              },
+              {
+                "repoKey": "acme/customer-web",
+                "file": "src/components/UserCard.tsx",
+                "line": 14,
+                "column": 45
+              }
+            ]
+          }
+        ],
+        "confidence": "inferred"
+      },
+      "relatedNodeIds": [
+        "component:acme/customer-api:api",
+        "component:acme/customer-web:web",
+        "endpoint:acme/customer-api:GET /api/users/:param",
+        "module:acme/customer-api:src/routes/users.ts",
+        "module:acme/customer-web:src/api/users.ts",
+        "module:acme/customer-web:src/components/UserCard.tsx",
+        "module:acme/customer-web:src/components/UserList.tsx"
+      ],
+      "source": {
+        "repoKey": "acme/customer-web",
+        "file": "src/components/UserCard.tsx",
+        "line": 14,
+        "baseSha": "f4d73f97cbcfe605f009bf0f8912aa943072a5fa",
+        "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b"
+      },
+      "reproduce": {
+        "description": "Compare the response of GET /api/users/:param at acme/customer-api src/routes/users.ts:30 between f4d73f9 and f697183 with its use at acme/customer-web src/components/UserCard.tsx:14."
+      },
+      "createdAt": "2026-12-15T18:56:41.631Z"
+    },
+    {
+      "id": "6b218d699eb07e83ec43eb62",
+      "evidenceId": "E-002",
+      "projectId": "6b218d449eb07e83ec43ea92",
+      "pullRequestId": "6b218d689eb07e83ec43eb55",
+      "validationRunId": "6b218d699eb07e83ec43eb5f",
+      "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b",
+      "key": "contract:GET /api/users:acme/customer-web/src/api/users.ts",
+      "category": "api_contract",
+      "checkName": "API contract compatibility",
+      "status": "warning",
+      "severity": "medium",
+      "required": false,
+      "title": "GET /api/users and acme/customer-web may not agree",
+      "summary": "The declared type requires items.phone, which the endpoint does not return (declared for the call at acme/customer-web src/api/users.ts:22). The response is built at acme/customer-api src/routes/users.ts:17. The call was matched to this endpoint by path, because the base URL is not known.",
+      "executor": "static",
+      "details": {
+        "endpointKey": "acme/customer-api GET /api/users",
+        "endpoint": "GET /api/users",
+        "consumer": {
+          "repoKey": "acme/customer-web",
+          "file": "src/api/users.ts",
+          "line": 22
+        },
+        "producer": {
+          "repoKey": "acme/customer-api",
+          "file": "src/routes/users.ts",
+          "line": 17,
+          "column": 3,
+          "handlerFile": "src/routes/users.ts"
+        },
+        "before": "{ items: { id: string; name: string; email: string; plan: \"free\" | \"pro\" }[] }",
+        "after": "{ items: { id: string; name: string; email: string; plan: \"free\" | \"pro\" }[] }",
+        "missingReads": [
+          {
+            "field": "items.phone",
+            "basis": "declared_type",
+            "status": "warning",
+            "locations": [
+              {
+                "repoKey": "acme/customer-web",
+                "file": "src/api/users.ts",
+                "line": 22,
+                "column": 27
+              }
+            ]
+          }
+        ],
+        "removedFields": [],
+        "addedFields": [],
+        "typeChanges": [],
+        "possibleRenames": [],
+        "consumers": [
+          {
+            "repoKey": "acme/customer-web",
+            "file": "src/api/users.ts",
+            "line": 22,
+            "reads": "items, items.email, items.id, items.name, items.phone, items.plan"
+          }
+        ],
+        "findings": [
+          {
+            "status": "warning",
+            "field": "items.phone",
+            "text": "The declared type requires items.phone, which the endpoint does not return",
+            "locations": [
+              {
+                "repoKey": "acme/customer-web",
+                "file": "src/api/users.ts",
+                "line": 22,
+                "column": 27
+              }
+            ]
+          }
+        ],
+        "confidence": "inferred"
+      },
+      "relatedNodeIds": [
+        "component:acme/customer-api:api",
+        "component:acme/customer-web:web",
+        "endpoint:acme/customer-api:GET /api/users",
+        "module:acme/customer-api:src/routes/users.ts",
+        "module:acme/customer-web:src/api/users.ts",
+        "module:acme/customer-web:src/components/UserCard.tsx",
+        "module:acme/customer-web:src/components/UserList.tsx"
+      ],
+      "source": {
+        "repoKey": "acme/customer-web",
+        "file": "src/api/users.ts",
+        "line": 22,
+        "baseSha": "f4d73f97cbcfe605f009bf0f8912aa943072a5fa",
+        "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b"
+      },
+      "reproduce": {
+        "description": "Compare the response of GET /api/users at acme/customer-api src/routes/users.ts:17 between f4d73f9 and f697183 with its use at acme/customer-web src/api/users.ts:22."
+      },
+      "createdAt": "2026-12-15T18:56:41.631Z"
+    },
+    {
+      "id": "6b218d699eb07e83ec43eb63",
+      "evidenceId": "E-003",
+      "projectId": "6b218d449eb07e83ec43ea92",
+      "pullRequestId": "6b218d689eb07e83ec43eb55",
+      "validationRunId": "6b218d699eb07e83ec43eb5f",
+      "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b",
+      "key": "impact:acme/customer-web",
+      "category": "impact",
+      "checkName": "Impact analysis",
+      "status": "passed",
+      "severity": "info",
+      "required": false,
+      "title": "Every changed file was traced within acme/customer-web",
+      "summary": "3 changed parts and 3 dependent parts were found on the dependency map. All of them are in acme/customer-web.",
+      "executor": "static",
+      "details": {
+        "changedNodes": 3,
+        "affectedNodes": 3,
+        "repositories": ["acme/customer-web"],
+        "crossedThrough": [],
+        "unresolved": [],
+        "unresolvedTotal": 0,
+        "untracedFiles": [],
+        "untracedTotal": 0,
+        "untracedRoutes": [],
+        "partlyLoaded": []
+      },
+      "relatedNodeIds": [
+        "module:acme/customer-web:src/api/users.ts",
+        "module:acme/customer-web:src/components/UserCard.tsx",
+        "test:acme/customer-web:tests/users.test.ts"
+      ],
+      "source": {
+        "repoKey": "acme/customer-web",
+        "baseSha": "f4d73f97cbcfe605f009bf0f8912aa943072a5fa",
+        "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b"
+      },
+      "reproduce": {
+        "description": "Start at the files changed between f4d73f9 and f697183 and follow what imports, calls or reads them in the connected repositories."
+      },
+      "createdAt": "2026-12-15T18:56:41.631Z"
+    },
+    {
+      "id": "6b218d699eb07e83ec43eb64",
+      "evidenceId": "E-004",
+      "projectId": "6b218d449eb07e83ec43ea92",
+      "pullRequestId": "6b218d689eb07e83ec43eb55",
+      "validationRunId": "6b218d699eb07e83ec43eb5f",
+      "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b",
+      "key": "secrets:acme/customer-web",
+      "category": "security",
+      "checkName": "Secret scan",
+      "status": "passed",
+      "severity": "info",
+      "required": true,
+      "title": "No credentials found in the changed files",
+      "summary": "3 changed files were searched for credentials of a known format: access tokens, API keys, private keys, signed web tokens and connection strings with a password. None was found. A password or key without such a format is not recognised.",
+      "executor": "static",
+      "details": {
+        "scannedFiles": 3,
+        "findings": []
+      },
+      "relatedNodeIds": ["repo:acme/customer-web"],
+      "source": {
+        "repoKey": "acme/customer-web",
+        "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b"
+      },
+      "reproduce": {
+        "description": "Search the changed files at commit f697183 for access tokens, private keys and passwords in addresses."
+      },
+      "createdAt": "2026-12-15T18:56:41.631Z"
+    },
+    {
+      "id": "6b218d779eb07e83ec43eb76",
+      "evidenceId": "E-005",
+      "projectId": "6b218d449eb07e83ec43ea92",
+      "pullRequestId": "6b218d689eb07e83ec43eb55",
+      "validationRunId": "6b218d699eb07e83ec43eb5f",
+      "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b",
+      "key": "runner:acme/customer-web:typecheck",
+      "category": "typecheck",
+      "checkName": "Type check",
+      "status": "passed",
+      "severity": "info",
+      "required": true,
+      "title": "Type check: passed",
+      "summary": "The type check finished without errors.",
+      "executor": "runner",
+      "details": {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "logExcerpt": "> acme-accounts-web@2.3.0 typecheck\n> tsc --noEmit"
+      },
+      "relatedNodeIds": ["component:acme/customer-web:web"],
+      "source": {
+        "repoKey": "acme/customer-web",
+        "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b"
+      },
+      "reproduce": {
+        "command": "npm run typecheck",
+        "description": "Run it in a clean checkout of acme/customer-web."
+      },
+      "startedAt": "2026-12-15T18:56:44.972Z",
+      "finishedAt": "2026-12-15T18:56:50.018Z",
+      "durationMs": 5046,
+      "createdAt": "2026-12-15T18:56:55.907Z"
+    },
+    {
+      "id": "6b218d779eb07e83ec43eb77",
+      "evidenceId": "E-006",
+      "projectId": "6b218d449eb07e83ec43ea92",
+      "pullRequestId": "6b218d689eb07e83ec43eb55",
+      "validationRunId": "6b218d699eb07e83ec43eb5f",
+      "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b",
+      "key": "runner:acme/customer-web:unit_tests",
+      "category": "tests",
+      "checkName": "Unit tests",
+      "status": "passed",
+      "severity": "info",
+      "required": true,
+      "title": "Unit tests: 4 of 4 passed",
+      "summary": "All 4 tests passed.",
+      "executor": "runner",
+      "details": {
+        "command": "npm test",
+        "exitCode": 0,
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "logExcerpt": "> acme-accounts-web@2.3.0 test\n> node --test \"tests/**/*.test.ts\"\n\n✔ takes the first letters of the first and the last word (2.6457ms)\n▶ users client\n  ✔ loads one user and escapes the id (77.3701ms)\n  ✔ unwraps the list (0.9738ms)\n  ✔ turns an error status into an HttpError (1.1852ms)\n✔ users client (80.9244ms)\nℹ tests 4\nℹ suites 1\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 482.393"
+      },
+      "relatedNodeIds": ["component:acme/customer-web:web"],
+      "source": {
+        "repoKey": "acme/customer-web",
+        "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b"
+      },
+      "reproduce": {
+        "command": "npm test",
+        "description": "Run it in a clean checkout of acme/customer-web."
+      },
+      "startedAt": "2026-12-15T18:56:50.030Z",
+      "finishedAt": "2026-12-15T18:56:52.199Z",
+      "durationMs": 2169,
+      "createdAt": "2026-12-15T18:56:55.907Z"
+    },
+    {
+      "id": "6b218d779eb07e83ec43eb78",
+      "evidenceId": "E-007",
+      "projectId": "6b218d449eb07e83ec43ea92",
+      "pullRequestId": "6b218d689eb07e83ec43eb55",
+      "validationRunId": "6b218d699eb07e83ec43eb5f",
+      "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b",
+      "key": "runner:acme/customer-web:build",
+      "category": "build",
+      "checkName": "Build",
+      "status": "passed",
+      "severity": "info",
+      "required": true,
+      "title": "Build: passed",
+      "summary": "The build finished without errors.",
+      "executor": "runner",
+      "details": {
+        "command": "npm run build",
+        "exitCode": 0,
+        "logExcerpt": "> acme-accounts-web@2.3.0 build\n> vite build\n\nvite v8.4.3 building client environment for production...\ntransforming...\n✓ 20 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.32 kB │ gzip:  0.22 kB\ndist/assets/index-nu8spDRA.js  220.73 kB │ gzip: 69.21 kB\n\n✓ built in 548ms"
+      },
+      "relatedNodeIds": ["component:acme/customer-web:web"],
+      "source": {
+        "repoKey": "acme/customer-web",
+        "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b"
+      },
+      "reproduce": {
+        "command": "npm run build",
+        "description": "Run it in a clean checkout of acme/customer-web."
+      },
+      "startedAt": "2026-12-15T18:56:52.209Z",
+      "finishedAt": "2026-12-15T18:56:54.998Z",
+      "durationMs": 2789,
+      "createdAt": "2026-12-15T18:56:55.907Z"
+    }
+  ],
+  "risk": {
+    "id": "d2bdc345a3bb3e61361b100a",
+    "pullRequestId": "6b218d689eb07e83ec43eb55",
+    "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b",
+    "score": 32,
+    "band": "moderate",
+    "decision": "BLOCKED",
+    "decisionReasons": [
+      "Gate \"breaking-contract\" blocks this change: E-001 failed (API contract: contract:GET /api/users/:param:acme/customer-web/src/api/users.ts).",
+      "Warnings need a look: E-002 reported a warning (API contract: contract:GET /api/users:acme/customer-web/src/api/users.ts).",
+      "The risk score of 32 reaches the warning threshold of 25."
+    ],
+    "factors": [
+      {
+        "key": "C",
+        "name": "Contract risk",
+        "weight": 0.25,
+        "score": 100,
+        "contribution": 25,
+        "applicable": true,
+        "evidenceIds": ["E-001", "E-002"],
+        "rationale": [
+          "E-001 failed (API contract: contract:GET /api/users/:param:acme/customer-web/src/api/users.ts): 100 points (critical severity, required).",
+          "E-002 reported a warning (API contract: contract:GET /api/users:acme/customer-web/src/api/users.ts): 22.5 points (medium severity, optional).",
+          "The higher item counts in full and the other one adds 10% of its 22.5 points, up to a maximum of 100."
+        ]
+      },
+      {
+        "key": "D",
+        "name": "Dependency impact",
+        "weight": 0.2,
+        "score": 35,
+        "contribution": 7,
+        "applicable": true,
+        "evidenceIds": ["E-003"],
+        "rationale": [
+          "web (acme/customer-web) contains code that depends on the change: 35 points (high)."
+        ]
+      },
+      {
+        "key": "T",
+        "name": "Test evidence",
+        "weight": 0.2,
+        "score": 0,
+        "contribution": 0,
+        "applicable": true,
+        "evidenceIds": ["E-005", "E-006", "E-007"],
+        "rationale": ["3 checks ran and all passed (E-005, E-006, E-007)."]
+      },
+      {
+        "key": "M",
+        "name": "Migration risk",
+        "weight": 0.15,
+        "score": 0,
+        "contribution": 0,
+        "applicable": false,
+        "evidenceIds": [],
+        "rationale": [
+          "No database migration evidence was produced, so this factor was not assessed."
+        ]
+      },
+      {
+        "key": "E",
+        "name": "Environment risk",
+        "weight": 0.1,
+        "score": 0,
+        "contribution": 0,
+        "applicable": true,
+        "evidenceIds": ["E-004"],
+        "rationale": ["The only check passed (E-004)."]
+      },
+      {
+        "key": "P",
+        "name": "Preview validation",
+        "weight": 0.1,
+        "score": 0,
+        "contribution": 0,
+        "applicable": false,
+        "evidenceIds": [],
+        "rationale": ["No preview evidence was produced, so this factor was not assessed."]
+      }
+    ],
+    "gates": [
+      {
+        "gateId": "breaking-contract",
+        "description": "A confirmed breaking API contract change blocks promotion.",
+        "passed": false,
+        "evidenceIds": ["E-001"],
+        "message": "E-001 failed (API contract: contract:GET /api/users/:param:acme/customer-web/src/api/users.ts)."
+      },
+      {
+        "gateId": "required-tests",
+        "description": "A failed required test cannot be averaged away by other passing checks.",
+        "passed": true,
+        "evidenceIds": ["E-006"],
+        "message": "The only required test check did not fail."
+      },
+      {
+        "gateId": "typecheck",
+        "description": "A failed required type check blocks promotion.",
+        "passed": true,
+        "evidenceIds": ["E-005"],
+        "message": "The only required type check check did not fail."
+      },
+      {
+        "gateId": "build",
+        "description": "A failed required build blocks promotion.",
+        "passed": true,
+        "evidenceIds": ["E-007"],
+        "message": "The only required build check did not fail."
+      },
+      {
+        "gateId": "migration-execution",
+        "description": "An unsuccessful required migration test blocks promotion.",
+        "passed": true,
+        "evidenceIds": [],
+        "message": "There was no required database migration evidence to inspect, so this gate does not block."
+      },
+      {
+        "gateId": "security",
+        "description": "A failed mandatory security check blocks promotion.",
+        "passed": true,
+        "evidenceIds": ["E-004"],
+        "message": "The only required security check did not fail."
+      }
+    ],
+    "impactCoverage": {
+      "covered": 0,
+      "total": 1,
+      "percent": 0,
+      "coveredComponents": [],
+      "uncoveredComponents": [],
+      "failedComponents": ["component:acme/customer-web:web"],
+      "limitations": []
+    },
+    "missingRequired": [],
+    "unknowns": [],
+    "policyVersion": "policy@1",
+    "calculationVersion": "risk-model@1.0.0",
+    "inputHash": "8257a3026b28789e8075b4d3c7a4f19aa1afc1ae90f9a97ddc29c6b8e7f234e7",
+    "weights": {
+      "C": 0.25,
+      "D": 0.2,
+      "T": 0.2,
+      "M": 0.15,
+      "E": 0.1,
+      "P": 0.1
+    },
+    "createdAt": "2026-12-15T18:56:55.945Z"
+  },
+  "ai": {
+    "id": "ceb2b09fbe976e21184d5064",
+    "pullRequestId": "6b218d689eb07e83ec43eb55",
+    "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b",
+    "source": "deterministic",
+    "model": null,
+    "promptVersion": "deterministic-explanation@1.0.0",
+    "decisionAtGeneration": "BLOCKED",
+    "headline": "Do not merge yet: GET /api/users/:param does not return phone",
+    "summary": "This pull request starts reading `phone`, which the endpoint does not return. The endpoint is `GET /api/users/:param` of acme/customer-api, and the code that needs it is at `src/components/UserCard.tsx:14` (E-001). People using Accounts web app would see an empty space where `phone` belongs, or an error where the code works with the value. Worth a look as well: GET /api/users does not return items.phone (E-002). 5 checks found no problem (E-003, E-004, E-005, E-006, E-007).",
+    "overallSeverity": "critical",
+    "findings": [
+      {
+        "title": "GET /api/users/:param does not return phone, which acme/customer-web reads",
+        "severity": "critical",
+        "explanation": "This pull request starts reading `phone`, which the endpoint does not return. The endpoint is `GET /api/users/:param` of acme/customer-api, and the code that needs it is at `src/components/UserCard.tsx:14` (E-001). People using Accounts web app would see an empty space where `phone` belongs, or an error where the code works with the value. The response is built in acme/customer-api (`src/routes/users.ts:30`). Which endpoint is called was concluded from the path, because the base address is not known.",
+        "evidenceIds": ["E-001"],
+        "confidence": 0.8,
+        "remediation": [
+          "Let acme/customer-api (src/routes/users.ts:30) return phone first, release it, and merge this pull request after that.",
+          "Or change the code at src/components/UserCard.tsx:14 so that it works with what GET /api/users/:param returns today."
+        ],
+        "verificationSteps": [
+          "Compare the response of GET /api/users/:param at acme/customer-api src/routes/users.ts:30 between f4d73f9 and f697183 with its use at acme/customer-web src/components/UserCard.tsx:14.",
+          "After the fix, the contract check of `GET /api/users/:param` has to pass in a new analysis."
+        ],
+        "rejectedEvidenceIds": []
+      },
+      {
+        "title": "GET /api/users and acme/customer-web may not agree",
+        "severity": "medium",
+        "explanation": "The declared type requires `items.phone`, which the endpoint does not return. The endpoint is `GET /api/users` of acme/customer-api, and the code that needs it is at `src/api/users.ts:22` (E-002). That is no proof that something breaks, but somebody should look at these lines once. The response is built in acme/customer-api (`src/routes/users.ts:17`). Which endpoint is called was concluded from the path, because the base address is not known.",
+        "evidenceIds": ["E-002"],
+        "confidence": 0.8,
+        "remediation": [
+          "Let acme/customer-api (src/routes/users.ts:17) return items.phone first, release it, and merge this pull request after that.",
+          "Or change the code at src/api/users.ts:22 so that it works with what GET /api/users returns today."
+        ],
+        "verificationSteps": [
+          "Compare the response of GET /api/users at acme/customer-api src/routes/users.ts:17 between f4d73f9 and f697183 with its use at acme/customer-web src/api/users.ts:22.",
+          "After the fix, the contract check of `GET /api/users` has to pass in a new analysis."
+        ],
+        "rejectedEvidenceIds": []
+      }
+    ],
+    "hypotheses": [],
+    "remediationPlan": [
+      "Let acme/customer-api (`src/routes/users.ts:30`) return `phone` first, release it, and merge this pull request after that (E-001).",
+      "Let acme/customer-api (`src/routes/users.ts:17`) return `items.phone` first, release it, and merge this pull request after that (E-002).",
+      "Let the analysis run again. The decision is made anew from the new evidence."
+    ],
+    "reviewerChecklist": [
+      "Read `src/components/UserCard.tsx:14` in acme/customer-web with this change in mind (E-001).",
+      "Read `src/api/users.ts:22` in acme/customer-web with this change in mind (E-002)."
+    ],
+    "unknowns": [],
+    "prSummaryMarkdown": "### Do not merge yet: GET /api/users/:param does not return phone\n\nDecision `BLOCKED`, risk score 32 (moderate), commit `f697183`.\n\nThis pull request starts reading `phone`, which the endpoint does not return. The endpoint is `GET /api/users/:param` of acme/customer-api, and the code that needs it is at `src/components/UserCard.tsx:14` (E-001). People using Accounts web app would see an empty space where `phone` belongs, or an error where the code works with the value. Worth a look as well: GET /api/users does not return items.phone (E-002). 5 checks found no problem (E-003, E-004, E-005, E-006, E-007).\n\n1. **GET /api/users/:param does not return phone, which acme/customer-web reads**\n\n   This pull request starts reading `phone`, which the endpoint does not return. The endpoint is `GET /api/users/:param` of acme/customer-api, and the code that needs it is at `src/components/UserCard.tsx:14` (E-001). People using Accounts web app would see an empty space where `phone` belongs, or an error where the code works with the value.\n\n   - Let acme/customer-api (`src/routes/users.ts:30`) return `phone` first, release it, and merge this pull request after that.\n   - Or change the code at `src/components/UserCard.tsx:14` so that it works with what `GET /api/users/:param` returns today.\n\n2. **GET /api/users and acme/customer-web may not agree**\n\n   The declared type requires `items.phone`, which the endpoint does not return. The endpoint is `GET /api/users` of acme/customer-api, and the code that needs it is at `src/api/users.ts:22` (E-002). That is no proof that something breaks, but somebody should look at these lines once.\n\n   - Let acme/customer-api (`src/routes/users.ts:17`) return `items.phone` first, release it, and merge this pull request after that.\n   - Or change the code at `src/api/users.ts:22` so that it works with what `GET /api/users` returns today.",
+    "validation": {
+      "schemaValid": true,
+      "demotedFindings": 0,
+      "rejectedEvidenceIds": [],
+      "notes": ["Written by fixed rules from the evidence."]
+    },
+    "usage": null,
+    "error": "No language model is connected, because XAI_API_KEY is not set on this server.",
+    "createdAt": "2026-12-15T18:56:55.993Z"
+  },
+  "approvals": [],
+  "approvalState": {
+    "required": 1,
+    "validApprovals": 0,
+    "blockedBy": null,
+    "canApprove": false,
+    "reason": "The decision is BLOCKED. Fix the cause, or ask an admin or owner to override it.",
+    "approvedForRelease": false
+  },
+  "timeline": [
+    {
+      "at": "2026-12-15T18:56:40.622Z",
+      "type": "opened",
+      "title": "Opened #1",
+      "detail": "phone-number into main",
+      "actor": "Robin Vance"
+    },
+    {
+      "at": "2026-12-15T18:56:41.631Z",
+      "type": "analysis",
+      "title": "Change analysed",
+      "detail": "3 changed files in f697183, 1 affected component"
+    },
+    {
+      "at": "2026-12-15T18:56:41.664Z",
+      "type": "validation_started",
+      "title": "Validation started",
+      "detail": "7 checks for f697183"
+    },
+    {
+      "at": "2026-12-15T18:56:55.907Z",
+      "type": "validation_finished",
+      "title": "Validation finished",
+      "detail": "7 of 7 checks gave a result"
+    },
+    {
+      "at": "2026-12-15T18:56:55.945Z",
+      "type": "decision",
+      "title": "Decision: BLOCKED",
+      "detail": "Risk score 32"
+    }
+  ],
+  "limitations": [],
+  "comparedWith": [
+    {
+      "repositoryId": "6b218d479eb07e83ec43ea94",
+      "repoFullName": "acme/customer-api",
+      "branch": "main",
+      "sha": "63908a44fae5aa655da8e199d10c5d0e1a161e1d",
+      "movedOn": false
+    }
+  ],
+  "earlierDecision": null
+}

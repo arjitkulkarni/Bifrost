@@ -1,0 +1,10 @@
+[
+  {
+    "fullName": "acme/customer-api",
+    "localPath": "/repositories/acme/customer-api"
+  },
+  {
+    "fullName": "acme/customer-web",
+    "localPath": "/repositories/acme/customer-web"
+  }
+]

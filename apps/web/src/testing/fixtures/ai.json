@@ -1,0 +1,72 @@
+{
+  "analysis": {
+    "id": "a207dac3af7739cb1ad74833",
+    "pullRequestId": "6b218d4c9eb07e83ec43eb2f",
+    "headSha": "ad6f78d08106eecae0af440f2da6edbb93d617f7",
+    "source": "deterministic",
+    "model": null,
+    "promptVersion": "deterministic-explanation@1.0.0",
+    "decisionAtGeneration": "BLOCKED",
+    "headline": "Do not merge yet: acme/customer-web still reads name",
+    "summary": "This pull request removes `name` from the responses of `GET /api/users/:param` and `GET /api/users` (E-001, E-002), but acme/customer-web still reads it at `src/components/UserCard.tsx:8`, `src/components/UserCard.tsx:9` and `src/components/UserList.tsx:16`. People using Accounts web app would see an empty space where `name` belongs, or an error where the code works with the value. Worth a look as well: a migration renames stored data (E-004). 6 checks found no problem (E-003, E-005, E-006, E-007, E-008, E-009).",
+    "overallSeverity": "critical",
+    "findings": [
+      {
+        "title": "acme/customer-web still reads name, which this pull request removes",
+        "severity": "critical",
+        "explanation": "This pull request removes `name` from the responses of `GET /api/users/:param` and `GET /api/users` (E-001, E-002), but acme/customer-web still reads it at `src/components/UserCard.tsx:8`, `src/components/UserCard.tsx:9` and `src/components/UserList.tsx:16`. People using Accounts web app would see an empty space where `name` belongs, or an error where the code works with the value. The field looks renamed: the response has `fullName` now. The response is built in acme/customer-api (`src/services/userService.ts:15`). The tests of acme/customer-api pass (E-008). They cannot show this, because the code that breaks is in acme/customer-web. Which endpoint is called was concluded from the path, because the base address is not known.",
+        "evidenceIds": ["E-001", "E-002"],
+        "confidence": 0.8,
+        "remediation": [
+          "Keep the old field for now: let acme/customer-api (src/services/userService.ts:15) return name next to fullName, and remove it once acme/customer-web no longer reads it.",
+          "Or change the reader first: let acme/customer-web read fullName and fall back to name at src/components/UserCard.tsx:8, src/components/UserCard.tsx:9 and src/components/UserList.tsx:16, release it, and merge this pull request after that."
+        ],
+        "verificationSteps": [
+          "Compare the response of GET /api/users/:param at acme/customer-api src/services/userService.ts:15 between 63908a4 and ad6f78d with its use at acme/customer-web src/components/UserCard.tsx:8, acme/customer-web src/components/UserCard.tsx:9 and acme/customer-web src/components/UserList.tsx:16.",
+          "After the fix, the contract check of `GET /api/users/:param` and `GET /api/users` has to pass in a new analysis."
+        ],
+        "rejectedEvidenceIds": []
+      },
+      {
+        "title": "20261212090000-rename-user-name.js changes or removes existing data",
+        "severity": "medium",
+        "explanation": "The migration `20261212090000-rename-user-name.js` changes stored data (E-004). Line 10 renames users.name to fullName. No use of this field was found in the connected code. 1 query on this collection does not show which fields it uses. An older version of the code that is still running during the release will look for the old name. It also ran on a test database without an error (E-009).",
+        "evidenceIds": ["E-004"],
+        "confidence": 1,
+        "remediation": [
+          "Split it into two releases: copy users.name to the new name first and keep both, then remove the old name when no older version is running any more.",
+          "Or run the migration while no older version of the code is serving requests, and plan the short interruption."
+        ],
+        "verificationSteps": [
+          "Run `npm run migrate:check` in acme/customer-api. Run migrations/20261212090000-rename-user-name.js against a disposable copy of the database, then run its down step."
+        ],
+        "rejectedEvidenceIds": []
+      }
+    ],
+    "hypotheses": [],
+    "remediationPlan": [
+      "Let acme/customer-api keep returning `name` next to `fullName` (E-001, E-002).",
+      "`20261212090000-rename-user-name.js` (E-004): Split it into two releases: copy `users.name` to the new name first and keep both, then remove the old name when no older version is running any more.",
+      "Let the analysis run again. The decision is made anew from the new evidence.",
+      "After the release, move acme/customer-web to `fullName` and release that too.",
+      "Only then remove `name` from acme/customer-api, in a pull request of its own."
+    ],
+    "reviewerChecklist": [
+      "Read `src/components/UserCard.tsx:8` in acme/customer-web with this change in mind (E-001, E-002).",
+      "Does anything outside the connected repositories read `name` from `GET /api/users/:param` and `GET /api/users`? Bifröst cannot see it.",
+      "Read `migrations/20261212090000-rename-user-name.js:10` in acme/customer-api with this change in mind (E-004).",
+      "Is an older version of the code still running while this migration runs?"
+    ],
+    "unknowns": [],
+    "prSummaryMarkdown": "### Do not merge yet: acme/customer-web still reads name\n\nDecision `BLOCKED`, risk score 44.4 (moderate), commit `ad6f78d`.\n\nThis pull request removes `name` from the responses of `GET /api/users/:param` and `GET /api/users` (E-001, E-002), but acme/customer-web still reads it at `src/components/UserCard.tsx:8`, `src/components/UserCard.tsx:9` and `src/components/UserList.tsx:16`. People using Accounts web app would see an empty space where `name` belongs, or an error where the code works with the value. Worth a look as well: a migration renames stored data (E-004). 6 checks found no problem (E-003, E-005, E-006, E-007, E-008, E-009).\n\n1. **acme/customer-web still reads name, which this pull request removes**\n\n   This pull request removes `name` from the responses of `GET /api/users/:param` and `GET /api/users` (E-001, E-002), but acme/customer-web still reads it at `src/components/UserCard.tsx:8`, `src/components/UserCard.tsx:9` and `src/components/UserList.tsx:16`. People using Accounts web app would see an empty space where `name` belongs, or an error where the code works with the value.\n\n   - Keep the old field for now: let acme/customer-api (`src/services/userService.ts:15`) return `name` next to `fullName`, and remove it once acme/customer-web no longer reads it.\n   - Or change the reader first: let acme/customer-web read `fullName` and fall back to `name` at `src/components/UserCard.tsx:8`, `src/components/UserCard.tsx:9` and `src/components/UserList.tsx:16`, release it, and merge this pull request after that.\n\n2. **20261212090000-rename-user-name.js changes or removes existing data**\n\n   The migration `20261212090000-rename-user-name.js` changes stored data (E-004). Line 10 renames users.name to fullName. No use of this field was found in the connected code. 1 query on this collection does not show which fields it uses. An older version of the code that is still running during the release will look for the old name.\n\n   - Split it into two releases: copy `users.name` to the new name first and keep both, then remove the old name when no older version is running any more.\n   - Or run the migration while no older version of the code is serving requests, and plan the short interruption.",
+    "validation": {
+      "schemaValid": true,
+      "demotedFindings": 0,
+      "rejectedEvidenceIds": [],
+      "notes": ["Written by fixed rules from the evidence."]
+    },
+    "usage": null,
+    "error": "No language model is connected, because XAI_API_KEY is not set on this server.",
+    "createdAt": "2026-12-15T18:56:34.876Z"
+  }
+}

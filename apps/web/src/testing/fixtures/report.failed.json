@@ -1,0 +1,61 @@
+{
+  "pullRequest": {
+    "id": "6b218dca9eb07e83ec43ec59",
+    "projectId": "6b218d449eb07e83ec43ea92",
+    "repositoryId": "6b218d489eb07e83ec43ea97",
+    "repoFullName": "acme/customer-web",
+    "number": 3,
+    "title": "Shorten the header",
+    "author": "Robin Vance",
+    "htmlUrl": null,
+    "baseBranch": "main",
+    "headBranch": "header-copy",
+    "headSha": "f697183e146c4abee2bd314ad9abb1844eedd11b",
+    "githubState": "open",
+    "pipelineState": "failed",
+    "decision": null,
+    "riskScore": null,
+    "riskBand": null,
+    "impactCoveragePercent": null,
+    "affectedComponents": 0,
+    "openedAt": "2026-12-15T18:58:18.345Z",
+    "updatedAt": "2026-12-15T18:58:18.988Z",
+    "pipelineError": "Cannot compare f4d73f97cbcf and f697183e146c in acme/customer-web: git merge-base failed: fatal: Unable to read current working directory: No such file or directory. When that is solved, run the analysis again.",
+    "body": ""
+  },
+  "changes": [],
+  "impact": null,
+  "impactGraph": null,
+  "plan": null,
+  "validationRuns": [],
+  "evidence": [],
+  "risk": null,
+  "ai": null,
+  "approvals": [],
+  "approvalState": {
+    "required": 1,
+    "validApprovals": 0,
+    "blockedBy": null,
+    "canApprove": false,
+    "reason": "There is no decision for this commit yet. Run the analysis, or ask an admin or owner to override it.",
+    "approvedForRelease": false
+  },
+  "timeline": [
+    {
+      "at": "2026-12-15T18:58:18.345Z",
+      "type": "opened",
+      "title": "Opened #3",
+      "detail": "header-copy into main",
+      "actor": "Robin Vance"
+    },
+    {
+      "at": "2026-12-15T18:58:19.005Z",
+      "type": "pipeline_failed",
+      "title": "Analysis failed",
+      "detail": "Cannot compare f4d73f97cbcf and f697183e146c in acme/customer-web: git merge-base failed: fatal: Unable to read current working directory: No such file or directory"
+    }
+  ],
+  "limitations": [],
+  "comparedWith": [],
+  "earlierDecision": null
+}

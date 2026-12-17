@@ -1,0 +1,11 @@
+{
+  "id": "6b218d449eb07e83ec43ea8e",
+  "name": "Harbour",
+  "slug": "harbour",
+  "settings": {
+    "aiEnabled": true,
+    "aiModel": null,
+    "dataRetentionDays": 90
+  },
+  "createdAt": "2026-12-15T18:56:04.524Z"
+}

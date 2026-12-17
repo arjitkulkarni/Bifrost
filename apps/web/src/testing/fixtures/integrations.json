@@ -1,0 +1,51 @@
+[
+  {
+    "provider": "github",
+    "status": "not_connected",
+    "accountLabel": null,
+    "tokenLast4": null,
+    "connectedAt": null,
+    "details": {
+      "checkedAt": null,
+      "error": null,
+      "notes": []
+    }
+  },
+  {
+    "provider": "vercel",
+    "status": "not_connected",
+    "accountLabel": null,
+    "tokenLast4": null,
+    "connectedAt": null,
+    "details": {
+      "checkedAt": null,
+      "error": null,
+      "notes": [],
+      "teamId": null,
+      "projects": {}
+    }
+  },
+  {
+    "provider": "xai",
+    "status": "not_connected",
+    "accountLabel": null,
+    "tokenLast4": null,
+    "connectedAt": null,
+    "details": {
+      "checkedAt": null,
+      "error": null,
+      "notes": [
+        "XAI_API_KEY is not set on this server, so explanations are built from the evidence by fixed rules."
+      ],
+      "model": "grok-4.3",
+      "enabled": true,
+      "dailyLimit": 50,
+      "lastExplanation": {
+        "at": "2026-12-15T18:57:38.525Z",
+        "source": "deterministic",
+        "model": null,
+        "error": "No language model is connected, because XAI_API_KEY is not set on this server."
+      }
+    }
+  }
+]
