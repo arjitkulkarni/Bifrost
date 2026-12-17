@@ -1,7 +1,8 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-import { Job, PullRequest, type IJob, type IPullRequest } from '../src/db/models';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { AuditLog, Job, PullRequest, type IJob, type IPullRequest } from '../src/db/models';
 import { claimNextJob, executeJob } from '../src/jobs/queue';
 import { PermanentJobError } from '../src/jobs/types';
+import { verifyAuditChain } from '../src/modules/audit/service';
 import {
   handlePreviewDeployment,
   handlePullRequestClosed,
@@ -13,6 +14,8 @@ import {
   TINY_READ,
   TINY_ROWS,
   analyse,
+  assessmentsOf,
+  auditOf,
   connect,
   createWorld,
   decide,
@@ -154,6 +157,57 @@ describe.each([
     expect(evidence).toBe(TINY_ROWS + 1);
     // Depending on who is faster there is a first decision without the preview, or none.
     expect(['READY', 'INCOMPLETE,READY']).toContain(decisions.join(','));
+    await expectConsistent(world);
+  });
+});
+
+describe('a decision whose execution stopped before its audit entry', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('is recorded once by two executions that find it at the same time', async () => {
+    world.runner.dispatchError = new PermanentJobError('The workflow file is missing.');
+    // The execution that stores and shows the decision stops just before its audit entry.
+    const create = AuditLog.create.bind(AuditLog);
+    const crash = { done: false };
+    vi.spyOn(AuditLog, 'create').mockImplementation(((entry: { action?: string }) => {
+      if (crash.done || entry.action !== 'decision.recorded') return create(entry as never);
+      crash.done = true;
+      return Promise.reject(new Error('the process stopped here'));
+    }) as never);
+    const pull = await started(tinyAddition);
+    for (let pauses = 0; !crash.done; pauses++) {
+      expect(pauses).toBeLessThan(300);
+      await workDue();
+      const next = await Job.findOne({ status: 'queued' }).sort({ runAt: 1 }).lean<IJob>();
+      if (crash.done || !next) break;
+      await passTime(Math.max(1, next.runAt.getTime() - Date.now() + 1));
+    }
+    expect(crash.done).toBe(true);
+
+    // From here on both copies of the job ask whether the decision is recorded, in every round.
+    // Neither gets an answer before both have asked.
+    const exists = AuditLog.exists.bind(AuditLog);
+    let asking: Array<() => void> = [];
+    vi.spyOn(AuditLog, 'exists').mockImplementation(((filter: { action?: string }) => {
+      if (filter.action !== 'decision.recorded') return exists(filter as never);
+      return new Promise<void>((answer) => {
+        asking.push(answer);
+        if (asking.length < 2) return;
+        const both = asking;
+        asking = [];
+        for (const one of both) one();
+      }).then(() => exists(filter as never));
+    }) as never);
+    await settleTwice();
+    vi.restoreAllMocks();
+
+    const [assessment, ...others] = await assessmentsOf(pull);
+    expect(others).toEqual([]);
+    const recorded = await auditOf(world, 'decision.recorded');
+    expect(recorded.map((entry) => String(entry.metadata.assessmentId))).toEqual([
+      String(assessment!._id),
+    ]);
+    expect(await verifyAuditChain(world.organizationId)).toMatchObject({ valid: true });
     await expectConsistent(world);
   });
 });

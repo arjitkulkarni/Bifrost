@@ -40,6 +40,36 @@ describe('what an entry may contain', () => {
     });
   });
 
+  it('keeps one entry for a key that many requests write at once', async () => {
+    const admin = await loginAs('admin');
+    const key = 'decision.recorded:1';
+    await record(admin, { metadata: { before: true } });
+    const returned = await Promise.all(
+      Array.from({ length: 10 }, (_, i) => record(admin, { metadata: { i }, dedupeKey: key })),
+    );
+    // Entries without a key are all kept, as before.
+    await record(admin, { metadata: { after: true } });
+    await record(admin, { metadata: { after: true } });
+
+    const stored = await auditOf(admin.organizationId);
+    expect(stored).toHaveLength(4);
+    const kept = stored.filter((entry) => entry.dedupeKey === key);
+    expect(kept).toHaveLength(1);
+    expect(new Set(returned.map((entry) => String(entry._id)))).toEqual(
+      new Set([String(kept[0]!._id)]),
+    );
+    expect(await verifyAuditChain(admin.organizationId)).toEqual({
+      valid: true,
+      checked: 4,
+      firstBrokenSeq: null,
+    });
+
+    // The same key in another organisation is something else.
+    const other = await loginAs('admin');
+    await record(other, { dedupeKey: key });
+    expect(await auditOf(other.organizationId)).toHaveLength(1);
+  });
+
   it('never stores a credential, not even by mistake', async () => {
     const admin = await loginAs('admin');
     const key = `bfk_${randomToken(32)}`;

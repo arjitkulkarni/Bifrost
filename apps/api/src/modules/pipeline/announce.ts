@@ -69,6 +69,8 @@ export async function announceDecision(decided: Decided, ctx: JobContext): Promi
       score: assessment.score,
       assessmentId: String(assessment._id),
     },
+    // Two executions can both find it not yet recorded; only one of them records it.
+    dedupeKey: `decision.recorded:${String(assessment._id)}`,
   });
 }
 

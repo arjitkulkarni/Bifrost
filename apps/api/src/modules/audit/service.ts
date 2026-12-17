@@ -20,6 +20,11 @@ export interface AuditInput {
   target: IAuditLog['target'];
   metadata?: Record<string, unknown>;
   ip?: string | null;
+  /**
+   * Names something that is recorded only once, such as one decision. A writer that comes second gets
+   * the entry that is there already. Not part of the hash: it repeats what the entry says.
+   */
+  dedupeKey?: string;
 }
 
 type HashedFields = Pick<IAuditLog, 'seq' | 'action' | 'actor' | 'target' | 'metadata' | 'ip'> & {
@@ -69,10 +74,18 @@ export async function recordAudit(input: AuditInput): Promise<IAuditLog> {
         createdAt,
         prevHash,
         hash: computeAuditHash(prevHash, fields),
+        ...(input.dedupeKey ? { dedupeKey: input.dedupeKey } : {}),
       });
       return doc.toObject();
     } catch (err) {
       if (!isDuplicateKeyError(err)) throw err;
+      if (input.dedupeKey) {
+        const recorded = await AuditLog.findOne({
+          organizationId,
+          dedupeKey: input.dedupeKey,
+        }).lean<IAuditLog>();
+        if (recorded) return recorded;
+      }
       // Another writer appended first — back off briefly (jittered) and retry on the new head.
       await new Promise((r) => setTimeout(r, 2 + Math.random() * Math.min(50, 5 * (attempt + 1))));
     }

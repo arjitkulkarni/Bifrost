@@ -180,6 +180,8 @@ export interface IAuditLog {
   prevHash: string;
   hash: string;
   createdAt: Date;
+  /** Names something that is recorded only once, such as one decision. Not part of the hash. */
+  dedupeKey?: string;
 }
 const auditLogSchema = new Schema<IAuditLog>(
   {
@@ -193,10 +195,16 @@ const auditLogSchema = new Schema<IAuditLog>(
     prevHash: { type: String, required: true },
     hash: { type: String, required: true },
     createdAt: { type: Date, required: true },
+    dedupeKey: { type: String },
   },
   { minimize: false },
 );
 auditLogSchema.index({ organizationId: 1, seq: 1 }, { unique: true });
+// Entries without a key, the older ones included, are not in this index.
+auditLogSchema.index(
+  { organizationId: 1, dedupeKey: 1 },
+  { unique: true, partialFilterExpression: { dedupeKey: { $type: 'string' } } },
+);
 auditLogSchema.index({ organizationId: 1, action: 1, createdAt: -1 });
 auditLogSchema.index({ organizationId: 1, 'target.type': 1, 'target.id': 1 });
 
