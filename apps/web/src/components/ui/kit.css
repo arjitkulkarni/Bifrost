@@ -1,0 +1,126 @@
+/*
+ * What utilities cannot express for the kit's native controls: the line colour that makes an
+ * input's edge visible (3:1 is not reachable with the decorative --bf-border), the parts of a
+ * range input, and the option list of a customisable <select>.
+ */
+:root {
+  --ui-control-line: color-mix(in oklab, var(--bf-ink-muted) 42%, var(--bf-bg-1));
+  --ui-control-line-hover: color-mix(in oklab, var(--bf-ink-muted) 75%, var(--bf-bg-1));
+  /* White on the palette's blue is 4.496:1, a hair under AA. This shade is past it and looks the same. */
+  --ui-accent-solid: color-mix(in srgb, var(--bf-accent) 98%, var(--bf-ink));
+  /* One step darker than accent in light, one step lighter in dark. */
+  --ui-accent-hover: color-mix(in oklab, var(--bf-accent) 86%, var(--bf-ink));
+}
+
+/* ── range ─────────────────────────────────────────────────────────────── */
+.ui-range {
+  --fill: 0%;
+  appearance: none;
+  width: 100%;
+  height: 1.5rem;
+  background: transparent;
+  cursor: pointer;
+}
+.ui-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.ui-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--bf-accent) var(--fill),
+    var(--ui-control-line) var(--fill)
+  );
+}
+.ui-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ui-control-line);
+}
+.ui-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bf-accent);
+}
+.ui-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border: 2px solid var(--bf-accent);
+  border-radius: 50%;
+  background: var(--bf-bg-1);
+  transition: box-shadow 150ms;
+}
+.ui-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--bf-accent);
+  border-radius: 50%;
+  background: var(--bf-bg-1);
+}
+.ui-range:hover:not(:disabled)::-webkit-slider-thumb,
+.ui-range:active:not(:disabled)::-webkit-slider-thumb {
+  box-shadow: 0 0 0 5px var(--bf-accent-dim);
+}
+.ui-range:focus-visible {
+  outline: none;
+}
+.ui-range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--bf-accent);
+  outline-offset: 2px;
+}
+.ui-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--bf-accent);
+  outline-offset: 2px;
+}
+
+/* ── select ────────────────────────────────────────────────────────────── */
+/* Browsers without base-select keep their native list, which already follows color-scheme. */
+@supports (appearance: base-select) {
+  .ui-select,
+  .ui-select::picker(select) {
+    appearance: base-select;
+  }
+  .ui-select {
+    display: inline-flex;
+    align-items: center;
+  }
+  .ui-select::picker-icon {
+    display: none;
+  }
+  .ui-select::picker(select) {
+    margin-block: 4px;
+    padding: 4px;
+    border: 1px solid var(--bf-border);
+    border-radius: 8px;
+    background: var(--bf-bg-1);
+    color: var(--bf-ink-2);
+    box-shadow: var(--bf-shadow-pop);
+  }
+  .ui-select option {
+    min-height: 2rem;
+    padding: 0.375rem 0.625rem;
+    border-radius: 5px;
+    font-size: 0.875rem;
+    outline: none;
+  }
+  .ui-select option:hover,
+  .ui-select option:focus-visible {
+    background: var(--bf-bg-3);
+    color: var(--bf-ink);
+  }
+  .ui-select option:checked {
+    font-weight: 600;
+    color: var(--bf-accent-fg);
+  }
+  .ui-select option:disabled {
+    opacity: 0.5;
+  }
+  .ui-select option::checkmark {
+    order: 1;
+    margin-left: auto;
+  }
+}
