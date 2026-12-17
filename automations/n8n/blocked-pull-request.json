@@ -1,0 +1,76 @@
+{
+  "name": "Bifröst: tell the team about a blocked pull request",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bifrost-blocked",
+        "responseMode": "lastNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "5f0a4c1e-0001-4b6e-9a10-000000000001",
+      "name": "Event from Bifröst",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "5f0a4c1e-0001-4b6e-9a10-0000000000aa"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Lets only requests pass that Bifröst has signed. Paste the secret that the app showed when you\n// created the webhook (Automations, Webhooks).\nconst SECRET = 'PASTE_THE_SIGNING_SECRET';\nconst MAX_AGE_SECONDS = 300;\n\n// Self-hosted n8n has to allow this module: NODE_FUNCTION_ALLOW_BUILTIN=crypto\nconst { createHmac, timingSafeEqual } = require('crypto');\n\nconst { headers } = $input.first().json;\n// The signature covers the exact bytes, so the raw body is needed and not the parsed one.\nconst body = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8');\nconst timestamp = String(headers['x-bifrost-timestamp'] ?? '');\nconst signature = Buffer.from(String(headers['x-bifrost-signature'] ?? ''));\nconst expected = Buffer.from(\n  `sha256=${createHmac('sha256', SECRET).update(`${timestamp}.${body}`).digest('hex')}`,\n);\nif (signature.length !== expected.length || !timingSafeEqual(signature, expected)) {\n  throw new Error('This request was not signed with the secret of this webhook.');\n}\nif (!(Math.abs(Date.now() / 1000 - Number(timestamp)) < MAX_AGE_SECONDS)) {\n  throw new Error('This request is too old. Somebody may have recorded it and sent it again.');\n}\n\nconst { type, data } = JSON.parse(body);\nconst pullRequest = `${data.repository}#${data.number} ${data.title}`;\nconst lines = data.test\n  ? [`Test from Bifröst: ${type} arrives. ${pullRequest}`]\n  : [\n      `Blocked: ${pullRequest}`,\n      ...(data.reasons ?? []).map((reason) => `• ${reason}`),\n      `Risk ${data.score} of 100. ${data.url}`,\n    ];\nreturn [{ json: { text: lines.join('\\n') } }];\n"
+      },
+      "id": "5f0a4c1e-0001-4b6e-9a10-000000000002",
+      "name": "Check the signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://example.com/replace-with-the-webhook-of-your-chat",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"text\": $json.text } }}",
+        "options": {}
+      },
+      "id": "5f0a4c1e-0001-4b6e-9a10-000000000003",
+      "name": "Send the message",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Event from Bifröst": {
+      "main": [
+        [
+          {
+            "node": "Check the signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check the signature": {
+      "main": [
+        [
+          {
+            "node": "Send the message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
