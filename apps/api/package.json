@@ -1,0 +1,50 @@
+{
+  "name": "@bifrost/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bifröst REST API — Express + MongoDB. Webhooks, pipeline orchestration, evidence, risk, approvals, audit, analytics.",
+  "main": "dist/app.js",
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/server.ts",
+    "start": "node dist/server.js",
+    "worker": "node dist/worker.js",
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@bifrost/engine": "1.0.0",
+    "@bifrost/shared": "1.0.0",
+    "@octokit/rest": "^22.0.1",
+    "@vercel/functions": "^4.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "fflate": "^0.8.4",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.5",
+    "nanotar": "^0.3.0",
+    "picomatch": "^4.0.7",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "typescript6": "npm:typescript@^6.0.3",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/picomatch": "^4.0.3",
+    "@types/supertest": "^7.2.1",
+    "mongodb-memory-server-core": "^12.0.0",
+    "supertest": "^7.3.2",
+    "tsup": "^9.0.0"
+  }
+}
