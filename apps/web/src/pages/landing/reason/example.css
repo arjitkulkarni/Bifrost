@@ -1,0 +1,299 @@
+/*
+ * The example web app in a small browser window. Everything moves once per visit and then rests.
+ * Red notes are ours, not part of the app, so they are dashed and set in the code face.
+ */
+.ex-window {
+  overflow: hidden;
+  border: 1px solid var(--bf-border);
+  border-radius: 10px;
+  background: var(--bf-bg);
+  box-shadow: var(--bf-shadow-card);
+  transition: border-color 200ms;
+}
+.ex-window[data-state='crashed'] {
+  border-color: var(--bf-danger-fg);
+  animation: ex-jolt 320ms linear;
+}
+.ex-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--bf-border);
+  background: var(--bf-bg-1);
+}
+.ex-dots {
+  display: flex;
+  gap: 0.3125rem;
+}
+.ex-dots i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--ui-control-line);
+}
+.ex-address {
+  flex: 1;
+  padding: 0.1875rem 0.625rem;
+  border-radius: 999px;
+  background: var(--bf-bg-2);
+  color: var(--bf-ink-muted);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.ex-page {
+  position: relative;
+  height: 18rem;
+  overflow: hidden;
+}
+.ex-content {
+  padding: 0.875rem 1rem;
+}
+.ex-title {
+  margin-bottom: 0.5rem;
+  color: var(--bf-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* ── rows ── */
+.ex-row {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 2.125rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--ui-control-line);
+  border-radius: 6px;
+  background: var(--bf-bg-1);
+  color: var(--bf-ink);
+  font-size: 0.875rem;
+  text-align: left;
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    scale 150ms var(--ease-out-soft);
+}
+.ex-row:hover {
+  border-color: var(--ui-control-line-hover);
+  background: var(--bf-bg-2);
+}
+.ex-row[data-open] {
+  border-color: var(--bf-accent);
+  background: var(--bf-accent-tint);
+}
+.ex-row:active,
+.ex-row[data-pressed] {
+  scale: 0.97;
+}
+.ex-name {
+  white-space: pre;
+}
+.ex-name > span {
+  display: inline-block;
+  transition:
+    transform 420ms calc(var(--i) * 22ms) var(--ease-out-soft),
+    opacity 260ms calc(var(--i) * 22ms);
+}
+.ex-name[data-state='waits'] > span {
+  opacity: 0;
+  transform: translateY(-1.25rem) rotate(var(--turn));
+}
+.ex-name[data-state='falls'] > span {
+  opacity: 0;
+  transform: translateY(2.75rem) rotate(var(--turn));
+  transition-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5), ease-in;
+}
+.ex-note {
+  position: absolute;
+  right: 0.5rem;
+  padding: 0 0.375rem;
+  border: 1px dashed var(--bf-danger-fg);
+  border-radius: 4px;
+  color: var(--bf-danger-fg);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.125rem;
+  animation: ex-note 360ms calc(500ms + var(--row) * 110ms) var(--ease-out-soft) both;
+}
+
+/* ── the card ── */
+.ex-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--bf-border);
+  animation: ex-card 380ms var(--ease-out-soft);
+}
+.ex-avatar {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bf-accent-tint);
+  color: var(--bf-accent-fg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  animation: ex-avatar 520ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+/* ── the crash: the page drops out of its window ── */
+.ex-window[data-state='crashed'] .ex-piece {
+  animation: ex-drop 620ms cubic-bezier(0.5, 0, 0.85, 0.4) forwards;
+}
+.ex-window[data-state='crashed'] .ex-piece:nth-child(odd) {
+  --lean: -9deg;
+}
+.ex-window[data-state='crashed'] li.ex-piece:nth-child(2) {
+  animation-delay: 70ms;
+}
+.ex-window[data-state='crashed'] li.ex-piece:nth-child(3) {
+  animation-delay: 30ms;
+}
+.ex-crash {
+  position: absolute;
+  inset: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px dashed color-mix(in oklab, var(--bf-danger-fg) 55%, transparent);
+  border-radius: 8px;
+  text-align: center;
+  animation: ex-note 400ms 520ms var(--ease-out-soft) both;
+}
+.ex-crash-mark {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bf-danger-tint);
+  color: var(--bf-danger-fg);
+  animation: ex-avatar 520ms 560ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+/* ── the pointer that opens the first person ── */
+.ex-pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(15rem, 16rem);
+  transition:
+    transform 800ms var(--ease-out-soft),
+    opacity 200ms;
+}
+.ex-pointer svg {
+  display: block;
+  fill: var(--bf-ink);
+  stroke: var(--bf-bg-1);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 2px 4px #0004);
+  transform-origin: 20% 10%;
+  transition: scale 120ms;
+}
+.ex-pointer:is([data-beat='reach'], [data-beat='press']) {
+  opacity: 1;
+  transform: translate(7.5rem, 3.5rem);
+}
+.ex-pointer[data-beat='press'] svg {
+  scale: 0.82;
+}
+.ex-pointer[data-beat='press']::before {
+  position: absolute;
+  top: -0.625rem;
+  left: -0.5rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--bf-accent);
+  border-radius: 50%;
+  animation: ex-ripple 400ms ease-out both;
+  content: '';
+}
+.ex-pointer[data-beat='rest'] {
+  transform: translate(7.5rem, 3.5rem);
+}
+
+/* ── which API answers ── */
+.ex-versions {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--bf-border);
+  border-radius: 8px;
+  background: var(--bf-bg-2);
+}
+.ex-version {
+  height: 1.75rem;
+  padding-inline: 0.625rem;
+  border-radius: 6px;
+  color: var(--bf-ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+.ex-version:hover {
+  color: var(--bf-ink);
+}
+.ex-version[aria-pressed='true'] {
+  background: var(--bf-bg-1);
+  box-shadow: 0 1px 3px #1e3c7829;
+  color: var(--bf-ink);
+}
+
+@keyframes ex-note {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+@keyframes ex-card {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+@keyframes ex-avatar {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes ex-drop {
+  to {
+    opacity: 0;
+    transform: translateY(17rem) rotate(var(--lean, 8deg));
+  }
+}
+@keyframes ex-ripple {
+  from {
+    opacity: 0.9;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+@keyframes ex-jolt {
+  20% {
+    transform: translateX(-5px);
+  }
+  45% {
+    transform: translateX(4px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+}

@@ -1,0 +1,287 @@
+/*
+ * A small isometric world: the stack of contributions on the left, the gate on the right. Up is
+ * negative y, one score point is --pt. Only custom properties change, the browser does the rest.
+ */
+.tw-view {
+  --pt: 3.35px;
+  position: relative;
+  height: 28.5rem;
+  perspective: 110rem;
+}
+.tw-world {
+  position: absolute;
+  top: 73%;
+  left: 50%;
+  transform: rotateX(-20deg) rotateY(-34deg);
+  transform-style: preserve-3d;
+}
+.tw-world * {
+  position: absolute;
+  font-style: normal;
+}
+.tw-world div {
+  transform-style: preserve-3d;
+}
+
+/* ── ground ── */
+.tw-floor {
+  left: -18rem;
+  top: -6.5rem;
+  width: 37rem;
+  height: 13rem;
+  border: 1px solid var(--ui-control-line);
+  border-radius: 14px;
+  background: var(--bf-bg-1);
+  box-shadow: 0 0 0 8px var(--bf-bg-3);
+  transform: rotateX(90deg);
+}
+.tw-road {
+  left: -2.5rem;
+  top: -2.5rem;
+  width: 21rem;
+  height: 5rem;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--road, var(--ui-control-line)) 0 1.1rem,
+    transparent 1.1rem 1.5rem
+  );
+  opacity: 0.55;
+  transform: rotateX(90deg) translateZ(1px);
+  transition: opacity 250ms;
+}
+.tw-road[data-decision='READY'] {
+  --road: var(--bf-success);
+}
+.tw-road[data-decision='READY_WITH_WARNINGS'] {
+  --road: var(--bf-warning);
+}
+
+/* ── the stack ── */
+.tw-stack {
+  --w: 8.25rem;
+  left: -11rem;
+  top: 0;
+}
+.tw-foot {
+  left: calc(var(--w) / -2);
+  top: calc(var(--w) / -2);
+  width: var(--w);
+  height: var(--w);
+  border: 1.5px solid var(--bf-ink-muted);
+  border-radius: 4px;
+  transform: rotateX(90deg) translateZ(2px);
+}
+.tw-block {
+  --height: calc(var(--h) * var(--pt));
+  transform: translateY(calc(var(--from) * var(--pt) * -1 - 3px));
+  transition: transform 450ms var(--ease-out-soft);
+}
+.tw-block > i,
+.tw-post > i {
+  background: var(--face);
+  transition:
+    height 450ms var(--ease-out-soft),
+    transform 450ms var(--ease-out-soft),
+    background-color 250ms;
+}
+/* The text-safe red: white letters on the brighter one are too faint. */
+.tw-block[data-tone='failed'] {
+  --solid: var(--bf-danger-fg);
+}
+.tw-block[data-tone='reach'] {
+  --solid: var(--ui-accent-solid);
+}
+.tw-block[data-tone='warning'] {
+  --solid: var(--bf-warning-fg);
+}
+.tw-block[data-tone='missing'],
+.tw-block[data-tone='clear'] {
+  --solid: color-mix(in oklab, var(--bf-ink-muted) 55%, var(--bf-bg-1));
+}
+.tw-block .tw-front {
+  --face: var(--solid);
+  bottom: 0;
+  left: calc(var(--w) / -2);
+  display: flex;
+  width: var(--w);
+  height: var(--height);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  transform: translateZ(calc(var(--w) / 2));
+}
+[data-theme='dark'] .tw-block .tw-front {
+  color: #000;
+}
+.tw-block .tw-side {
+  --face: color-mix(in oklab, var(--solid) 76%, black);
+  bottom: 0;
+  left: calc(var(--w) / -2);
+  width: var(--w);
+  height: var(--height);
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+}
+.tw-block .tw-top {
+  --face: color-mix(in oklab, var(--solid) 72%, white);
+  left: calc(var(--w) / -2);
+  top: calc(var(--w) / -2);
+  width: var(--w);
+  height: var(--w);
+  transform: translateY(calc(var(--height) * -1)) rotateX(90deg);
+}
+/* No result is drawn as a hatched, hollow block, never as a solid one. */
+.tw-block[data-tone='missing'] > i {
+  border: 1px dashed var(--bf-ink-muted);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 5px,
+      color-mix(in oklab, var(--bf-ink-muted) 45%, transparent) 5px 6px
+    ),
+    var(--bf-bg-3);
+  color: var(--bf-ink-2);
+}
+.tw-block[data-empty] {
+  visibility: hidden;
+  transition:
+    transform 450ms var(--ease-out-soft),
+    visibility 0s 450ms;
+}
+
+/* Frames at the heights where the policy starts to warn and to block. */
+.tw-limit {
+  --r: 10.5rem;
+  transform: translateY(calc(var(--at) * var(--pt) * -1 - 3px));
+}
+.tw-limit::before {
+  position: absolute;
+  top: calc(var(--r) / -2);
+  left: calc(var(--r) / -2);
+  width: var(--r);
+  height: var(--r);
+  border: 1.5px dashed var(--bf-ink-muted);
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--bf-ink-muted) 7%, transparent);
+  content: '';
+  transform: rotateX(90deg);
+}
+.tw-limit b {
+  top: 0;
+  left: calc(var(--r) / -2);
+  color: var(--bf-ink-3);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateZ(calc(var(--r) / 2)) translateX(calc(-100% - 0.5rem)) translateY(-50%);
+}
+
+/* ── the gate, across the road ── */
+.tw-gate {
+  --span: 8rem;
+  --rise: 11rem;
+  --tone: var(--bf-ink-muted);
+  left: 9rem;
+  top: 0;
+}
+.tw-gate[data-decision='READY'] {
+  --tone: var(--bf-success);
+}
+.tw-gate[data-decision='READY_WITH_WARNINGS'] {
+  --tone: var(--bf-warning);
+}
+.tw-gate[data-decision='BLOCKED'] {
+  --tone: var(--bf-danger);
+}
+.tw-post {
+  --w: 1.25rem;
+}
+.tw-post-near {
+  transform: translateZ(calc(var(--span) / 2));
+}
+.tw-post-far {
+  transform: translateZ(calc(var(--span) / -2));
+}
+.tw-post .tw-front {
+  --face: color-mix(in oklab, var(--bf-ink-muted) 62%, var(--bf-bg-1));
+  bottom: 0;
+  left: calc(var(--w) / -2);
+  width: var(--w);
+  height: var(--rise);
+  transform: translateZ(calc(var(--w) / 2));
+}
+.tw-post .tw-side {
+  --face: color-mix(in oklab, var(--bf-ink-muted) 90%, var(--bf-bg-1));
+  bottom: 0;
+  left: calc(var(--w) / -2);
+  width: var(--w);
+  height: var(--rise);
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+}
+.tw-post .tw-top {
+  --face: var(--tone);
+  left: calc(var(--w) / -2);
+  top: calc(var(--w) / -2);
+  width: var(--w);
+  height: var(--w);
+  transform: translateY(calc(var(--rise) * -1)) rotateX(90deg);
+}
+/* The bars slide inside this opening, so a raised gate disappears into the lintel. */
+.tw-window {
+  bottom: 0;
+  left: calc(var(--span) / -2);
+  width: var(--span);
+  height: calc(var(--rise) - 0.25rem);
+  overflow: hidden;
+  border-top: 0.75rem solid color-mix(in oklab, var(--bf-ink-muted) 75%, var(--bf-bg-1));
+  transform: rotateY(90deg);
+}
+.tw-bars {
+  inset: 0;
+  border-bottom: 4px solid var(--tone);
+  background:
+    repeating-linear-gradient(90deg, var(--tone) 0 4px, transparent 4px 1.2rem),
+    repeating-linear-gradient(0deg, var(--tone) 0 3px, transparent 3px 2.4rem);
+  transform: translateY(-88%);
+  transition:
+    transform 500ms var(--ease-out-soft),
+    background-color 250ms;
+}
+.tw-gate[data-state='half'] .tw-bars {
+  transform: translateY(-45%);
+}
+.tw-gate[data-state='shut'] .tw-bars {
+  transform: translateY(0);
+  transition: transform 320ms cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+
+@media (max-width: 44rem) {
+  .tw-view {
+    height: 17.5rem;
+  }
+  .tw-world {
+    left: 53%;
+    scale: 0.5;
+  }
+  .tw-limit b {
+    font-size: 1.125rem;
+  }
+}
+
+/* Two columns start here, and the left one is narrower than the world at full size. */
+@media (min-width: 64rem) and (max-width: 78rem) {
+  .tw-view {
+    height: 21rem;
+  }
+  .tw-world {
+    left: 53%;
+    scale: 0.67;
+  }
+  .tw-limit b {
+    font-size: 1.0625rem;
+  }
+}

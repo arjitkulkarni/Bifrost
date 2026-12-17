@@ -1,0 +1,70 @@
+.cl-section {
+  padding-block: 4rem 5rem;
+}
+.cl-arch {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.cl-span {
+  stroke: var(--bf-ink);
+  stroke-width: 5px;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+}
+.cl-near {
+  fill: var(--bf-bg);
+  stroke: var(--bf-ink);
+  stroke-width: 5px;
+}
+.cl-far {
+  fill: var(--bf-accent);
+}
+.cl-text {
+  padding-top: 2rem;
+}
+
+/* The text moves under the arch once the arch is tall enough to hold it. */
+@media (min-width: 64rem) {
+  .cl-section {
+    padding-block: 6.5rem 5.5rem;
+  }
+  .cl-text {
+    margin-top: -11.5rem;
+    padding-top: 0;
+  }
+}
+
+/* Scrolling builds the bridge. Browsers without scroll timelines show it finished. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cl-arch {
+      view-timeline: --arch block;
+    }
+    .cl-span {
+      animation: cl-span linear both;
+      animation-timeline: --arch;
+      animation-range: entry 35% cover 48%;
+    }
+    .cl-far {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cl-far linear both;
+      animation-timeline: --arch;
+      animation-range: cover 44% cover 52%;
+    }
+  }
+}
+@keyframes cl-span {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cl-far {
+  from {
+    transform: scale(0);
+  }
+}

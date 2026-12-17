@@ -1,0 +1,136 @@
+/* Blocks on a floor plan. Every measure is in --u, so the whole model scales with one number. */
+.ar-view {
+  --u: 1.1rem;
+  position: relative;
+  height: 27rem;
+  perspective: 110rem;
+}
+.ar-world {
+  position: absolute;
+  top: 52%;
+  left: 51%;
+  transform: rotateX(-26deg) rotateY(-28deg);
+  transform-style: preserve-3d;
+}
+.ar-world i {
+  position: absolute;
+  font-style: normal;
+}
+.ar-box {
+  --body: color-mix(in oklab, var(--bf-ink-muted) 13%, var(--bf-bg-1));
+  position: absolute;
+  cursor: pointer;
+  transform: translate3d(
+    calc(var(--x) * var(--u)),
+    calc((var(--y) + var(--lift, 0)) * var(--u) * -1),
+    calc(var(--z) * var(--u))
+  );
+  transform-style: preserve-3d;
+  transition: transform 350ms var(--ease-out-soft);
+}
+.ar-box i {
+  outline: 1px solid color-mix(in oklab, var(--body) 62%, var(--bf-ink-muted));
+  outline-offset: -1px;
+  background: var(--face);
+  transition: background-color 200ms;
+}
+.ar-box:hover {
+  --lift: 0.4;
+}
+.ar-box[data-state='used'] {
+  --body: color-mix(in oklab, var(--bf-accent) 26%, var(--bf-bg-1));
+}
+.ar-box[data-state='picked'] {
+  --body: var(--ui-accent-solid);
+  --lift: 1.1;
+}
+/* The others stand on this one. Lifting it would pull it through them. */
+.ar-box[data-part='shared'] {
+  --lift: 0 !important;
+}
+.ar-front {
+  --face: var(--body);
+  bottom: 0;
+  left: calc(var(--w) * var(--u) / -2);
+  display: flex;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  align-items: center;
+  justify-content: center;
+  color: var(--bf-ink-2);
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 0.72);
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateZ(calc(var(--d) * var(--u) / 2));
+}
+.ar-box[data-state='picked'] .ar-front {
+  color: var(--bf-on-accent);
+}
+.ar-side {
+  --face: color-mix(in oklab, var(--body) 86%, black);
+  bottom: 0;
+  left: calc(var(--d) * var(--u) / -2);
+  width: calc(var(--d) * var(--u));
+  height: calc(var(--h) * var(--u));
+  transform: rotateY(90deg) translateZ(calc(var(--w) * var(--u) / 2));
+}
+.ar-top {
+  --face: color-mix(in oklab, var(--body) 72%, white);
+  left: calc(var(--w) * var(--u) / -2);
+  top: calc(var(--d) * var(--u) / -2);
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--d) * var(--u));
+  transform: translateY(calc(var(--h) * var(--u) * -1)) rotateX(90deg);
+}
+[data-theme='dark'] .ar-top {
+  --face: color-mix(in oklab, var(--body) 84%, white);
+}
+
+/* Roads on top of the base slab, and one that leaves it for the database. */
+.ar-link {
+  height: calc(var(--u) * 0.5);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ui-control-line-hover) 0 calc(var(--u) * 0.45),
+    transparent 0 calc(var(--u) * 0.8)
+  );
+}
+.ar-link[data-on] {
+  background: var(--bf-accent);
+}
+.ar-link-web,
+.ar-link-engine {
+  top: calc(var(--u) * -0.25);
+  left: calc(var(--u) * -5.75);
+  width: calc(var(--u) * 2);
+  transform: translateY(calc(var(--u) * -1.55)) rotateX(90deg);
+}
+.ar-link-engine {
+  left: calc(var(--u) * 3.75);
+}
+.ar-link-mongo,
+.ar-link-mongo-low {
+  top: calc(var(--u) * -0.25);
+  left: 0;
+  width: calc(var(--u) * 2);
+  transform: translate3d(0, calc(var(--u) * -1.55), calc(var(--u) * 3)) rotateY(-90deg)
+    rotateX(90deg);
+  transform-origin: left center;
+}
+.ar-link-mongo-low {
+  width: calc(var(--u) * 3.75);
+  transform: translate3d(0, -1px, calc(var(--u) * 5)) rotateY(-90deg) rotateX(90deg);
+}
+/* The database stands in front of the middle of this face, so its name moves aside. */
+.ar-box[data-part='shared'] .ar-front {
+  justify-content: flex-end;
+  padding-right: calc(var(--u) * 2);
+}
+
+@media (max-width: 40rem) {
+  .ar-view {
+    --u: 0.66rem;
+    height: 17rem;
+  }
+}

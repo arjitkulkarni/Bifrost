@@ -1,0 +1,240 @@
+/* ── three commits on a line ── */
+.rs-rail {
+  display: grid;
+  gap: 0;
+}
+.rs-stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.875rem;
+  padding-bottom: 1.25rem;
+  cursor: pointer;
+}
+.rs-stop:last-child {
+  padding-bottom: 0;
+}
+.rs-dot {
+  grid-row: span 2;
+  z-index: 1;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--ui-control-line-hover);
+  border-radius: 50%;
+  background: var(--bf-bg-1);
+  transition:
+    border-color 150ms,
+    box-shadow 150ms,
+    background-color 150ms;
+}
+/* The line to the next commit. */
+.rs-stop:not(:last-child)::before {
+  position: absolute;
+  top: 1rem;
+  bottom: -0.125rem;
+  left: 0.5rem;
+  width: 2px;
+  background: var(--ui-control-line);
+  content: '';
+}
+.rs-subject {
+  color: var(--bf-ink-3);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  transition: color 150ms;
+}
+.rs-stop:hover .rs-dot {
+  border-color: var(--bf-accent);
+}
+.rs-stop:hover .rs-subject,
+.rs-stop:has(:checked) .rs-subject {
+  color: var(--bf-ink);
+}
+.rs-stop:has(:checked) .rs-subject {
+  font-weight: 600;
+}
+.rs-stop:has(:checked) .rs-dot {
+  border-color: var(--bf-accent);
+  background: var(--bf-accent);
+  box-shadow: inset 0 0 0 3px var(--bf-bg-1);
+}
+.rs-stop:has(:focus-visible) .rs-dot {
+  outline: 2px solid var(--bf-accent);
+  outline-offset: 3px;
+}
+
+/*
+ * ── two banks facing each other ──
+ * The response crosses the gap between them. On wide screens the banks turn a few degrees towards
+ * it: enough to read as two separate places, little enough to keep the code sharp.
+ */
+.rs-banks {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+.rs-gap {
+  --tone: var(--bf-success-fg);
+  display: grid;
+  justify-items: center;
+}
+.rs-gap[data-state='renamed'] {
+  --tone: var(--bf-danger-fg);
+}
+.rs-response {
+  width: max-content;
+  max-width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--bf-accent-border);
+  border-radius: 8px;
+  background: var(--bf-bg-1);
+  box-shadow: var(--bf-shadow-pop);
+  animation: rs-cross-down 700ms var(--ease-out-soft) both;
+}
+
+/* The road of the response: solid where data arrives, broken where the read finds nothing. */
+.rs-line {
+  position: relative;
+  width: 0;
+  height: 1.5rem;
+  border: 0 solid var(--bf-accent);
+  border-left-width: 2px;
+}
+.rs-line-out {
+  height: 3.25rem;
+  border-color: var(--tone);
+  color: var(--tone);
+}
+.rs-gap[data-state='renamed'] .rs-line-out {
+  border-style: dashed;
+}
+.rs-joint {
+  position: absolute;
+  top: 50%;
+  left: -1px;
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  translate: -50% -50%;
+  place-items: center;
+  border: 2px solid;
+  border-radius: 50%;
+  background: var(--bf-bg-1);
+}
+
+/* ── code ── */
+.rs-code {
+  display: flex;
+  padding-right: 1rem;
+}
+.rs-number {
+  flex-shrink: 0;
+  width: 2.75rem;
+  padding-right: 1rem;
+  color: var(--bf-ink-muted);
+  text-align: right;
+  user-select: none;
+}
+.rs-added {
+  background: var(--bf-accent-tint);
+  animation: rs-added 500ms var(--ease-out-soft);
+}
+.rs-flag {
+  margin-left: 1rem;
+  color: var(--bf-danger-fg);
+  font-weight: 500;
+  animation: rs-flag 250ms 450ms var(--ease-out-soft) both;
+}
+.rs-code[data-shown] {
+  box-shadow: inset 3px 0 0 var(--bf-accent);
+  outline: 2px solid var(--bf-accent);
+  outline-offset: -2px;
+}
+
+@media (min-width: 48rem) {
+  .rs-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rs-stop {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding: 0 1.5rem 0 0;
+  }
+  .rs-dot {
+    grid-row: auto;
+    margin-bottom: 0.625rem;
+  }
+  .rs-stop:not(:last-child)::before {
+    top: 0.5rem;
+    right: 0;
+    bottom: auto;
+    left: 1rem;
+    width: auto;
+    height: 2px;
+  }
+}
+
+@media (min-width: 64rem) {
+  .rs-banks {
+    grid-template-columns: minmax(0, 1fr) 19.5rem minmax(0, 1fr);
+    gap: 0;
+    align-items: center;
+    perspective: 1900px;
+  }
+  .rs-bank {
+    transition: transform 400ms var(--ease-out-soft);
+  }
+  .rs-bank-left {
+    transform: rotateY(11deg);
+    transform-origin: right center;
+  }
+  .rs-bank-right {
+    transform: rotateY(-11deg);
+    transform-origin: left center;
+  }
+  /* Reading beats perspective: the side you work with turns to face you. */
+  .rs-bank:hover {
+    transform: none;
+  }
+  .rs-gap {
+    grid-template-columns: minmax(1.25rem, 1fr) auto minmax(2.5rem, 1.6fr);
+    align-items: center;
+    justify-items: stretch;
+  }
+  .rs-response {
+    animation-name: rs-cross;
+  }
+  .rs-line {
+    width: auto;
+    height: 0;
+    border-width: 2px 0 0;
+  }
+  .rs-joint {
+    top: -1px;
+    left: 50%;
+  }
+}
+
+@keyframes rs-cross {
+  from {
+    opacity: 0;
+    transform: perspective(60rem) translateX(-10rem) translateZ(-120px) rotateY(55deg);
+  }
+}
+@keyframes rs-cross-down {
+  from {
+    opacity: 0;
+    transform: translateY(-2.5rem);
+  }
+}
+@keyframes rs-added {
+  from {
+    background-color: var(--bf-accent);
+  }
+}
+@keyframes rs-flag {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
