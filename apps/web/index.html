@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bifröst: know what a change will break before you release it</title>
+    <meta
+      name="description"
+      content="Software is several programs that rely on each other. Bifröst checks them together before a change is released, and gives one clear answer with the reasons behind it."
+    />
+    <meta name="theme-color" content="#f6f8fc" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Bifröst: know what a change will break before you release it"
+    />
+    <meta
+      property="og:description"
+      content="See what a change will break before your customers do, and get one clear answer: safe to release, or not yet."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Runs before first paint so a saved dark theme never flashes light. Light is the default.
+      (function () {
+        try {
+          if (localStorage.getItem('bf-theme') !== 'dark') return;
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').content = '#06080d';
+        } catch (e) {
+          /* storage blocked: keep the light default */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="max-width: 40rem; margin: 4rem auto; padding: 0 1rem">
+        Bifröst is an interactive web app and needs JavaScript. Turn it on for this site and reload
+        the page.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

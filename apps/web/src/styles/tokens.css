@@ -1,0 +1,165 @@
+/*
+ * Bifröst design tokens.
+ *
+ * Why this file exists: every colour, shadow and radius in the app resolves to one of these
+ * custom properties, so the light and dark themes are a single attribute flip
+ * (`<html data-theme="dark">`) with no per-component `dark:` overrides.
+ *
+ * Palette: the Frigga palette (light is the default). Tones that the palette does not cover
+ * (warning amber, high-risk orange) are muted extensions. Every tone has three roles:
+ *   --bf-<tone>       solid hue for fills, bars, icons and dots
+ *   --bf-<tone>-fg    text-safe variant (WCAG AA >= 4.5:1 on surfaces and on its own tint)
+ *   --bf-<tone>-tint  soft background for badges and callouts
+ * Contrast ratios were checked for every text/background pair listed in apps/web/README.md.
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* surfaces */
+  --bf-bg: #f6f8fc;
+  --bf-bg-1: #ffffff;
+  --bf-bg-2: #f1f4fb;
+  --bf-bg-3: #e9eefa;
+  --bf-bg-4: #eef2fc;
+
+  /* ink (text) */
+  --bf-ink: #09101e;
+  --bf-ink-2: #131e36;
+  --bf-ink-3: #2a324a;
+  --bf-ink-4: #2e3441;
+  --bf-ink-5: #3f4147;
+  /* extension: quiet meta text, 5.4:1 on bg-2 */
+  --bf-ink-muted: #5b6478;
+
+  /* lines */
+  --bf-border: #e2e8f5;
+  --bf-border-2: #2e66bf1f;
+
+  /* accent */
+  --bf-accent: #2f6bff;
+  --bf-accent-2: #4c8dff;
+  --bf-accent-fg: #2556d6;
+  --bf-on-accent: #ffffff;
+  --bf-accent-dim: #2f6bff0f;
+  --bf-accent-tint: #eaf0ff;
+  --bf-accent-border: #2f6bff33;
+  --bf-cx-blue: #2f5bff;
+
+  /* semantic tones */
+  --bf-success: #22c55e;
+  --bf-success-strong: #08ab44;
+  --bf-success-fg: #047a33;
+  --bf-success-tint: #e9f9ef;
+
+  --bf-danger: #ef4444;
+  --bf-danger-fg: #c81e1e;
+  --bf-danger-tint: #fdecec;
+
+  --bf-warning: #b45309;
+  --bf-warning-fg: #b45309;
+  --bf-warning-tint: #fdf4e3;
+
+  --bf-orange: #ea580c;
+  --bf-orange-fg: #c2410c;
+  --bf-orange-tint: #fdeee4;
+
+  --bf-purple: #6366f1;
+  --bf-purple-fg: #4f46e5;
+  --bf-purple-tint: #eeeefe;
+
+  --bf-teal: #0d9488;
+  --bf-teal-fg: #0f766e;
+  --bf-teal-tint: #e6f4f3;
+
+  /* elevation */
+  --bf-shadow-card: 0 4px 24px #1e3c7814, 0 1px 4px #1e3c780d;
+  --bf-shadow-pop: 0 12px 40px #1e3c7826, 0 2px 8px #1e3c7814;
+  --bf-overlay: #09101e66;
+
+  /* charts: categorical series, in order */
+  --bf-chart-1: #2f6bff;
+  --bf-chart-2: #0d9488;
+  --bf-chart-3: #6366f1;
+  --bf-chart-4: #b45309;
+  --bf-chart-5: #ea580c;
+  --bf-chart-6: #2f5bff;
+  --bf-chart-grid: #e2e8f5;
+  --bf-chart-axis: #5b6478;
+
+  --bf-scrollbar: #c9d3e8;
+  --bf-scrollbar-hover: #aab8d6;
+  --bf-selection: #2f6bff2e;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bf-bg: #06080d;
+  --bf-bg-1: #090c13;
+  --bf-bg-2: #0e1119;
+  --bf-bg-3: #13171f;
+  --bf-bg-4: #181d28;
+
+  --bf-ink: #ffffff;
+  --bf-ink-2: #d9d9d9;
+  --bf-ink-3: #b5b5b5;
+  --bf-ink-4: #909090;
+  --bf-ink-5: #909090;
+  --bf-ink-muted: #8a909c;
+
+  --bf-border: #ffffff1f;
+  --bf-border-2: #ffffff2e;
+
+  --bf-accent: #38bfff;
+  --bf-accent-2: #6fd0ff;
+  --bf-accent-fg: #38bfff;
+  --bf-on-accent: #000000;
+  --bf-accent-dim: #38bfff1f;
+  --bf-accent-tint: #38bfff1f;
+  --bf-accent-border: #38bfff47;
+  --bf-cx-blue: #6f8dff;
+
+  --bf-success: #0aa242;
+  --bf-success-strong: #0aa242;
+  --bf-success-fg: #2fcf6b;
+  --bf-success-tint: #0aa24224;
+
+  --bf-danger: #e05050;
+  --bf-danger-fg: #f07171;
+  --bf-danger-tint: #e0505024;
+
+  --bf-warning: #f59e0b;
+  --bf-warning-fg: #f59e0b;
+  --bf-warning-tint: #f59e0b1f;
+
+  --bf-orange: #fb923c;
+  --bf-orange-fg: #fb923c;
+  --bf-orange-tint: #fb923c1f;
+
+  --bf-purple: #8b5cf6;
+  --bf-purple-fg: #a78bfa;
+  --bf-purple-tint: #8b5cf626;
+
+  --bf-teal: #1eb8cc;
+  --bf-teal-fg: #1eb8cc;
+  --bf-teal-tint: #1eb8cc1f;
+
+  --bf-shadow-card: none;
+  --bf-shadow-pop: 0 16px 48px #000000a6, 0 0 0 1px #ffffff14;
+  --bf-overlay: #000000a6;
+
+  --bf-chart-1: #38bfff;
+  --bf-chart-2: #1eb8cc;
+  --bf-chart-3: #8b5cf6;
+  --bf-chart-4: #f59e0b;
+  --bf-chart-5: #fb923c;
+  --bf-chart-6: #6f8dff;
+  --bf-chart-grid: #ffffff1a;
+  --bf-chart-axis: #8a909c;
+
+  --bf-scrollbar: #ffffff24;
+  --bf-scrollbar-hover: #ffffff3d;
+  --bf-selection: #38bfff40;
+}

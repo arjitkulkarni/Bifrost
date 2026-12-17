@@ -1,0 +1,294 @@
+/*
+ * Global stylesheet: Tailwind CSS 4 (CSS-first configuration) wired to the Bifröst tokens.
+ *
+ * Design decisions:
+ * - `@theme inline` maps utilities straight to `var(--bf-*)`, so a subtree can re-theme itself
+ *   with `data-theme` and every utility follows (no values frozen at :root).
+ * - Tailwind's default colour palette is removed (`--color-*: initial`). Only token colours
+ *   exist (bg-surface, text-ink, border-line, text-danger-fg, ...), which keeps pages on-palette.
+ * - Motion is restrained and disabled entirely under `prefers-reduced-motion: reduce`.
+ */
+@import 'tailwindcss';
+@import './tokens.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* surfaces */
+  --color-canvas: var(--bf-bg);
+  --color-surface: var(--bf-bg-1);
+  --color-surface-2: var(--bf-bg-2);
+  --color-surface-3: var(--bf-bg-3);
+  --color-surface-4: var(--bf-bg-4);
+
+  /* text */
+  --color-ink: var(--bf-ink);
+  --color-ink-2: var(--bf-ink-2);
+  --color-ink-3: var(--bf-ink-3);
+  --color-ink-4: var(--bf-ink-4);
+  --color-ink-5: var(--bf-ink-5);
+  --color-ink-muted: var(--bf-ink-muted);
+
+  /* lines */
+  --color-line: var(--bf-border);
+  --color-line-strong: var(--bf-border-2);
+
+  /* accent */
+  --color-accent: var(--bf-accent);
+  --color-accent-2: var(--bf-accent-2);
+  --color-accent-fg: var(--bf-accent-fg);
+  --color-on-accent: var(--bf-on-accent);
+  --color-accent-dim: var(--bf-accent-dim);
+  --color-accent-tint: var(--bf-accent-tint);
+  --color-accent-border: var(--bf-accent-border);
+  --color-cx-blue: var(--bf-cx-blue);
+
+  /* semantic tones */
+  --color-success: var(--bf-success);
+  --color-success-strong: var(--bf-success-strong);
+  --color-success-fg: var(--bf-success-fg);
+  --color-success-tint: var(--bf-success-tint);
+  --color-danger: var(--bf-danger);
+  --color-danger-fg: var(--bf-danger-fg);
+  --color-danger-tint: var(--bf-danger-tint);
+  --color-warning: var(--bf-warning);
+  --color-warning-fg: var(--bf-warning-fg);
+  --color-warning-tint: var(--bf-warning-tint);
+  --color-orange: var(--bf-orange);
+  --color-orange-fg: var(--bf-orange-fg);
+  --color-orange-tint: var(--bf-orange-tint);
+  --color-purple: var(--bf-purple);
+  --color-purple-fg: var(--bf-purple-fg);
+  --color-purple-tint: var(--bf-purple-tint);
+  --color-teal: var(--bf-teal);
+  --color-teal-fg: var(--bf-teal-fg);
+  --color-teal-tint: var(--bf-teal-tint);
+
+  /* charts */
+  --color-chart-1: var(--bf-chart-1);
+  --color-chart-2: var(--bf-chart-2);
+  --color-chart-3: var(--bf-chart-3);
+  --color-chart-4: var(--bf-chart-4);
+  --color-chart-5: var(--bf-chart-5);
+  --color-chart-6: var(--bf-chart-6);
+
+  /* type */
+  --font-sans:
+    'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  /* elevation */
+  --shadow-card: var(--bf-shadow-card);
+  --shadow-pop: var(--bf-shadow-pop);
+
+  /* motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-in: bf-fade-in 180ms var(--ease-out-soft);
+  --animate-fade-out: bf-fade-out 150ms ease-in;
+  --animate-pop-in: bf-pop-in 200ms var(--ease-out-soft);
+  --animate-pop-out: bf-pop-out 150ms ease-in;
+  --animate-slide-in-left: bf-slide-in-left 220ms var(--ease-out-soft);
+  --animate-slide-out-left: bf-slide-out-left 180ms ease-in;
+  --animate-pulse-dot: bf-pulse-dot 1.6s ease-in-out infinite;
+  --animate-shimmer: bf-shimmer 1.6s ease-in-out infinite;
+  --animate-progress: bf-progress 1.2s ease-in-out infinite;
+}
+
+@keyframes bf-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes bf-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes bf-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes bf-pop-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes bf-slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes bf-slide-out-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes bf-pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+}
+@keyframes bf-shimmer {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes bf-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bf-bg);
+    color: var(--bf-ink);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--bf-ink);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+    font-feature-settings: 'zero' 0;
+  }
+
+  ::selection {
+    background-color: var(--bf-selection);
+    color: var(--bf-ink);
+  }
+
+  /* One focus style everywhere: accent ring for keyboard focus only. */
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--bf-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Thin, token-coloured scrollbars. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--bf-scrollbar) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--bf-scrollbar);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--bf-scrollbar-hover);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
+/* Numbers that line up in tables and stat cards. */
+@utility nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Display face (Fraunces, optical sizing on): page titles and the landing hero only. */
+@utility display-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
